@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#059669" />
+    <title>Aktifkan PantauDuit Pro</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e2e8f0 100%);
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 26px;
+        padding: 24px 22px;
+        box-shadow: 0 20px 45px -12px rgba(6, 78, 59, 0.16);
+        text-align: center;
+      }
+
+      .logo {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+      }
+
+      .kicker {
+        margin-top: 14px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #059669;
+      }
+
+      h1 {
+        margin: 6px 0 8px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+      }
+
+      .desc {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #475569;
+      }
+
+      .code-box {
+        margin: 18px 0 14px;
+        padding: 14px;
+        border-radius: 16px;
+        background: #ecfdf5;
+        border: 1.5px dashed #34d399;
+      }
+
+      .code-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #065f46;
+      }
+
+      .code-value {
+        margin-top: 4px;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #064e3b;
+        word-break: break-all;
+      }
+
+      .btn {
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        font-family: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.08s ease, background-color 0.15s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.99);
+      }
+
+      .btn-primary {
+        min-height: 52px;
+        padding: 14px 18px;
+        font-size: 15px;
+        background: #059669;
+        color: #ffffff;
+        box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: #047857;
+      }
+
+      .btn-secondary {
+        min-height: 46px;
+        margin-top: 10px;
+        padding: 12px 16px;
+        font-size: 13.5px;
+        background: #f1f5f9;
+        color: #1e293b;
+        border: 1px solid #cbd5e1;
+      }
+
+      .steps {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid #e2e8f0;
+        text-align: left;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: #475569;
+      }
+
+      .steps strong {
+        color: #0f172a;
+      }
+
+      .toast {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #059669;
+        min-height: 20px;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <clipPath id="pd-clip">
+            <rect width="512" height="512" rx="112" />
+          </clipPath>
+          <linearGradient id="pd-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="55%" stop-color="#059669" />
+            <stop offset="100%" stop-color="#064e3b" />
+          </linearGradient>
+          <linearGradient id="pd-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="48%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#pd-clip)">
+          <rect width="512" height="512" fill="url(#pd-bg)" />
+          <path
+            d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+            fill="#ffffff"
+            fill-rule="evenodd"
+          />
+          <circle cx="256" cy="214" r="50" fill="url(#pd-gold)" />
+          <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+        </g>
+      </svg>
+
+      <div class="kicker">PantauDuit Pro</div>
+
+      <section id="validView">
+        <h1>Membuka PantauDuit...</h1>
+        <p class="desc">
+          Ketuk tombol hijau di bawah jika aplikasi PantauDuit tidak terbuka otomatis dalam 1–2 detik.
+        </p>
+
+        <div class="code-box">
+          <div class="code-label">Kode Aktivasi Pro Kamu</div>
+          <div id="codeText" class="code-value">-</div>
+        </div>
+
+        <a id="openAppBtn" href="#" class="btn btn-primary">
+          Buka PantauDuit &amp; Aktifkan Pro
+        </a>
+
+        <button id="copyCodeBtn" type="button" class="btn btn-secondary">
+          Salin Kode Aktivasi
+        </button>
+
+        <div id="copyFeedback" class="toast" role="status" aria-live="polite"></div>
+
+        <div class="steps">
+          <strong>Cara manual jika aplikasi belum otomatis aktif:</strong><br />
+          1. Tekan <strong>Salin Kode Aktivasi</strong> di atas<br />
+          2. Buka aplikasi <strong>PantauDuit</strong> di HP kamu<br />
+          3. Masuk ke <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>, tempel kode, lalu tekan <strong>Aktifkan</strong>
+        </div>
+      </section>
+
+      <section id="invalidView" class="hidden">
+        <h1>Link Aktivasi Belum Lengkap</h1>
+        <p class="desc" style="margin-bottom: 14px">
+          Halaman ini khusus untuk mengaktifkan paket Pro PantauDuit langsung dari link WhatsApp resmi Admin.
+        </p>
+        <p class="desc">
+          Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDM-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi PantauDuit lalu masukkan di menu <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        function getCodeFromUrl() {
+          var search = new URLSearchParams(window.location.search);
+          var raw = search.get('code') || search.get('kode') || '';
+          if (!raw && window.location.hash && window.location.hash.length > 1) {
+            var hashStr = window.location.hash.slice(1);
+            var hashParams = new URLSearchParams(hashStr.startsWith('?') ? hashStr.slice(1) : hashStr);
+            raw = hashParams.get('code') || hashParams.get('kode') || '';
+          }
+          var normalized = String(raw).trim().toUpperCase().replace(/\s+/g, '');
+          return /^PD[ML]-[A-Z0-9]+-[A-Z0-9]+$/.test(normalized) ? normalized : '';
+        }
+
+        var code = getCodeFromUrl();
+        var validView = document.getElementById('validView');
+        var invalidView = document.getElementById('invalidView');
+
+        if (!code) {
+          validView.classList.add('hidden');
+          invalidView.classList.remove('hidden');
+          return;
+        }
+
+        var encoded = encodeURIComponent(code);
+        var schemeUrl = 'pantauduit://activate?code=' + encoded;
+        var intentUrl =
+          'intent://activate?code=' +
+          encoded +
+          '#Intent;scheme=pantauduit;package=com.pantauduit.app;end';
+
+        var isAndroid = /Android/i.test(navigator.userAgent || '');
+        var launchUrl = isAndroid ? intentUrl : schemeUrl;
+
+        document.getElementById('codeText').textContent = code;
+        var openAppBtn = document.getElementById('openAppBtn');
+        openAppBtn.href = launchUrl;
+
+        openAppBtn.addEventListener('click', function () {
+          if (isAndroid) {
+            setTimeout(function () {
+              window.location.href = schemeUrl;
+            }, 600);
+          }
+        });
+
+        document.getElementById('copyCodeBtn').addEventListener('click', function () {
+          var feedback = document.getElementById('copyFeedback');
+          var done = function () {
+            feedback.textContent = 'Kode ' + code + ' berhasil disalin!';
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done).catch(function () {
+              fallbackCopy(code, done);
+            });
+          } else {
+            fallbackCopy(code, done);
+          }
+        });
+
+        function fallbackCopy(text, onDone) {
+          var temp = document.createElement('textarea');
+          temp.value = text;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          onDone();
+        }
+
+        // Automatically attempt app launch once after brief paint
+        setTimeout(function () {
+          window.location.href = launchUrl;
+        }, 200);
+      })();
+    </script>
+  </body>
+</html>
