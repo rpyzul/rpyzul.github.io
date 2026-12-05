@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pundia.app",
+      "sha256_cert_fingerprints": [
+        "77:B3:13:80:12:75:D9:7B:02:8B:AE:EA:2C:70:69:C8:C4:9F:08:1F:0C:04:E5:CE:86:9F:B4:E5:6C:D9:91:1B"
+      ]
+    }
+  }
+]
