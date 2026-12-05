@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Admin PD" />
+    <title>Admin PantauDuit — Generator Lisensi</title>
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #64748b;
+        --emerald: #059669;
+        --emerald-dark: #064e3b;
+        --emerald-soft: #ecfdf5;
+        --emerald-border: #a7f3d0;
+        --amber-soft: #fffbeb;
+        --amber-border: #fde68a;
+        --amber-text: #92400e;
+        --red-soft: #fef2f2;
+        --red-border: #fecaca;
+        --red-text: #b91c1c;
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+        --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .lock-wrap {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+        background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e2e8f0 100%);
+      }
+
+      .lock-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 24px 20px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .lock-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .lock-brand svg {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        flex-shrink: 0;
+      }
+
+      .topbar {
+        background: linear-gradient(135deg, #065f46 0%, #059669 55%, #047857 100%);
+        color: #ffffff;
+        padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+        box-shadow: 0 4px 16px rgba(6, 78, 59, 0.18);
+      }
+
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand svg {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 12px;
+      }
+
+      .brand-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #a7f3d0;
+      }
+
+      .brand-title {
+        margin: 2px 0 0;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        margin: 2px 0 0;
+        font-size: 12.5px;
+        color: #d1fae5;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .lock-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: 12px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .btn-logout {
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 18px auto 48px;
+        padding: 0 16px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .card-highlight {
+        box-shadow: var(--shadow-md);
+        border-color: var(--emerald-border);
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .card-desc {
+        margin: 3px 0 0;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .quick-paste-box {
+        background: var(--emerald-soft);
+        border: 1px dashed #34d399;
+        border-radius: 14px;
+        padding: 13px;
+        margin-bottom: 16px;
+      }
+
+      .quick-paste-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+
+      .quick-paste-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--emerald-dark);
+      }
+
+      label.field-label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+
+      .hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 5px;
+      }
+
+      input[type='text'],
+      input[type='password'],
+      input[type='tel'],
+      input[type='number'],
+      input[type='search'],
+      textarea {
+        width: 100%;
+        border: 1.5px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-size: 16px;
+        font-family: inherit;
+        color: var(--text);
+        background: #ffffff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      .inline-input-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+      }
+
+      .inline-input-row input {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      @media (max-width: 600px) {
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field-group {
+        margin-bottom: 14px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+
+      .badge-valid {
+        background: var(--emerald-soft);
+        color: var(--emerald-dark);
+        border: 1px solid var(--emerald-border);
+      }
+
+      .badge-warn {
+        background: var(--amber-soft);
+        color: var(--amber-text);
+        border: 1px solid var(--amber-border);
+      }
+
+      .badge-error {
+        background: var(--red-soft);
+        color: var(--red-text);
+        border: 1px solid var(--red-border);
+      }
+
+      .badge-neutral {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid var(--border);
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .label-row label {
+        margin-bottom: 0;
+      }
+
+      .plan-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      @media (max-width: 520px) {
+        .plan-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .plan-card {
+        text-align: left;
+        background: var(--surface-soft);
+        border: 2px solid var(--border);
+        border-radius: 14px;
+        padding: 13px 14px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: inherit;
+      }
+
+      .plan-card.active {
+        background: var(--emerald-soft);
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+      }
+
+      .plan-name {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .plan-price {
+        margin-top: 3px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--emerald-dark);
+      }
+
+      .plan-note {
+        margin-top: 3px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .duration-panel {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 13px;
+        margin-bottom: 14px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 8px;
+      }
+
+      .chip {
+        border: 1px solid var(--border-strong);
+        background: #ffffff;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .chip.active {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: #ffffff;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: none;
+        border-radius: 12px;
+        padding: 11px 16px;
+        min-height: 46px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.08s ease, background-color 0.15s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.99);
+      }
+
+      .btn-primary {
+        width: 100%;
+        background: var(--emerald);
+        color: #ffffff;
+        min-height: 50px;
+        font-size: 15px;
+        box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+      }
+
+      .btn-wa {
+        background: #16a34a;
+        color: #ffffff;
+      }
+
+      .btn-secondary {
+        background: #f1f5f9;
+        color: #1e293b;
+        border: 1px solid var(--border-strong);
+      }
+
+      .btn-danger-soft {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+      }
+
+      .btn-sm {
+        padding: 7px 11px;
+        min-height: 38px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+
+      .code-showcase {
+        background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+
+      .code-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: #a7f3d0;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+
+      .code-value {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        word-break: break-all;
+        margin: 4px 0 10px;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .action-row .btn {
+        flex: 1;
+        min-width: 140px;
+      }
+
+      @media (max-width: 640px) {
+        .brand-sub {
+          display: none;
+        }
+        .topbar-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .container {
+          margin: 14px auto 40px;
+          padding: 0 12px;
+        }
+        .card {
+          padding: 15px;
+          border-radius: 16px;
+        }
+        .action-row {
+          flex-direction: column;
+        }
+        .action-row .btn {
+          width: 100%;
+          min-width: 0;
+        }
+      }
+
+      .empty-state {
+        border: 1.5px dashed var(--border-strong);
+        border-radius: 14px;
+        padding: 24px 16px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13.5px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .stat-box {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+
+      .stat-label {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .stat-val {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text);
+        margin-top: 2px;
+      }
+
+      .history-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+        align-items: center;
+      }
+
+      .history-toolbar input[type='search'] {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 460px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .history-item {
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 12px 13px;
+        background: var(--surface-soft);
+      }
+
+      .history-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .history-store {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .history-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .history-code {
+        margin-top: 8px;
+        padding: 7px 10px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--emerald-dark);
+        word-break: break-all;
+      }
+
+      .history-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 9px;
+      }
+
+      details.verify-card summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      details.verify-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .verify-result {
+        margin-top: 12px;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translate(-50%, 16px);
+        background: #0f172a;
+        color: #ffffff;
+        padding: 11px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 60;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOCK GATE: Secret is never stored in repo, entered once by owner in Safari/Chrome -->
+    <div id="lockScreen" class="lock-wrap">
+      <div class="lock-card">
+        <div class="lock-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <clipPath id="pd-lock-clip">
+                <rect width="512" height="512" rx="112" />
+              </clipPath>
+              <linearGradient id="pd-lock-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="55%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+              <linearGradient id="pd-lock-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="48%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#pd-lock-clip)">
+              <rect width="512" height="512" fill="url(#pd-lock-bg)" />
+              <path
+                d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+                fill="#ffffff"
+                fill-rule="evenodd"
+              />
+              <circle cx="256" cy="214" r="50" fill="url(#pd-lock-gold)" />
+              <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+            </g>
+          </svg>
+          <div>
+            <div class="brand-kicker" style="color: #059669">Panel Khusus Owner</div>
+            <h1 style="margin: 2px 0 0; font-size: 19px; font-weight: 800">Admin PantauDuit</h1>
+          </div>
+        </div>
+
+        <p style="margin: 0 0 14px; font-size: 13.5px; color: #475569; line-height: 1.55">
+          Masukkan <strong>Kunci Rahasia Pembuat Lisensi</strong> 1 kali saja. Kunci hanya disimpan di browser HP/iPhone kamu sendiri dan <strong>tidak pernah tersimpan di GitHub</strong>.
+        </p>
+
+        <form id="unlockForm" novalidate>
+          <div class="field-group">
+            <div class="label-row">
+              <label class="field-label" for="secretInput">Kunci Rahasia Admin</label>
+              <button type="button" id="btnToggleSecret" class="btn btn-secondary btn-sm">Lihat</button>
+            </div>
+            <input
+              id="secretInput"
+              type="password"
+              class="mono"
+              placeholder="Masukkan kunci rahasia..."
+              autocomplete="off"
+              autocapitalize="characters"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Kunci &amp; Masuk</button>
+        </form>
+
+        <div class="hint" style="margin-top: 14px; text-align: center">
+          Tip iPhone: ketuk ikon <strong>Share &rarr; Tambah ke Layar Utama</strong> di Safari agar jadi ikon aplikasi.
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN ADMIN WORKSPACE -->
+    <div id="appShell" class="hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+              <defs>
+                <clipPath id="pd-clip">
+                  <rect width="512" height="512" rx="112" />
+                </clipPath>
+                <linearGradient id="pd-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="55%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#064e3b" />
+                </linearGradient>
+                <linearGradient id="pd-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="48%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#pd-clip)">
+                <rect width="512" height="512" fill="url(#pd-bg)" />
+                <path
+                  d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+                  fill="#ffffff"
+                  fill-rule="evenodd"
+                />
+                <circle cx="256" cy="214" r="50" fill="url(#pd-gold)" />
+                <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+              </g>
+            </svg>
+            <div>
+              <div class="brand-kicker">Panel Web Admin (iPhone &amp; HP)</div>
+              <h1 class="brand-title">Generator Lisensi PantauDuit</h1>
+              <p class="brand-sub">Buat kode &amp; link aktivasi Pro langsung dari Safari iPhone / browser HP</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span class="lock-badge">Kunci Tersimpan di HP Ini</span>
+            <button type="button" id="btnClearSecret" class="btn-logout">Hapus Kunci</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <div class="layout">
+          <div class="stack">
+            <section class="card card-highlight">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">1. Buat Kode Aktivasi Baru</h2>
+                  <p class="card-desc">Tempel pesan order WA pembeli atau isi ID Perangkat manual.</p>
+                </div>
+                <button type="button" id="btnResetForm" class="btn btn-secondary btn-sm">Bersihkan</button>
+              </div>
+
+              <div class="quick-paste-box">
+                <div class="quick-paste-head">
+                  <span class="quick-paste-title">Tempel Pesan Order WA Pembeli (Isi Otomatis)</span>
+                  <div style="display: flex; gap: 6px; shrink: 0">
+                    <button type="button" id="btnPasteOrder" class="btn btn-primary btn-sm" style="width: auto; padding: 6px 12px; font-size: 12px; box-shadow: none">Tempel</button>
+                    <button type="button" id="btnParseOrder" class="btn btn-secondary btn-sm">Deteksi Ulang</button>
+                  </div>
+                </div>
+                <textarea
+                  id="waOrderPaste"
+                  rows="3"
+                  placeholder="Contoh: Halo Admin PantauDuit... Nama Usaha: Toko Berkah... ID Perangkat: PD-A4F9-K2M8... No. WA: 08123456789"
+                ></textarea>
+                <div class="hint" id="parseFeedback">
+                  Tempel pesan order WA pembeli agar Nama Usaha, Paket, ID Perangkat, dan No. WA langsung terisi otomatis.
+                </div>
+              </div>
+
+              <form id="generatorForm" novalidate>
+                <div class="field-group">
+                  <div class="label-row">
+                    <label class="field-label" for="deviceIdInput">ID Perangkat Pembeli *</label>
+                    <span id="deviceIdBadge" class="badge badge-neutral">Menunggu ID</span>
+                  </div>
+                  <input
+                    id="deviceIdInput"
+                    type="text"
+                    class="mono"
+                    placeholder="PD-XXXX-XXXX"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">Pilih Paket Pro *</label>
+                  <div class="plan-grid">
+                    <button type="button" class="plan-card active" data-plan="monthly">
+                      <div class="plan-name">
+                        <span>Pro Bulanan</span>
+                        <span class="badge badge-neutral">Fleksibel</span>
+                      </div>
+                      <div class="plan-price">Rp 29.000 / bulan</div>
+                      <div class="plan-note">Aktif sesuai jumlah hari (default 30 hari)</div>
+                    </button>
+                    <button type="button" class="plan-card" data-plan="lifetime">
+                      <div class="plan-name">
+                        <span>Pro Seumur Hidup</span>
+                        <span class="badge badge-valid">Paling Hemat</span>
+                      </div>
+                      <div class="plan-price">Rp 249.000 sekali bayar</div>
+                      <div class="plan-note">Bebas biaya bulanan selamanya</div>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="durationPanel" class="duration-panel">
+                  <div class="label-row">
+                    <label class="field-label" for="daysInput">Masa Aktif (Hari)</label>
+                    <span id="expiryPreviewBadge" class="badge badge-valid"></span>
+                  </div>
+                  <input id="daysInput" type="number" min="1" max="3650" value="30" />
+                  <div class="chips">
+                    <button type="button" class="chip active" data-days="30">30 hari (1 bln)</button>
+                    <button type="button" class="chip" data-days="60">60 hari (2 bln)</button>
+                    <button type="button" class="chip" data-days="90">90 hari (3 bln)</button>
+                    <button type="button" class="chip" data-days="365">365 hari (1 thn)</button>
+                  </div>
+                  <div class="hint" id="expiryPreviewText"></div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="buyerNameInput">Nama Pembeli / Usaha (Opsional)</label>
+                    <input id="buyerNameInput" type="text" placeholder="Misal: Toko Berkah" />
+                  </div>
+                  <div class="field-group">
+                    <div class="label-row">
+                      <label class="field-label" for="buyerPhoneInput">No. WhatsApp Pembeli</label>
+                      <span id="buyerPhoneBadge" class="badge badge-neutral">Opsional</span>
+                    </div>
+                    <div class="inline-input-row">
+                      <input id="buyerPhoneInput" type="tel" placeholder="0812xxxx / +62812xxxx" />
+                      <button type="button" id="btnPastePhone" class="btn btn-secondary btn-sm">Tempel</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="buyerNotesInput">Catatan Pembayaran (Opsional)</label>
+                  <input id="buyerNotesInput" type="text" placeholder="Misal: Lunas QRIS / Transfer BCA" />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Buat Kode Aktivasi Sekarang</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <details class="verify-card">
+                <summary>
+                  <span>Cek / Verifikasi Kode Pembeli</span>
+                  <span class="badge badge-neutral">Cek Cepat</span>
+                </summary>
+                <p class="card-desc" style="margin-bottom: 12px">
+                  Pastikan ID Perangkat, kode aktivasi, dan masa berlaku cocok.
+                </p>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="verifyDeviceInput">ID Perangkat Pembeli</label>
+                    <input id="verifyDeviceInput" type="text" class="mono" placeholder="PD-XXXX-XXXX" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="verifyCodeInput">Kode Aktivasi</label>
+                    <input id="verifyCodeInput" type="text" class="mono" placeholder="PDM-20261231-XXXXXXXX" />
+                  </div>
+                </div>
+                <button type="button" id="btnVerifyCode" class="btn btn-secondary" style="width: 100%">
+                  Periksa Kecocokan Kode
+                </button>
+                <div id="verifyResult" class="verify-result hidden"></div>
+              </details>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section id="resultSection" class="card card-highlight">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">2. Kode &amp; Balasan WhatsApp</h2>
+                  <p class="card-desc">Salin kode atau langsung kirim ke chat WhatsApp pembeli.</p>
+                </div>
+                <span id="resultPlanBadge" class="badge badge-neutral hidden"></span>
+              </div>
+
+              <div id="resultEmpty" class="empty-state">
+                Isi <strong>ID Perangkat Pembeli</strong> di atas lalu tekan
+                <strong>Buat Kode Aktivasi Sekarang</strong>.
+              </div>
+
+              <div id="resultContent" class="hidden">
+                <div class="code-showcase">
+                  <div class="code-meta">
+                    <span id="resultDeviceMeta" class="mono"></span>
+                    <span id="resultExpiryMeta"></span>
+                  </div>
+                  <div id="resultCodeValue" class="code-value mono"></div>
+                  <div
+                    id="resultActivationLink"
+                    class="mono"
+                    style="font-size: 11.5px; color: #d1fae5; word-break: break-all; margin-bottom: 12px"
+                  ></div>
+                  <div class="action-row">
+                    <button type="button" id="btnCopyCode" class="btn btn-secondary">Salin Kode</button>
+                    <button type="button" id="btnCopyLink" class="btn btn-secondary">Salin Link 1-Klik</button>
+                    <a id="btnOpenWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                      Kirim via WhatsApp
+                    </a>
+                  </div>
+                  <div id="waDirectHint" class="hint" style="color: #d1fae5; margin-top: 8px">
+                    Tip: Isi No. WA Pembeli di atas agar tombol hijau langsung membuka ruang chat pembeli.
+                  </div>
+                </div>
+
+                <div class="field-group" style="margin-bottom: 8px">
+                  <div class="label-row">
+                    <label class="field-label" for="waReplyTextarea">Pratinjau Pesan WhatsApp (Bisa Diedit)</label>
+                    <button type="button" id="btnCopyWaText" class="btn btn-secondary btn-sm">Salin Pesan WA</button>
+                  </div>
+                  <textarea id="waReplyTextarea" rows="7"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">3. Riwayat Lisensi</h2>
+                  <p class="card-desc">Tersimpan lokal di browser perangkat ini.</p>
+                </div>
+                <span id="historyCountBadge" class="badge badge-neutral">0 data</span>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <div class="stat-label">Total Kode</div>
+                  <div class="stat-val" id="statTotal">0</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">Pro Bulanan</div>
+                  <div class="stat-val" id="statMonthly">0</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">Seumur Hidup</div>
+                  <div class="stat-val" id="statLifetime">0</div>
+                </div>
+              </div>
+
+              <div class="history-toolbar">
+                <input
+                  id="historySearchInput"
+                  type="search"
+                  placeholder="Cari nama usaha, ID, no WA, atau kode..."
+                />
+                <button type="button" id="btnExportCsv" class="btn btn-secondary btn-sm">Unduh Excel</button>
+                <button type="button" id="btnBackupJson" class="btn btn-secondary btn-sm">Simpan Cadangan</button>
+                <button type="button" id="btnImportJson" class="btn btn-secondary btn-sm">Pulihkan</button>
+                <input id="importJsonFile" type="file" accept="application/json,.json" class="hidden" />
+              </div>
+
+              <div id="historyList" class="history-list"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      // <WEB_ADMIN_CORE_START>
+      const ADMIN_WA_NUMBER = '6287725757116';
+
+      function computeLicenseSignature(secret, deviceId, planTag, expiryTag) {
+        const cleanSecret = String(secret || '').trim();
+        const payload = `${cleanSecret}:${deviceId.trim().toUpperCase()}:${planTag}:${expiryTag}`;
+        let h1 = 0x9e3779b9 ^ payload.length;
+        let h2 = 0x85ebca6b ^ payload.length;
+        for (let i = 0; i < payload.length; i++) {
+          const ch = payload.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, '0').toUpperCase();
+      }
+
+      function formatUtcYyyymmdd(date) {
+        const y = date.getUTCFullYear();
+        const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(date.getUTCDate()).padStart(2, '0');
+        return `${y}${m}${d}`;
+      }
+
+      function generateActivationCode(secret, deviceId, plan, days = 30, now = new Date()) {
+        const normalizedDevice = deviceId.trim().toUpperCase();
+        if (plan === 'lifetime') {
+          const sig = computeLicenseSignature(secret, normalizedDevice, 'PDL', 'LIFE');
+          return `PDL-LIFE-${sig}`;
+        }
+
+        const safeDays = Number.isFinite(Number(days)) && Number(days) > 0 ? Math.round(Number(days)) : 30;
+        const baseMs = now instanceof Date ? now.getTime() : Date.now();
+        const expDate = new Date(baseMs + safeDays * 86_400_000);
+        const expTag = formatUtcYyyymmdd(expDate);
+        const sig = computeLicenseSignature(secret, normalizedDevice, 'PDM', expTag);
+        return `PDM-${expTag}-${sig}`;
+      }
+
+      function verifyActivationCode(secret, deviceId, rawCode, now = new Date()) {
+        const normalizedCode = String(rawCode || '').trim().toUpperCase().replace(/\s+/g, '');
+        if (!normalizedCode) {
+          return { valid: false, error: 'Masukkan kode aktivasi terlebih dahulu.' };
+        }
+
+        const parts = normalizedCode.split('-');
+        if (parts.length !== 3) {
+          return {
+            valid: false,
+            error: 'Format kode tidak valid. Contoh: PDM-20261231-A1B2C3D4 atau PDL-LIFE-A1B2C3D4',
+          };
+        }
+
+        const [planTag, expiryTag, sig] = parts;
+        if (planTag !== 'PDM' && planTag !== 'PDL') {
+          return { valid: false, error: 'Kode aktivasi tidak dikenali.' };
+        }
+
+        const expectedSig = computeLicenseSignature(secret, deviceId, planTag, expiryTag);
+        if (sig !== expectedSig) {
+          return {
+            valid: false,
+            error: 'Kode aktivasi tidak cocok dengan ID Perangkat ini atau kunci rahasia berbeda.',
+          };
+        }
+
+        if (planTag === 'PDL') {
+          if (expiryTag !== 'LIFE') {
+            return { valid: false, error: 'Format kode Seumur Hidup tidak valid.' };
+          }
+          return { valid: true, plan: 'lifetime', normalizedCode };
+        }
+
+        if (!/^\d{8}$/.test(expiryTag)) {
+          return { valid: false, error: 'Format tanggal masa aktif kode bulanan tidak valid.' };
+        }
+
+        const y = Number(expiryTag.slice(0, 4));
+        const m = Number(expiryTag.slice(4, 6));
+        const d = Number(expiryTag.slice(6, 8));
+        const expEndOfDay = new Date(Date.UTC(y, m - 1, d, 23, 59, 59, 999));
+
+        if (Number.isNaN(expEndOfDay.getTime())) {
+          return { valid: false, error: 'Tanggal masa aktif kode tidak valid.' };
+        }
+
+        if (expEndOfDay.getTime() < now.getTime()) {
+          return { valid: false, error: 'Kode aktivasi bulanan ini sudah melewati masa berlakunya.' };
+        }
+
+        return {
+          valid: true,
+          plan: 'monthly',
+          expiresAt: expEndOfDay.toISOString(),
+          normalizedCode,
+        };
+      }
+
+      function normalizePhoneForWa(rawPhone) {
+        const digits = String(rawPhone || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('0')) return '62' + digits.slice(1);
+        if (digits.startsWith('8')) return '62' + digits;
+        return digits;
+      }
+
+      function extractBuyerPhoneFromText(rawText) {
+        const text = String(rawText || '');
+        if (!text.trim()) return '';
+
+        const labelMatch = text.match(
+          /(?:No\.?\s*WA|WhatsApp|No\.?\s*HP|HP)\s*[:\-]\s*(\+?[\d\s\-().]{9,18})/i
+        );
+        if (labelMatch && labelMatch[1]) {
+          const normalized = normalizePhoneForWa(labelMatch[1]);
+          if (
+            normalized &&
+            normalized !== ADMIN_WA_NUMBER &&
+            normalized.length >= 10 &&
+            normalized.length <= 15
+          ) {
+            return normalized;
+          }
+        }
+
+        const mobileMatches = text.match(/(?:\+?62|0)[\s-]*8[1-9](?:[\s-]*\d){7,11}/g);
+        if (mobileMatches) {
+          for (const candidate of mobileMatches) {
+            const normalized = normalizePhoneForWa(candidate);
+            if (
+              normalized &&
+              normalized !== ADMIN_WA_NUMBER &&
+              normalized.length >= 10 &&
+              normalized.length <= 15
+            ) {
+              return normalized;
+            }
+          }
+        }
+
+        return '';
+      }
+      // <WEB_ADMIN_CORE_END>
+
+      const ACTIVATION_WEB_BASE_URL = 'https://rpyzul.github.io/aktifkan.html';
+      const SECRET_STORAGE_KEY = 'pantauduit-admin-web-secret-v1';
+      const HISTORY_STORAGE_KEY = 'pantauduit-admin-license-history-v1';
+      const DEVICE_ID_REGEX = /^PD-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+      let adminSecret = loadSavedSecret();
+      let selectedPlan = 'monthly';
+      let currentResult = null;
+      let historyItems = loadHistory();
+      let toastTimer = null;
+
+      const el = {
+        lockScreen: document.getElementById('lockScreen'),
+        appShell: document.getElementById('appShell'),
+        unlockForm: document.getElementById('unlockForm'),
+        secretInput: document.getElementById('secretInput'),
+        btnToggleSecret: document.getElementById('btnToggleSecret'),
+        btnClearSecret: document.getElementById('btnClearSecret'),
+        waOrderPaste: document.getElementById('waOrderPaste'),
+        btnPasteOrder: document.getElementById('btnPasteOrder'),
+        btnParseOrder: document.getElementById('btnParseOrder'),
+        parseFeedback: document.getElementById('parseFeedback'),
+        generatorForm: document.getElementById('generatorForm'),
+        btnResetForm: document.getElementById('btnResetForm'),
+        deviceIdInput: document.getElementById('deviceIdInput'),
+        deviceIdBadge: document.getElementById('deviceIdBadge'),
+        planCards: Array.from(document.querySelectorAll('.plan-card')),
+        durationPanel: document.getElementById('durationPanel'),
+        daysInput: document.getElementById('daysInput'),
+        durationChips: Array.from(document.querySelectorAll('.chip[data-days]')),
+        expiryPreviewBadge: document.getElementById('expiryPreviewBadge'),
+        expiryPreviewText: document.getElementById('expiryPreviewText'),
+        buyerNameInput: document.getElementById('buyerNameInput'),
+        buyerPhoneInput: document.getElementById('buyerPhoneInput'),
+        buyerPhoneBadge: document.getElementById('buyerPhoneBadge'),
+        btnPastePhone: document.getElementById('btnPastePhone'),
+        buyerNotesInput: document.getElementById('buyerNotesInput'),
+        resultSection: document.getElementById('resultSection'),
+        resultEmpty: document.getElementById('resultEmpty'),
+        resultContent: document.getElementById('resultContent'),
+        resultPlanBadge: document.getElementById('resultPlanBadge'),
+        resultDeviceMeta: document.getElementById('resultDeviceMeta'),
+        resultExpiryMeta: document.getElementById('resultExpiryMeta'),
+        resultCodeValue: document.getElementById('resultCodeValue'),
+        resultActivationLink: document.getElementById('resultActivationLink'),
+        btnCopyCode: document.getElementById('btnCopyCode'),
+        btnCopyLink: document.getElementById('btnCopyLink'),
+        btnOpenWa: document.getElementById('btnOpenWa'),
+        waDirectHint: document.getElementById('waDirectHint'),
+        waReplyTextarea: document.getElementById('waReplyTextarea'),
+        btnCopyWaText: document.getElementById('btnCopyWaText'),
+        verifyDeviceInput: document.getElementById('verifyDeviceInput'),
+        verifyCodeInput: document.getElementById('verifyCodeInput'),
+        btnVerifyCode: document.getElementById('btnVerifyCode'),
+        verifyResult: document.getElementById('verifyResult'),
+        historyCountBadge: document.getElementById('historyCountBadge'),
+        statTotal: document.getElementById('statTotal'),
+        statMonthly: document.getElementById('statMonthly'),
+        statLifetime: document.getElementById('statLifetime'),
+        historySearchInput: document.getElementById('historySearchInput'),
+        historyList: document.getElementById('historyList'),
+        btnExportCsv: document.getElementById('btnExportCsv'),
+        btnBackupJson: document.getElementById('btnBackupJson'),
+        btnImportJson: document.getElementById('btnImportJson'),
+        importJsonFile: document.getElementById('importJsonFile'),
+        toast: document.getElementById('toast'),
+      };
+
+      function loadSavedSecret() {
+        try {
+          return (localStorage.getItem(SECRET_STORAGE_KEY) || '').trim();
+        } catch {
+          return '';
+        }
+      }
+
+      function syncAuthGate() {
+        const unlocked = Boolean(adminSecret);
+        el.lockScreen.classList.toggle('hidden', unlocked);
+        el.appShell.classList.toggle('hidden', !unlocked);
+      }
+
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildWaDirectUrl(phone, text) {
+        const normalized = normalizePhoneForWa(phone);
+        const encoded = encodeURIComponent(text);
+        return normalized ? `https://wa.me/${normalized}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      }
+
+      function formatIndoDateFromYyyymmdd(tag) {
+        if (!/^\d{8}$/.test(tag)) return tag;
+        const y = Number(tag.slice(0, 4));
+        const m = Number(tag.slice(4, 6));
+        const d = Number(tag.slice(6, 8));
+        const date = new Date(Date.UTC(y, m - 1, d));
+        return date.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC',
+        });
+      }
+
+      function formatPlanLabel(plan, days, expiryTag) {
+        if (plan === 'lifetime') return 'Pro Seumur Hidup';
+        return `Pro Bulanan (${days} hari, s/d ${formatIndoDateFromYyyymmdd(expiryTag)})`;
+      }
+
+      function buildActivationLink(code) {
+        return `${ACTIVATION_WEB_BASE_URL}?code=${encodeURIComponent(String(code || '').trim().toUpperCase())}`;
+      }
+
+      function buildWhatsAppReplyText(entry) {
+        const greeting = entry.buyerName ? `Terima kasih *${entry.buyerName}*! ` : 'Terima kasih! ';
+        const activationLink = buildActivationLink(entry.code);
+        return [
+          `${greeting}Pembayaran *${entry.planLabel}* PantauDuit sudah kami terima.`,
+          '',
+          `Klik link di bawah ini dari HP yang terpasang PantauDuit (ID: ${entry.deviceId}) untuk mengaktifkan otomatis:`,
+          activationLink,
+          '',
+          `Atau masukkan kode manual: *${entry.code}*`,
+          '(Di aplikasi: *Pengaturan -> Upgrade / Aktivasi* -> tempel kode -> *Aktifkan*)',
+        ].join('\n');
+      }
+
+      async function copyTextToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          }
+        } catch {
+          // fallback below
+        }
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      }
+
+      function updateDeviceIdBadge() {
+        const val = el.deviceIdInput.value.trim().toUpperCase();
+        if (!val) {
+          el.deviceIdBadge.className = 'badge badge-neutral';
+          el.deviceIdBadge.textContent = 'Menunggu ID';
+          return;
+        }
+        if (DEVICE_ID_REGEX.test(val)) {
+          el.deviceIdBadge.className = 'badge badge-valid';
+          el.deviceIdBadge.textContent = 'Format ID valid';
+          return;
+        }
+        el.deviceIdBadge.className = 'badge badge-warn';
+        el.deviceIdBadge.textContent = 'Format standar: PD-XXXX-XXXX';
+      }
+
+      function updateBuyerPhoneBadge() {
+        const normalized = normalizePhoneForWa(el.buyerPhoneInput.value);
+        if (normalized && normalized.length >= 10) {
+          el.buyerPhoneBadge.className = 'badge badge-valid';
+          el.buyerPhoneBadge.textContent = 'Langsung ke chat WA';
+          return;
+        }
+        if (el.buyerPhoneInput.value.trim()) {
+          el.buyerPhoneBadge.className = 'badge badge-warn';
+          el.buyerPhoneBadge.textContent = 'Cek nomor WA';
+          return;
+        }
+        el.buyerPhoneBadge.className = 'badge badge-neutral';
+        el.buyerPhoneBadge.textContent = 'Opsional';
+      }
+
+      function autoFillFromHistory(deviceId, buyerName) {
+        const cleanId = String(deviceId || '').trim().toUpperCase();
+        const cleanName = String(buyerName || '').trim().toLowerCase();
+        let matched = null;
+
+        if (cleanId && DEVICE_ID_REGEX.test(cleanId)) {
+          matched = historyItems.find((item) => item.deviceId === cleanId) || null;
+        }
+        if (!matched && cleanName.length >= 3) {
+          const nameMatches = historyItems.filter(
+            (item) => item.buyerName && item.buyerName.trim().toLowerCase() === cleanName && item.buyerPhone
+          );
+          const uniquePhones = new Set(nameMatches.map((m) => m.buyerPhone));
+          if (uniquePhones.size === 1) {
+            matched = nameMatches[0];
+          }
+        }
+
+        if (!matched) return [];
+        const filled = [];
+        if (!el.buyerPhoneInput.value.trim() && matched.buyerPhone) {
+          el.buyerPhoneInput.value = matched.buyerPhone;
+          updateBuyerPhoneBadge();
+          filled.push(`No. WA (${matched.buyerPhone} dari riwayat)`);
+        }
+        if (!el.buyerNameInput.value.trim() && matched.buyerName) {
+          el.buyerNameInput.value = matched.buyerName;
+          filled.push(`Nama Usaha (${matched.buyerName} dari riwayat)`);
+        }
+        return filled;
+      }
+
+      function selectPlan(plan) {
+        selectedPlan = plan === 'lifetime' ? 'lifetime' : 'monthly';
+        el.planCards.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.plan === selectedPlan);
+        });
+        el.durationPanel.classList.toggle('hidden', selectedPlan === 'lifetime');
+        updateExpiryPreview();
+      }
+
+      function updateExpiryPreview() {
+        if (selectedPlan !== 'monthly') return;
+        const parsed = Number(el.daysInput.value || 30);
+        const safeDays = Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : 30;
+        const expDate = new Date(Date.now() + safeDays * 86_400_000);
+        const tag = formatUtcYyyymmdd(expDate);
+        el.expiryPreviewBadge.textContent = `Kode tanggal: ${tag}`;
+        el.expiryPreviewText.textContent = `Berlaku ${safeDays} hari sampai dengan ${formatIndoDateFromYyyymmdd(tag)} (23:59 UTC).`;
+        el.durationChips.forEach((chip) => {
+          chip.classList.toggle('active', Number(chip.dataset.days) === safeDays);
+        });
+      }
+
+      function parseWhatsAppOrderText(rawText, fromDeviceInput = false) {
+        const text = String(rawText || '');
+        if (!text.trim()) return false;
+
+        const idMatch = text.match(/\bPD-[A-Z0-9]{4}-[A-Z0-9]{4}\b/i);
+        const storeMatch = text.match(/Nama Usaha\s*:\s*([^\r\n]+)/i);
+        const detectedPhone = extractBuyerPhoneFromText(text);
+        const hasLifetime = /seumur\s+hidup|lifetime/i.test(text);
+        const hasMonthly = /bulanan|monthly/i.test(text);
+
+        let updatedFields = [];
+
+        if (idMatch) {
+          el.deviceIdInput.value = idMatch[0].toUpperCase();
+          updatedFields.push(`ID Perangkat (${idMatch[0].toUpperCase()})`);
+        } else if (fromDeviceInput) {
+          el.deviceIdInput.value = text.toUpperCase();
+        }
+
+        if (storeMatch && storeMatch[1]) {
+          const storeName = storeMatch[1].trim();
+          if (storeName) {
+            el.buyerNameInput.value = storeName;
+            updatedFields.push(`Nama Usaha (${storeName})`);
+          }
+        }
+
+        if (detectedPhone) {
+          el.buyerPhoneInput.value = detectedPhone;
+          updatedFields.push(`No. WA (${detectedPhone})`);
+        }
+
+        if (hasLifetime) {
+          selectPlan('lifetime');
+          updatedFields.push('Paket Seumur Hidup');
+        } else if (hasMonthly) {
+          selectPlan('monthly');
+          updatedFields.push('Paket Bulanan');
+        }
+
+        const historyFilled = autoFillFromHistory(el.deviceIdInput.value, el.buyerNameInput.value);
+        if (historyFilled.length > 0) {
+          updatedFields = updatedFields.concat(historyFilled);
+        }
+
+        updateDeviceIdBadge();
+        updateBuyerPhoneBadge();
+        updateOpenWaHref();
+
+        if (updatedFields.length > 0) {
+          el.parseFeedback.textContent = `Terdeteksi otomatis: ${updatedFields.join(' • ')}`;
+          el.parseFeedback.style.color = '#065f46';
+          return true;
+        }
+        if (!fromDeviceInput) {
+          el.parseFeedback.textContent = 'Belum menemukan pola ID Perangkat (PD-XXXX-XXXX) atau No. WA pada teks yang ditempel.';
+          el.parseFeedback.style.color = '#92400e';
+        }
+        return false;
+      }
+
+      function renderResult(entry) {
+        currentResult = entry;
+        el.resultEmpty.classList.add('hidden');
+        el.resultContent.classList.remove('hidden');
+
+        el.resultPlanBadge.classList.remove('hidden');
+        el.resultPlanBadge.className = entry.plan === 'lifetime' ? 'badge badge-valid' : 'badge badge-warn';
+        el.resultPlanBadge.textContent = entry.plan === 'lifetime' ? 'Pro Seumur Hidup' : 'Pro Bulanan';
+
+        el.resultDeviceMeta.textContent = `ID: ${entry.deviceId}`;
+        el.resultExpiryMeta.textContent =
+          entry.plan === 'lifetime' ? 'Aktif Selamanya' : `s/d ${formatIndoDateFromYyyymmdd(entry.expiryTag)}`;
+        el.resultCodeValue.textContent = entry.code;
+        el.resultActivationLink.textContent = buildActivationLink(entry.code);
+
+        el.waReplyTextarea.value = buildWhatsAppReplyText(entry);
+        updateOpenWaHref();
+      }
+
+      function updateOpenWaHref() {
+        if (!currentResult) return;
+        const rawPhone = el.buyerPhoneInput.value || currentResult.buyerPhone || '';
+        const normalized = normalizePhoneForWa(rawPhone);
+        el.btnOpenWa.href = buildWaDirectUrl(normalized, el.waReplyTextarea.value);
+        if (normalized) {
+          el.btnOpenWa.textContent = `Kirim Langsung ke WA (+${normalized})`;
+          el.waDirectHint.classList.add('hidden');
+        } else {
+          el.btnOpenWa.textContent = 'Kirim via WhatsApp (Pilih Kontak)';
+          el.waDirectHint.classList.remove('hidden');
+        }
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems));
+        } catch {
+          showToast('Gagal menyimpan riwayat di browser.');
+        }
+      }
+
+      function renderHistory() {
+        const total = historyItems.length;
+        const monthlyCount = historyItems.filter((item) => item.plan === 'monthly').length;
+        const lifetimeCount = historyItems.filter((item) => item.plan === 'lifetime').length;
+
+        el.statTotal.textContent = String(total);
+        el.statMonthly.textContent = String(monthlyCount);
+        el.statLifetime.textContent = String(lifetimeCount);
+        el.historyCountBadge.textContent = `${total} data`;
+
+        const query = el.historySearchInput.value.trim().toLowerCase();
+        const filtered = historyItems.filter((item) => {
+          if (!query) return true;
+          const haystack = [item.buyerName, item.deviceId, item.buyerPhone, item.code, item.notes, item.planLabel]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (filtered.length === 0) {
+          el.historyList.innerHTML = `<div class="empty-state">${
+            total === 0
+              ? 'Belum ada riwayat kode yang dibuat di browser ini.'
+              : 'Tidak ada riwayat yang cocok dengan pencarian.'
+          }</div>`;
+          return;
+        }
+
+        el.historyList.innerHTML = filtered
+          .map((item) => {
+            const title = item.buyerName ? escapeHtml(item.buyerName) : 'Pembeli Tanpa Nama';
+            const createdDate = new Date(item.createdAt).toLocaleString('id-ID', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            });
+            const planBadgeClass = item.plan === 'lifetime' ? 'badge-valid' : 'badge-warn';
+            const subParts = [
+              `ID: ${escapeHtml(item.deviceId)}`,
+              item.buyerPhone ? `WA: ${escapeHtml(item.buyerPhone)}` : '',
+              item.notes ? escapeHtml(item.notes) : '',
+              createdDate,
+            ].filter(Boolean);
+
+            const waHref = buildWaDirectUrl(item.buyerPhone || '', buildWhatsAppReplyText(item));
+
+            return `
+              <article class="history-item" data-id="${escapeHtml(item.id)}">
+                <div class="history-top">
+                  <div>
+                    <div class="history-store">${title}</div>
+                    <div class="history-sub">${subParts.join(' &bull; ')}</div>
+                  </div>
+                  <span class="badge ${planBadgeClass}">${escapeHtml(item.planLabel)}</span>
+                </div>
+                <div class="history-code mono">${escapeHtml(item.code)}</div>
+                <div class="history-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="copy-code">Salin Kode</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="copy-wa">Salin Pesan WA</button>
+                  <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Kirim WA</a>
+                  <button type="button" class="btn btn-danger-soft btn-sm" data-action="delete">Hapus</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Lock gate listeners
+      el.btnToggleSecret.addEventListener('click', () => {
+        const isPw = el.secretInput.type === 'password';
+        el.secretInput.type = isPw ? 'text' : 'password';
+        el.btnToggleSecret.textContent = isPw ? 'Sembunyikan' : 'Lihat';
+      });
+
+      el.unlockForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const entered = el.secretInput.value.trim();
+        if (entered.length < 6) {
+          showToast('Masukkan Kunci Rahasia Admin yang valid.');
+          el.secretInput.focus();
+          return;
+        }
+        adminSecret = entered;
+        try {
+          localStorage.setItem(SECRET_STORAGE_KEY, adminSecret);
+        } catch {
+          showToast('Browser tidak mengizinkan simpan lokal, kunci berlaku selama tab terbuka.');
+        }
+        el.secretInput.value = '';
+        syncAuthGate();
+        showToast('Kunci tersimpan aman di perangkat ini!');
+      });
+
+      el.btnClearSecret.addEventListener('click', () => {
+        if (!window.confirm('Hapus Kunci Rahasia Admin dari browser ini? (Riwayat kode tetap aman.)')) {
+          return;
+        }
+        adminSecret = '';
+        try {
+          localStorage.removeItem(SECRET_STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+        syncAuthGate();
+        showToast('Kunci Rahasia dihapus dari browser ini.');
+      });
+
+      // Generator listeners
+      el.waOrderPaste.addEventListener('input', () => {
+        parseWhatsAppOrderText(el.waOrderPaste.value, false);
+      });
+
+      el.btnPasteOrder.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            if (!clip || !clip.trim()) {
+              showToast('Clipboard masih kosong. Salin pesan WA pembeli dulu ya.');
+              return;
+            }
+            el.waOrderPaste.value = clip;
+            const ok = parseWhatsAppOrderText(clip, false);
+            if (ok) showToast('Pesan WA ditempel & terisi otomatis!');
+            return;
+          }
+        } catch {
+          // fallback below for iOS Safari clipboard prompt cancellation
+        }
+        el.waOrderPaste.focus();
+        showToast('Ketuk 2x kotak hijau lalu pilih Tempel.');
+      });
+
+      el.btnParseOrder.addEventListener('click', () => {
+        const ok = parseWhatsAppOrderText(el.waOrderPaste.value, false);
+        if (!ok) showToast('Tempel pesan order WA pembeli ke kotak hijau terlebih dahulu.');
+      });
+
+      el.deviceIdInput.addEventListener('input', () => {
+        const raw = el.deviceIdInput.value;
+        if (raw.includes('\n') || raw.includes('Nama Usaha') || raw.length > 22) {
+          parseWhatsAppOrderText(raw, true);
+        } else {
+          el.deviceIdInput.value = raw.toUpperCase();
+          updateDeviceIdBadge();
+          autoFillFromHistory(el.deviceIdInput.value, el.buyerNameInput.value);
+        }
+      });
+
+      el.buyerNameInput.addEventListener('blur', () => {
+        autoFillFromHistory(el.deviceIdInput.value, el.buyerNameInput.value);
+      });
+
+      el.btnPastePhone.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            if (!clip || !clip.trim()) {
+              showToast('Clipboard kosong.');
+              return;
+            }
+            const detected = extractBuyerPhoneFromText(clip) || normalizePhoneForWa(clip);
+            if (detected) {
+              el.buyerPhoneInput.value = detected;
+              updateBuyerPhoneBadge();
+              updateOpenWaHref();
+              showToast(`Nomor WA ditempel: +${detected}`);
+            } else {
+              showToast('Tidak ditemukan nomor HP/WA yang valid di clipboard.');
+            }
+            return;
+          }
+        } catch {
+          // fallback below
+        }
+        el.buyerPhoneInput.focus();
+        showToast('Ketuk kolom No. WA lalu pilih Tempel.');
+      });
+
+      el.planCards.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPlan(btn.dataset.plan);
+        });
+      });
+
+      el.daysInput.addEventListener('input', updateExpiryPreview);
+
+      el.durationChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          el.daysInput.value = chip.dataset.days;
+          updateExpiryPreview();
+        });
+      });
+
+      el.btnResetForm.addEventListener('click', () => {
+        el.waOrderPaste.value = '';
+        el.parseFeedback.textContent =
+          'Tempel pesan order WA pembeli agar Nama Usaha, Paket, ID Perangkat, dan No. WA langsung terisi otomatis.';
+        el.parseFeedback.style.color = '';
+        el.deviceIdInput.value = '';
+        el.buyerNameInput.value = '';
+        el.buyerPhoneInput.value = '';
+        el.buyerNotesInput.value = '';
+        el.daysInput.value = '30';
+        selectPlan('monthly');
+        updateDeviceIdBadge();
+        updateBuyerPhoneBadge();
+      });
+
+      el.generatorForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!adminSecret) {
+          syncAuthGate();
+          showToast('Masukkan Kunci Rahasia Admin terlebih dahulu.');
+          return;
+        }
+        const deviceId = el.deviceIdInput.value.trim().toUpperCase();
+        if (!deviceId) {
+          showToast('Masukkan ID Perangkat Pembeli terlebih dahulu.');
+          el.deviceIdInput.focus();
+          return;
+        }
+        if (!DEVICE_ID_REGEX.test(deviceId)) {
+          const confirmed = window.confirm(
+            `Format ID "${deviceId}" tidak sesuai pola standar PD-XXXX-XXXX. Tetap buat kode aktivasi?`
+          );
+          if (!confirmed) return;
+        }
+
+        const safeDays =
+          selectedPlan === 'monthly'
+            ? Math.max(1, Math.round(Number(el.daysInput.value || 30)) || 30)
+            : null;
+        const now = new Date();
+        const code = generateActivationCode(adminSecret, deviceId, selectedPlan, safeDays || 30, now);
+        const expiryTag = selectedPlan === 'lifetime' ? 'LIFE' : code.split('-')[1];
+        const planLabel = formatPlanLabel(selectedPlan, safeDays, expiryTag);
+
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          createdAt: now.toISOString(),
+          deviceId,
+          plan: selectedPlan,
+          days: safeDays,
+          expiryTag,
+          planLabel,
+          code,
+          buyerName: el.buyerNameInput.value.trim(),
+          buyerPhone: normalizePhoneForWa(el.buyerPhoneInput.value),
+          notes: el.buyerNotesInput.value.trim(),
+        };
+
+        renderResult(entry);
+        historyItems.unshift(entry);
+        saveHistory();
+        renderHistory();
+        showToast('Kode aktivasi berhasil dibuat!');
+        if (window.innerWidth <= 960 && el.resultSection) {
+          el.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      el.btnCopyCode.addEventListener('click', () => {
+        if (!currentResult) return;
+        copyTextToClipboard(currentResult.code, 'Kode aktivasi disalin!');
+      });
+
+      el.btnCopyLink.addEventListener('click', () => {
+        if (!currentResult) return;
+        copyTextToClipboard(buildActivationLink(currentResult.code), 'Link aktivasi 1-klik disalin!');
+      });
+
+      el.btnCopyWaText.addEventListener('click', () => {
+        if (!currentResult) return;
+        copyTextToClipboard(el.waReplyTextarea.value, 'Pesan WhatsApp disalin!');
+      });
+
+      el.waReplyTextarea.addEventListener('input', updateOpenWaHref);
+      el.buyerPhoneInput.addEventListener('input', () => {
+        updateBuyerPhoneBadge();
+        updateOpenWaHref();
+      });
+
+      el.btnVerifyCode.addEventListener('click', () => {
+        const deviceId = el.verifyDeviceInput.value.trim().toUpperCase();
+        const code = el.verifyCodeInput.value.trim();
+        if (!deviceId) {
+          el.verifyResult.className = 'verify-result badge-warn';
+          el.verifyResult.textContent = 'Isi ID Perangkat Pembeli terlebih dahulu.';
+          el.verifyResult.classList.remove('hidden');
+          return;
+        }
+        const res = verifyActivationCode(adminSecret, deviceId, code);
+        el.verifyResult.classList.remove('hidden');
+        if (res.valid) {
+          el.verifyResult.className = 'verify-result badge-valid';
+          if (res.plan === 'lifetime') {
+            el.verifyResult.textContent = `VALID — Paket Pro Seumur Hidup untuk ID ${deviceId}.`;
+          } else {
+            const tag = res.normalizedCode.split('-')[1];
+            el.verifyResult.textContent = `VALID — Paket Pro Bulanan untuk ID ${deviceId}, aktif s/d ${formatIndoDateFromYyyymmdd(tag)}.`;
+          }
+        } else {
+          el.verifyResult.className = 'verify-result badge-error';
+          el.verifyResult.textContent = `TIDAK VALID — ${res.error}`;
+        }
+      });
+
+      el.historySearchInput.addEventListener('input', renderHistory);
+
+      el.historyList.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const card = button.closest('.history-item');
+        if (!card) return;
+        const id = card.dataset.id;
+        const item = historyItems.find((x) => x.id === id);
+        if (!item) return;
+
+        const action = button.dataset.action;
+        if (action === 'copy-code') {
+          copyTextToClipboard(item.code, 'Kode aktivasi disalin!');
+        } else if (action === 'copy-wa') {
+          copyTextToClipboard(buildWhatsAppReplyText(item), 'Pesan WA disalin!');
+        } else if (action === 'delete') {
+          if (!window.confirm(`Hapus riwayat kode untuk ${item.buyerName || item.deviceId}?`)) return;
+          historyItems = historyItems.filter((x) => x.id !== id);
+          saveHistory();
+          renderHistory();
+          showToast('Riwayat dihapus.');
+        }
+      });
+
+      el.btnExportCsv.addEventListener('click', () => {
+        if (historyItems.length === 0) {
+          showToast('Belum ada riwayat untuk diekspor.');
+          return;
+        }
+        const headers = ['Tanggal', 'Nama Pembeli/Usaha', 'No WA', 'ID Perangkat', 'Paket', 'Kode Aktivasi', 'Catatan'];
+        const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = historyItems.map((item) =>
+          [item.createdAt, item.buyerName, item.buyerPhone, item.deviceId, item.planLabel, item.code, item.notes]
+            .map(csvCell)
+            .join(',')
+        );
+        const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+        triggerDownload(`riwayat-lisensi-pantauduit-${formatUtcYyyymmdd(new Date())}.csv`, csv, 'text/csv;charset=utf-8');
+        showToast('File Excel riwayat lisensi diunduh!');
+      });
+
+      el.btnBackupJson.addEventListener('click', () => {
+        const payload = JSON.stringify({ app: 'PantauDuit-Admin', exportedAt: new Date().toISOString(), items: historyItems }, null, 2);
+        triggerDownload(`backup-lisensi-pantauduit-${formatUtcYyyymmdd(new Date())}.json`, payload, 'application/json');
+        showToast('File cadangan diunduh!');
+      });
+
+      el.btnImportJson.addEventListener('click', () => {
+        el.importJsonFile.click();
+      });
+
+      el.importJsonFile.addEventListener('change', async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const imported = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.items) ? parsed.items : null;
+          if (!imported) throw new Error('Format file cadangan tidak dikenali');
+
+          const existingIds = new Set(historyItems.map((x) => `${x.deviceId}:${x.code}`));
+          let added = 0;
+          for (const raw of imported) {
+            if (!raw || !raw.deviceId || !raw.code) continue;
+            const key = `${raw.deviceId}:${raw.code}`;
+            if (existingIds.has(key)) continue;
+            existingIds.add(key);
+            historyItems.push({
+              id: raw.id || `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              createdAt: raw.createdAt || new Date().toISOString(),
+              deviceId: String(raw.deviceId),
+              plan: raw.plan === 'lifetime' ? 'lifetime' : 'monthly',
+              days: raw.days ?? null,
+              expiryTag: String(raw.expiryTag || (raw.plan === 'lifetime' ? 'LIFE' : '')),
+              planLabel: String(raw.planLabel || raw.plan || ''),
+              code: String(raw.code),
+              buyerName: String(raw.buyerName || ''),
+              buyerPhone: String(raw.buyerPhone || ''),
+              notes: String(raw.notes || ''),
+            });
+            added += 1;
+          }
+          historyItems.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+          saveHistory();
+          renderHistory();
+          showToast(`Pemulihan selesai: ${added} data baru ditambahkan.`);
+        } catch {
+          showToast('File cadangan tidak valid.');
+        } finally {
+          el.importJsonFile.value = '';
+        }
+      });
+
+      // Initialize
+      syncAuthGate();
+      updateDeviceIdBadge();
+      updateBuyerPhoneBadge();
+      updateExpiryPreview();
+      renderHistory();
+    </script>
+  </body>
+</html>
