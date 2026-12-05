@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#059669" />
-    <title>Aktifkan PantauDuit Pro</title>
+    <title>Aktifkan Pundia Pro</title>
     <style>
       * {
         box-sizing: border-box;
@@ -186,12 +186,12 @@
         </g>
       </svg>
 
-      <div class="kicker">PantauDuit Pro</div>
+      <div class="kicker">Pundia Pro</div>
 
       <section id="validView">
-        <h1>Membuka PantauDuit...</h1>
+        <h1>Membuka Pundia...</h1>
         <p class="desc">
-          Ketuk tombol hijau di bawah jika aplikasi PantauDuit tidak terbuka otomatis dalam 1–2 detik.
+          Ketuk tombol hijau di bawah jika aplikasi Pundia tidak terbuka otomatis dalam 1–2 detik.
         </p>
 
         <div class="code-box">
@@ -200,7 +200,7 @@
         </div>
 
         <a id="openAppBtn" href="#" class="btn btn-primary">
-          Buka PantauDuit &amp; Aktifkan Pro
+          Buka Pundia &amp; Aktifkan Pro
         </a>
 
         <button id="copyCodeBtn" type="button" class="btn btn-secondary">
@@ -212,7 +212,7 @@
         <div class="steps">
           <strong>Cara manual jika aplikasi belum otomatis aktif:</strong><br />
           1. Tekan <strong>Salin Kode Aktivasi</strong> di atas<br />
-          2. Buka aplikasi <strong>PantauDuit</strong> di HP kamu<br />
+          2. Buka aplikasi <strong>Pundia</strong> di HP kamu<br />
           3. Masuk ke <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>, tempel kode, lalu tekan <strong>Aktifkan</strong>
         </div>
       </section>
@@ -220,10 +220,10 @@
       <section id="invalidView" class="hidden">
         <h1>Link Aktivasi Belum Lengkap</h1>
         <p class="desc" style="margin-bottom: 14px">
-          Halaman ini khusus untuk mengaktifkan paket Pro PantauDuit langsung dari link WhatsApp resmi Admin.
+          Halaman ini khusus untuk mengaktifkan paket Pro Pundia langsung dari link WhatsApp resmi Admin.
         </p>
         <p class="desc">
-          Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDM-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi PantauDuit lalu masukkan di menu <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>.
+          Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDM-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi Pundia lalu masukkan di menu <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>.
         </p>
       </section>
     </main>
@@ -253,11 +253,11 @@
         }
 
         var encoded = encodeURIComponent(code);
-        var schemeUrl = 'pantauduit://activate?code=' + encoded;
+        var schemeUrl = 'pundia://activate?code=' + encoded;
         var intentUrl =
           'intent://activate?code=' +
           encoded +
-          '#Intent;scheme=pantauduit;package=com.pantauduit.app;end';
+          '#Intent;scheme=pundia;package=com.pundia.app;end';
 
         var isAndroid = /Android/i.test(navigator.userAgent || '');
         var launchUrl = isAndroid ? intentUrl : schemeUrl;

@@ -4,8 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#059669" />
-    <title>PantauDuit — Kelola Kas, Stok &amp; Tempo Usaha UMKM</title>
+    <title>Pundia — Aplikasi Kas, Stok &amp; Tempo Usaha UMKM</title>
     <style>
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         margin: 0;
         min-height: 100dvh;
@@ -17,47 +21,159 @@
         justify-content: center;
         padding: 20px;
       }
+
       .card {
-        max-width: 420px;
+        max-width: 440px;
         width: 100%;
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 24px;
-        padding: 24px;
+        border-radius: 26px;
+        padding: 26px 24px;
         text-align: center;
         box-shadow: 0 18px 40px -12px rgba(6, 78, 59, 0.14);
       }
-      h1 {
-        margin: 12px 0 8px;
-        font-size: 22px;
-        font-weight: 800;
+
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        box-shadow: 0 10px 24px rgba(5, 150, 105, 0.25);
       }
+
+      .kicker {
+        margin-top: 14px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #059669;
+      }
+
+      h1 {
+        margin: 6px 0 8px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
       p {
         margin: 0;
         font-size: 14px;
         line-height: 1.6;
         color: #475569;
       }
+
+      .features {
+        margin: 18px 0 0;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #334155;
+      }
+
+      .features div + div {
+        margin-top: 6px;
+      }
+
       a.btn {
         margin-top: 18px;
-        display: inline-block;
+        width: 100%;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         padding: 12px 18px;
-        border-radius: 14px;
+        border-radius: 16px;
         background: #059669;
         color: #ffffff;
         text-decoration: none;
-        font-weight: 700;
+        font-weight: 800;
         font-size: 14px;
+        box-shadow: 0 10px 22px rgba(5, 150, 105, 0.24);
+      }
+
+      a.btn:hover {
+        background: #047857;
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+        color: #64748b;
+      }
+
+      .footer a {
+        color: #059669;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
       }
     </style>
   </head>
   <body>
     <main class="card">
-      <h1>PantauDuit</h1>
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <clipPath id="pd-home-clip">
+            <rect width="512" height="512" rx="112" />
+          </clipPath>
+          <linearGradient id="pd-home-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="55%" stop-color="#059669" />
+            <stop offset="100%" stop-color="#064e3b" />
+          </linearGradient>
+          <linearGradient id="pd-home-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="48%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#pd-home-clip)">
+          <rect width="512" height="512" fill="url(#pd-home-bg)" />
+          <path
+            d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+            fill="#ffffff"
+            fill-rule="evenodd"
+          />
+          <circle cx="256" cy="214" r="50" fill="url(#pd-home-gold)" />
+          <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+        </g>
+      </svg>
+
+      <div class="kicker">Aplikasi Pembukuan UMKM</div>
+      <h1>Pundia</h1>
       <p>
-        Aplikasi pencatatan kas, stok barang, DP/Tempo, dan laporan laba-rugi untuk pelaku UMKM Indonesia.
+        Catat kas Tunai, Bank &amp; E-Wallet, stok barang, cicilan DP/Tempo, dan laba bersih usaha — tersimpan aman langsung di HP tanpa perlu internet.
       </p>
-      <a class="btn" href="./aktifkan.html">Halaman Aktivasi Pro</a>
+
+      <div class="features">
+        <div>&#10003; Multi-kantong saldo real-time &amp; pisah Uang Pribadi</div>
+        <div>&#10003; Pengingat Tempo &amp; kirim nota WhatsApp rapi</div>
+        <div>&#10003; Stok barang otomatis terpotong &amp; cek stok fisik</div>
+        <div>&#10003; Laporan laba-rugi jelas, nyaman dibaca pemilik usaha</div>
+      </div>
+
+      <a class="btn" href="./aktifkan.html">Halaman Aktivasi Pundia Pro</a>
+
+      <footer class="footer">
+        <a href="./privasi.html">Kebijakan Privasi</a>
+        <span>&bull;</span>
+        <a href="https://wa.me/6287725757116" target="_blank" rel="noopener noreferrer">Hubungi Admin</a>
+      </footer>
     </main>
   </body>
 </html>

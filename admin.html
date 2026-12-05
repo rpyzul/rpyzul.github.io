@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#059669" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Admin PD" />
-    <title>Admin PantauDuit — Generator Lisensi</title>
+    <meta name="apple-mobile-web-app-title" content="Admin Pundia" />
+    <title>Admin Pundia — Generator Lisensi</title>
     <style>
       :root {
         --bg: #f1f5f9;
@@ -755,7 +755,7 @@
           </svg>
           <div>
             <div class="brand-kicker" style="color: #059669">Panel Khusus Owner</div>
-            <h1 style="margin: 2px 0 0; font-size: 19px; font-weight: 800">Admin PantauDuit</h1>
+            <h1 style="margin: 2px 0 0; font-size: 19px; font-weight: 800">Admin Pundia</h1>
           </div>
         </div>
 
@@ -822,7 +822,7 @@
             </svg>
             <div>
               <div class="brand-kicker">Panel Web Admin (iPhone &amp; HP)</div>
-              <h1 class="brand-title">Generator Lisensi PantauDuit</h1>
+              <h1 class="brand-title">Generator Lisensi Pundia</h1>
               <p class="brand-sub">Buat kode &amp; link aktivasi Pro langsung dari Safari iPhone / browser HP</p>
             </div>
           </div>
@@ -856,7 +856,7 @@
                 <textarea
                   id="waOrderPaste"
                   rows="3"
-                  placeholder="Contoh: Halo Admin PantauDuit... Nama Usaha: Toko Berkah... ID Perangkat: PD-A4F9-K2M8... No. WA: 08123456789"
+                  placeholder="Contoh: Halo Admin Pundia... Nama Usaha: Toko Berkah... ID Perangkat: PD-A4F9-K2M8... No. WA: 08123456789"
                 ></textarea>
                 <div class="hint" id="parseFeedback">
                   Tempel pesan order WA pembeli agar Nama Usaha, Paket, ID Perangkat, dan No. WA langsung terisi otomatis.
@@ -1210,9 +1210,11 @@
       }
       // <WEB_ADMIN_CORE_END>
 
-      const ACTIVATION_WEB_BASE_URL = 'https://rpyzul.github.io/aktifkan.html';
-      const SECRET_STORAGE_KEY = 'pantauduit-admin-web-secret-v1';
-      const HISTORY_STORAGE_KEY = 'pantauduit-admin-license-history-v1';
+      const ACTIVATION_WEB_BASE_URL = 'https://pundia.my.id/aktifkan.html';
+      const SECRET_STORAGE_KEY = 'pundia-admin-web-secret-v1';
+      const HISTORY_STORAGE_KEY = 'pundia-admin-license-history-v1';
+      const LEGACY_SECRET_STORAGE_KEY = 'pantauduit-admin-web-secret-v1';
+      const LEGACY_HISTORY_STORAGE_KEY = 'pantauduit-admin-license-history-v1';
       const DEVICE_ID_REGEX = /^PD-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 
       let adminSecret = loadSavedSecret();
@@ -1280,7 +1282,11 @@
 
       function loadSavedSecret() {
         try {
-          return (localStorage.getItem(SECRET_STORAGE_KEY) || '').trim();
+          return (
+            localStorage.getItem(SECRET_STORAGE_KEY) ||
+            localStorage.getItem(LEGACY_SECRET_STORAGE_KEY) ||
+            ''
+          ).trim();
         } catch {
           return '';
         }
@@ -1343,9 +1349,9 @@
         const greeting = entry.buyerName ? `Terima kasih *${entry.buyerName}*! ` : 'Terima kasih! ';
         const activationLink = buildActivationLink(entry.code);
         return [
-          `${greeting}Pembayaran *${entry.planLabel}* PantauDuit sudah kami terima.`,
+          `${greeting}Pembayaran *${entry.planLabel}* Pundia sudah kami terima.`,
           '',
-          `Klik link di bawah ini dari HP yang terpasang PantauDuit (ID: ${entry.deviceId}) untuk mengaktifkan otomatis:`,
+          `Klik link di bawah ini dari HP yang terpasang Pundia (ID: ${entry.deviceId}) untuk mengaktifkan otomatis:`,
           activationLink,
           '',
           `Atau masukkan kode manual: *${entry.code}*`,
@@ -1556,7 +1562,9 @@
 
       function loadHistory() {
         try {
-          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          const raw =
+            localStorage.getItem(HISTORY_STORAGE_KEY) ||
+            localStorage.getItem(LEGACY_HISTORY_STORAGE_KEY);
           if (!raw) return [];
           const parsed = JSON.parse(raw);
           return Array.isArray(parsed) ? parsed : [];
@@ -1688,6 +1696,7 @@
         adminSecret = '';
         try {
           localStorage.removeItem(SECRET_STORAGE_KEY);
+          localStorage.removeItem(LEGACY_SECRET_STORAGE_KEY);
         } catch {
           // ignore
         }
@@ -1933,13 +1942,13 @@
             .join(',')
         );
         const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
-        triggerDownload(`riwayat-lisensi-pantauduit-${formatUtcYyyymmdd(new Date())}.csv`, csv, 'text/csv;charset=utf-8');
+        triggerDownload(`riwayat-lisensi-pundia-${formatUtcYyyymmdd(new Date())}.csv`, csv, 'text/csv;charset=utf-8');
         showToast('File Excel riwayat lisensi diunduh!');
       });
 
       el.btnBackupJson.addEventListener('click', () => {
-        const payload = JSON.stringify({ app: 'PantauDuit-Admin', exportedAt: new Date().toISOString(), items: historyItems }, null, 2);
-        triggerDownload(`backup-lisensi-pantauduit-${formatUtcYyyymmdd(new Date())}.json`, payload, 'application/json');
+        const payload = JSON.stringify({ app: 'Pundia-Admin', exportedAt: new Date().toISOString(), items: historyItems }, null, 2);
+        triggerDownload(`backup-lisensi-pundia-${formatUtcYyyymmdd(new Date())}.json`, payload, 'application/json');
         showToast('File cadangan diunduh!');
       });
 
