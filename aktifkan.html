@@ -223,7 +223,7 @@
           Halaman ini khusus untuk mengaktifkan paket Pro Pundia langsung dari link WhatsApp resmi Admin.
         </p>
         <p class="desc">
-          Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDM-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi Pundia lalu masukkan di menu <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>.
+          Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDA-30D-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi Pundia lalu masukkan di menu <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>.
         </p>
       </section>
     </main>
@@ -239,7 +239,9 @@
             raw = hashParams.get('code') || hashParams.get('kode') || '';
           }
           var normalized = String(raw).trim().toUpperCase().replace(/\s+/g, '');
-          return /^PD[ML]-[A-Z0-9]+-[A-Z0-9]+$/.test(normalized) ? normalized : '';
+          return /^(?:PD[ML]-[A-Z0-9]+-[A-Z0-9]+|PDA-\d{1,4}D-[A-Z0-9]{4}-[A-Z0-9]{8})$/.test(normalized)
+            ? normalized
+            : '';
         }
 
         var code = getCodeFromUrl();

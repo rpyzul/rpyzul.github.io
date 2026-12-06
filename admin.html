@@ -889,7 +889,7 @@
                         <span class="badge badge-neutral">Fleksibel</span>
                       </div>
                       <div class="plan-price">Rp 29.000 / bulan</div>
-                      <div class="plan-note">Aktif sesuai jumlah hari (default 30 hari)</div>
+                      <div class="plan-note">Tambah durasi Pro (default +30 hari, otomatis akumulasi)</div>
                     </button>
                     <button type="button" class="plan-card" data-plan="lifetime">
                       <div class="plan-name">
@@ -904,7 +904,7 @@
 
                 <div id="durationPanel" class="duration-panel">
                   <div class="label-row">
-                    <label class="field-label" for="daysInput">Masa Aktif (Hari)</label>
+                    <label class="field-label" for="daysInput">Tambah Durasi (Hari)</label>
                     <span id="expiryPreviewBadge" class="badge badge-valid"></span>
                   </div>
                   <input id="daysInput" type="number" min="1" max="3650" value="30" />
@@ -959,7 +959,7 @@
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="verifyCodeInput">Kode Aktivasi</label>
-                    <input id="verifyCodeInput" type="text" class="mono" placeholder="PDM-20261231-XXXXXXXX" />
+                    <input id="verifyCodeInput" type="text" class="mono" placeholder="PDA-30D-XXXX-XXXXXXXX" />
                   </div>
                 </div>
                 <button type="button" id="btnVerifyCode" class="btn btn-secondary" style="width: 100%">
@@ -1067,10 +1067,19 @@
     <script>
       // <WEB_ADMIN_CORE_START>
       const ADMIN_WA_NUMBER = '6287725757116';
+      const LICENSE_DEVICE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-      function computeLicenseSignature(secret, deviceId, planTag, expiryTag) {
+      function generateLicenseNonce(length = 4) {
+        let out = '';
+        for (let i = 0; i < length; i++) {
+          out += LICENSE_DEVICE_CHARS[Math.floor(Math.random() * LICENSE_DEVICE_CHARS.length)];
+        }
+        return out;
+      }
+
+      function computeLicenseSignature(secret, deviceId, planTag, detailTag) {
         const cleanSecret = String(secret || '').trim();
-        const payload = `${cleanSecret}:${deviceId.trim().toUpperCase()}:${planTag}:${expiryTag}`;
+        const payload = `${cleanSecret}:${deviceId.trim().toUpperCase()}:${planTag}:${detailTag}`;
         let h1 = 0x9e3779b9 ^ payload.length;
         let h2 = 0x85ebca6b ^ payload.length;
         for (let i = 0; i < payload.length; i++) {
@@ -1090,19 +1099,25 @@
         return `${y}${m}${d}`;
       }
 
-      function generateActivationCode(secret, deviceId, plan, days = 30, now = new Date()) {
+      function generateActivationCode(secret, deviceId, plan, days = 30, _now = new Date(), nonce = '') {
         const normalizedDevice = deviceId.trim().toUpperCase();
         if (plan === 'lifetime') {
           const sig = computeLicenseSignature(secret, normalizedDevice, 'PDL', 'LIFE');
           return `PDL-LIFE-${sig}`;
         }
 
-        const safeDays = Number.isFinite(Number(days)) && Number(days) > 0 ? Math.round(Number(days)) : 30;
-        const baseMs = now instanceof Date ? now.getTime() : Date.now();
-        const expDate = new Date(baseMs + safeDays * 86_400_000);
-        const expTag = formatUtcYyyymmdd(expDate);
-        const sig = computeLicenseSignature(secret, normalizedDevice, 'PDM', expTag);
-        return `PDM-${expTag}-${sig}`;
+        const parsedDays = Math.round(Number(days));
+        const safeDays =
+          Number.isFinite(parsedDays) && parsedDays >= 1
+            ? Math.min(3650, parsedDays)
+            : 30;
+        const cleanNonce =
+          nonce && /^[A-Z0-9]{4}$/i.test(String(nonce).trim())
+            ? String(nonce).trim().toUpperCase()
+            : generateLicenseNonce(4);
+        const detailTag = `${safeDays}D-${cleanNonce}`;
+        const sig = computeLicenseSignature(secret, normalizedDevice, 'PDA', detailTag);
+        return `PDA-${detailTag}-${sig}`;
       }
 
       function verifyActivationCode(secret, deviceId, rawCode, now = new Date()) {
@@ -1112,10 +1127,35 @@
         }
 
         const parts = normalizedCode.split('-');
+        if (parts.length === 4 && parts[0] === 'PDA') {
+          const [, durationTag, nonce, sig] = parts;
+          const durationMatch = /^(\d{1,4})D$/.exec(durationTag);
+          const daysToAdd = durationMatch ? Number(durationMatch[1]) : 0;
+          if (!durationMatch || daysToAdd < 1 || daysToAdd > 3650) {
+            return { valid: false, error: 'Format durasi hari kode aktivasi tidak valid.' };
+          }
+          if (!/^[A-Z0-9]{4}$/.test(nonce)) {
+            return { valid: false, error: 'Nomor seri unik kode aktivasi tidak valid.' };
+          }
+          const expectedSig = computeLicenseSignature(secret, deviceId, 'PDA', `${daysToAdd}D-${nonce}`);
+          if (sig !== expectedSig) {
+            return {
+              valid: false,
+              error: 'Kode aktivasi tidak cocok dengan ID Perangkat ini atau kunci rahasia berbeda.',
+            };
+          }
+          return {
+            valid: true,
+            plan: 'monthly',
+            daysToAdd,
+            normalizedCode,
+          };
+        }
+
         if (parts.length !== 3) {
           return {
             valid: false,
-            error: 'Format kode tidak valid. Contoh: PDM-20261231-A1B2C3D4 atau PDL-LIFE-A1B2C3D4',
+            error: 'Format kode tidak valid. Contoh: PDA-30D-4K9M-A1B2C3D4 atau PDL-LIFE-A1B2C3D4',
           };
         }
 
@@ -1338,6 +1378,10 @@
 
       function formatPlanLabel(plan, days, expiryTag) {
         if (plan === 'lifetime') return 'Pro Seumur Hidup';
+        if (/^\d+D$/i.test(String(expiryTag || ''))) {
+          const d = Number.parseInt(expiryTag, 10) || days || 30;
+          return `Pro Bulanan (+${d} Hari)`;
+        }
         return `Pro Bulanan (${days} hari, s/d ${formatIndoDateFromYyyymmdd(expiryTag)})`;
       }
 
@@ -1456,11 +1500,12 @@
       function updateExpiryPreview() {
         if (selectedPlan !== 'monthly') return;
         const parsed = Number(el.daysInput.value || 30);
-        const safeDays = Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : 30;
+        const safeDays =
+          Number.isFinite(parsed) && parsed > 0 ? Math.min(3650, Math.round(parsed)) : 30;
         const expDate = new Date(Date.now() + safeDays * 86_400_000);
         const tag = formatUtcYyyymmdd(expDate);
-        el.expiryPreviewBadge.textContent = `Kode tanggal: ${tag}`;
-        el.expiryPreviewText.textContent = `Berlaku ${safeDays} hari sampai dengan ${formatIndoDateFromYyyymmdd(tag)} (23:59 UTC).`;
+        el.expiryPreviewBadge.textContent = `Kode durasi: +${safeDays} Hari`;
+        el.expiryPreviewText.textContent = `Menambah +${safeDays} hari ke masa aktif Pro pembeli (jika masih Trial / sudah habis, aktif s/d ${formatIndoDateFromYyyymmdd(tag)}).`;
         el.durationChips.forEach((chip) => {
           chip.classList.toggle('active', Number(chip.dataset.days) === safeDays);
         });
@@ -1538,7 +1583,11 @@
 
         el.resultDeviceMeta.textContent = `ID: ${entry.deviceId}`;
         el.resultExpiryMeta.textContent =
-          entry.plan === 'lifetime' ? 'Aktif Selamanya' : `s/d ${formatIndoDateFromYyyymmdd(entry.expiryTag)}`;
+          entry.plan === 'lifetime'
+            ? 'Aktif Selamanya'
+            : /^\d+D$/i.test(String(entry.expiryTag || ''))
+              ? `Tambah +${Number.parseInt(entry.expiryTag, 10) || entry.days || 30} Hari`
+              : `s/d ${formatIndoDateFromYyyymmdd(entry.expiryTag)}`;
         el.resultCodeValue.textContent = entry.code;
         el.resultActivationLink.textContent = buildActivationLink(entry.code);
 
@@ -1827,7 +1876,7 @@
 
         const safeDays =
           selectedPlan === 'monthly'
-            ? Math.max(1, Math.round(Number(el.daysInput.value || 30)) || 30)
+            ? Math.max(1, Math.min(3650, Math.round(Number(el.daysInput.value || 30)) || 30))
             : null;
         const now = new Date();
         const code = generateActivationCode(adminSecret, deviceId, selectedPlan, safeDays || 30, now);
@@ -1894,6 +1943,8 @@
           el.verifyResult.className = 'verify-result badge-valid';
           if (res.plan === 'lifetime') {
             el.verifyResult.textContent = `VALID — Paket Pro Seumur Hidup untuk ID ${deviceId}.`;
+          } else if (res.daysToAdd) {
+            el.verifyResult.textContent = `VALID — Kode Tambah +${res.daysToAdd} Hari Pro Bulanan untuk ID ${deviceId}.`;
           } else {
             const tag = res.normalizedCode.split('-')[1];
             el.verifyResult.textContent = `VALID — Paket Pro Bulanan untuk ID ${deviceId}, aktif s/d ${formatIndoDateFromYyyymmdd(tag)}.`;
