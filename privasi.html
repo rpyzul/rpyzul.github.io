@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F3F6F5" />
+    <meta name="theme-color" content="#6EE7B7" />
     <title>Kebijakan Privasi | Pundia</title>
     <link rel="canonical" href="https://pundia.my.id/privasi.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +33,7 @@
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) {
-          meta.setAttribute('content', theme === 'dark' ? '#081210' : '#F3F6F5');
+          meta.setAttribute('content', theme === 'dark' ? '#06241C' : '#6EE7B7');
         }
       })();
     </script>
@@ -44,16 +44,27 @@
         --surface: #ffffff;
         --surface-recessed: #e6f0ec;
         --surface-tint: #e6f4ef;
-        --border: rgba(7, 34, 27, 0.1);
-        --border-strong: rgba(7, 34, 27, 0.2);
+        --hero-bg: #6ee7b7;
+        --hero-ink: #052e24;
+        --hero-border: rgba(5, 46, 36, 0.16);
+        --toggle-bg: #e6f4ef;
+        --toggle-hover: #ffffff;
+        --toggle-border: #064e3b;
+        --toggle-ink: #052e24;
+        --highlight-bg: #e6f4ef;
+        --highlight-border: #065f46;
+        --highlight-ink: #052e24;
+        --border: rgba(7, 34, 27, 0.12);
+        --border-strong: #5d7b72;
         --text: #07221b;
         --text-muted: #435a53;
         --cta-mint: #6ee7b7;
         --cta-mint-hover: #5adba7;
+        --cta-mint-border: #065f46;
         --cta-mint-ink: #052e24;
         --accent-text: #065f46;
-        --focus-ring: #065f46;
-        --shadow-card: 0 16px 38px -14px rgba(6, 78, 59, 0.14);
+        --focus-ring: #052e24;
+        --shadow-card: 0 1rem 2.375rem -0.875rem rgba(6, 78, 59, 0.14);
         color-scheme: light;
       }
 
@@ -62,16 +73,27 @@
         --surface: #101d1a;
         --surface-recessed: #182924;
         --surface-tint: #132a23;
-        --border: rgba(240, 253, 249, 0.11);
-        --border-strong: rgba(240, 253, 249, 0.22);
+        --hero-bg: #06241c;
+        --hero-ink: #f0fdf9;
+        --hero-border: rgba(240, 253, 249, 0.14);
+        --toggle-bg: #182924;
+        --toggle-hover: #213831;
+        --toggle-border: #74958a;
+        --toggle-ink: #f0fdf9;
+        --highlight-bg: #0b382c;
+        --highlight-border: #74958a;
+        --highlight-ink: #f0fdf9;
+        --border: rgba(240, 253, 249, 0.12);
+        --border-strong: #74958a;
         --text: #f0fdf9;
         --text-muted: #b6ccc4;
         --cta-mint: #6ee7b7;
         --cta-mint-hover: #86efca;
+        --cta-mint-border: #6ee7b7;
         --cta-mint-ink: #04241c;
         --accent-text: #6ee7b7;
         --focus-ring: #6ee7b7;
-        --shadow-card: 0 20px 44px -14px rgba(0, 0, 0, 0.6);
+        --shadow-card: 0 1.25rem 2.75rem -0.875rem rgba(0, 0, 0, 0.6);
         color-scheme: dark;
       }
 
@@ -85,10 +107,13 @@
         margin: 0;
         min-height: 100dvh;
         font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        font-size: 1rem;
         background: var(--bg);
         color: var(--text);
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
         overflow-x: clip;
       }
 
@@ -101,80 +126,115 @@
         cursor: pointer;
       }
 
+      button:disabled {
+        cursor: not-allowed;
+      }
+
       :focus-visible {
-        outline: 3px solid var(--focus-ring);
-        outline-offset: 2px;
+        outline: 0.1875rem solid var(--focus-ring);
+        outline-offset: 0.125rem;
       }
 
       .skip-link {
         position: absolute;
-        left: 12px;
-        top: -64px;
+        left: 0.75rem;
+        top: -4rem;
         z-index: 100;
-        padding: 10px 16px;
-        border-radius: 12px;
-        background: var(--cta-mint);
-        color: var(--cta-mint-ink);
+        padding: 0.625rem 1rem;
+        border-radius: 0.75rem;
+        background: var(--hero-ink);
+        color: var(--hero-bg);
+        font-size: 0.9375rem;
         font-weight: 800;
         text-decoration: none;
       }
 
       .skip-link:focus {
-        top: 12px;
+        top: 0.75rem;
       }
 
       .topbar {
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        border-bottom: 1px solid var(--hero-border);
       }
 
       .topbar-inner {
-        max-width: 760px;
+        max-width: 47.5rem;
         margin: 0 auto;
-        padding: 10px 18px;
+        padding: 0.625rem 1.125rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 0.75rem;
+        flex-wrap: wrap;
       }
 
       .brand-link {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        min-height: 44px;
+        gap: 0.625rem;
+        min-height: 2.75rem;
         text-decoration: none;
-        color: var(--text);
+        color: var(--hero-ink);
         font-weight: 800;
-        font-size: 1rem;
+        font-size: 1.0625rem;
+        letter-spacing: -0.02em;
       }
 
       .brand-link svg {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
+        width: 2.125rem;
+        height: 2.125rem;
+        border-radius: 0.625rem;
         flex-shrink: 0;
+        display: block;
+      }
+
+      .topbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .topbar-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 999px;
+        color: var(--hero-ink);
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .topbar-link:hover {
+        background: var(--toggle-bg);
+        color: var(--toggle-ink);
       }
 
       .theme-toggle {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        min-width: 44px;
-        min-height: 44px;
-        padding: 8px 13px;
+        gap: 0.375rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.875rem;
         border-radius: 999px;
-        border: 1px solid var(--border-strong);
-        background: var(--surface-recessed);
-        color: var(--text);
+        border: 1.5px solid var(--toggle-border);
+        background: var(--toggle-bg);
+        color: var(--toggle-ink);
         font-family: inherit;
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         font-weight: 700;
+        transition: background-color 0.15s ease;
       }
 
       .theme-toggle:hover {
-        background: var(--surface-tint);
+        background: var(--toggle-hover);
       }
 
       [data-theme='light'] #themeIconSun,
@@ -183,73 +243,81 @@
       }
 
       .theme-toggle svg {
-        width: 18px;
-        height: 18px;
+        width: 1.125rem;
+        height: 1.125rem;
         flex-shrink: 0;
       }
 
       .page-wrap {
-        max-width: 760px;
+        flex: 1;
+        width: 100%;
+        max-width: 47.5rem;
         margin: 0 auto;
-        padding: 24px 16px 48px;
+        padding: 1.5rem 1rem 2rem;
       }
 
       .card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 26px;
-        padding: 28px 24px;
+        border-radius: 1.625rem;
+        padding: 1.75rem 1.5rem;
         box-shadow: var(--shadow-card);
       }
 
       .brand-row {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding-bottom: 16px;
+        gap: 0.875rem;
+        padding-bottom: 1.125rem;
         border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
       }
 
       .logo {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.875rem;
         flex-shrink: 0;
+        display: block;
       }
 
       .kicker {
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         font-weight: 800;
         color: var(--accent-text);
       }
 
       h1 {
-        margin: 2px 0 0;
-        font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+        margin: 0.125rem 0 0;
+        font-size: clamp(1.5rem, 3.8vw, 2rem);
         font-weight: 800;
-        line-height: 1.2;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: var(--text);
       }
 
       .updated {
-        margin: 14px 0 0;
+        margin: 0.875rem 0 0;
         font-size: 0.875rem;
         color: var(--text-muted);
       }
 
       .highlight {
-        margin-top: 16px;
-        padding: 15px 17px;
-        border-radius: 18px;
-        background: var(--surface-tint);
-        border: 1px solid var(--border-strong);
+        margin-top: 1rem;
+        padding: 1rem 1.125rem;
+        border-radius: 1.125rem;
+        background: var(--highlight-bg);
+        border: 1.5px solid var(--highlight-border);
         font-size: 0.9375rem;
-        color: var(--text);
+        line-height: 1.6;
+        color: var(--highlight-ink);
       }
 
       h2 {
-        margin: 24px 0 8px;
-        font-size: 1.0625rem;
+        margin: 1.625rem 0 0.5rem;
+        font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
         font-weight: 800;
+        letter-spacing: -0.02em;
         color: var(--accent-text);
       }
 
@@ -270,22 +338,22 @@
       }
 
       ul {
-        margin: 8px 0;
-        padding-left: 20px;
+        margin: 0.5rem 0;
+        padding-left: 1.25rem;
       }
 
       li + li {
-        margin-top: 6px;
+        margin-top: 0.375rem;
       }
 
       .actions {
-        margin-top: 28px;
-        padding-top: 18px;
+        margin-top: 1.75rem;
+        padding-top: 1.125rem;
         border-top: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 0.75rem;
         flex-wrap: wrap;
       }
 
@@ -293,14 +361,17 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 48px;
-        padding: 11px 20px;
+        min-height: 3rem;
+        padding: 0.6875rem 1.375rem;
         border-radius: 999px;
+        border: 1.5px solid var(--cta-mint-border);
         background: var(--cta-mint);
         color: var(--cta-mint-ink);
         text-decoration: none;
         font-weight: 800;
         font-size: 0.9375rem;
+        text-align: center;
+        transition: background-color 0.15s ease;
       }
 
       a.btn:hover {
@@ -310,14 +381,46 @@
       a.link {
         display: inline-flex;
         align-items: center;
-        min-height: 44px;
+        min-height: 2.75rem;
         color: var(--accent-text);
         font-weight: 700;
         text-decoration: none;
         font-size: 0.9375rem;
+        word-break: break-word;
       }
 
       a.link:hover {
+        text-decoration: underline;
+      }
+
+      .site-footer {
+        padding: 0 1rem 2rem;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        max-width: 47.5rem;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem 1rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.25rem 0.375rem;
+        color: var(--accent-text);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .footer-link:hover {
         text-decoration: underline;
       }
 
@@ -364,22 +467,25 @@
           <span>Pundia</span>
         </a>
 
-        <button
-          type="button"
-          id="themeToggle"
-          class="theme-toggle"
-          aria-label="Ganti tema tampilan Terang atau Gelap"
-          aria-pressed="false"
-        >
-          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <span id="themeToggleLabel">Gelap</span>
-        </button>
+        <nav class="topbar-nav" aria-label="Navigasi halaman">
+          <a class="topbar-link" href="./index.html">Beranda</a>
+          <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Ganti tema tampilan Terang atau Gelap"
+            aria-pressed="false"
+          >
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span id="themeToggleLabel">Gelap</span>
+          </button>
+        </nav>
       </div>
     </header>
 
@@ -388,28 +494,28 @@
         <div class="brand-row">
           <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
             <defs>
-              <clipPath id="pd-priv-clip">
+              <clipPath id="pd-priv-card-clip">
                 <rect width="512" height="512" rx="112" />
               </clipPath>
-              <linearGradient id="pd-priv-bg" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="pd-priv-card-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#10b981" />
                 <stop offset="55%" stop-color="#059669" />
                 <stop offset="100%" stop-color="#064e3b" />
               </linearGradient>
-              <linearGradient id="pd-priv-gold" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="pd-priv-card-gold" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fef08a" />
                 <stop offset="48%" stop-color="#fbbf24" />
                 <stop offset="100%" stop-color="#d97706" />
               </linearGradient>
             </defs>
-            <g clip-path="url(#pd-priv-clip)">
-              <rect width="512" height="512" fill="url(#pd-priv-bg)" />
+            <g clip-path="url(#pd-priv-card-clip)">
+              <rect width="512" height="512" fill="url(#pd-priv-card-bg)" />
               <path
                 d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
                 fill="#ffffff"
                 fill-rule="evenodd"
               />
-              <circle cx="256" cy="214" r="50" fill="url(#pd-priv-gold)" />
+              <circle cx="256" cy="214" r="50" fill="url(#pd-priv-card-gold)" />
               <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
             </g>
           </svg>
@@ -491,8 +597,17 @@
       </main>
     </div>
 
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Pundia &bull; pundia.my.id</span>
+        <a class="footer-link" href="./index.html">Beranda</a>
+        <a class="footer-link" href="./aktifkan.html">Aktivasi Pro</a>
+      </div>
+    </footer>
+
     <script>
       (function () {
+        // Theme switcher synced with pundia-web-theme
         var themeToggleBtn = document.getElementById('themeToggle');
         var themeIconSun = document.getElementById('themeIconSun');
         var themeIconMoon = document.getElementById('themeIconMoon');
@@ -503,7 +618,7 @@
           var isDark = theme === 'dark';
           document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
           if (themeMeta) {
-            themeMeta.setAttribute('content', isDark ? '#081210' : '#F3F6F5');
+            themeMeta.setAttribute('content', isDark ? '#06241C' : '#6EE7B7');
           }
           if (themeToggleBtn) {
             themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
