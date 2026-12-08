@@ -1,35 +1,114 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#059669" />
+    <meta name="theme-color" content="#F3F6F5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Admin Pundia" />
-    <title>Admin Pundia — Generator Lisensi</title>
+    <title>Admin Pundia | Generator Lisensi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('pundia-web-theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {
+          theme = 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#081210' : '#F3F6F5');
+        }
+      })();
+    </script>
     <style>
-      :root {
-        --bg: #f1f5f9;
+      :root,
+      [data-theme='light'] {
+        --bg: #f3f6f5;
         --surface: #ffffff;
-        --surface-soft: #f8fafc;
-        --border: #e2e8f0;
-        --border-strong: #cbd5e1;
-        --text: #0f172a;
-        --text-muted: #64748b;
-        --emerald: #059669;
+        --surface-soft: #e6f0ec;
+        --surface-tint: #e6f4ef;
+        --input-bg: #ffffff;
+        --border: rgba(7, 34, 27, 0.12);
+        --border-strong: rgba(7, 34, 27, 0.22);
+        --input-border: #6b837b;
+        --text: #07221b;
+        --text-muted: #435a53;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #5adba7;
+        --cta-mint-ink: #052e24;
+        --emerald: #065f46;
         --emerald-dark: #064e3b;
-        --emerald-soft: #ecfdf5;
-        --emerald-border: #a7f3d0;
+        --accent-text: #065f46;
+        --emerald-soft: #e6f4ef;
+        --emerald-border: rgba(6, 95, 70, 0.35);
         --amber-soft: #fffbeb;
-        --amber-border: #fde68a;
+        --amber-border: #f59e0b;
         --amber-text: #92400e;
+        --warn-text: #92400e;
         --red-soft: #fef2f2;
-        --red-border: #fecaca;
+        --red-border: #fca5a5;
         --red-text: #b91c1c;
-        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-        --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+        --wa-bg: #065f46;
+        --wa-hover: #047857;
+        --wa-ink: #ffffff;
+        --focus-ring: #065f46;
+        --topbar-bg: #064e3b;
+        --toast-bg: #052e24;
+        --shadow-sm: 0 2px 8px -2px rgba(7, 34, 27, 0.06);
+        --shadow-md: 0 14px 32px -12px rgba(6, 78, 59, 0.16);
+        color-scheme: light;
+      }
+
+      [data-theme='dark'] {
+        --bg: #081210;
+        --surface: #101d1a;
+        --surface-soft: #182924;
+        --surface-tint: #132a23;
+        --input-bg: #0c1714;
+        --border: rgba(240, 253, 249, 0.12);
+        --border-strong: rgba(240, 253, 249, 0.24);
+        --input-border: #5d7b72;
+        --text: #f0fdf9;
+        --text-muted: #b6ccc4;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #86efca;
+        --cta-mint-ink: #04241c;
+        --emerald: #065f46;
+        --emerald-dark: #064e3b;
+        --accent-text: #6ee7b7;
+        --emerald-soft: #132a23;
+        --emerald-border: rgba(110, 231, 183, 0.36);
+        --amber-soft: #451a03;
+        --amber-border: #b45309;
+        --amber-text: #fde68a;
+        --warn-text: #fde68a;
+        --red-soft: #450a0a;
+        --red-border: #b91c1c;
+        --red-text: #fca5a5;
+        --wa-bg: #065f46;
+        --wa-hover: #047857;
+        --wa-ink: #ffffff;
+        --focus-ring: #6ee7b7;
+        --topbar-bg: #064e3b;
+        --toast-bg: #182924;
+        --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+        color-scheme: dark;
       }
 
       * {
@@ -38,12 +117,25 @@
 
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
         padding-bottom: env(safe-area-inset-bottom);
+        overflow-x: clip;
+      }
+
+      a[href],
+      button:not(:disabled),
+      summary,
+      label[for] {
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
       }
 
       .lock-wrap {
@@ -52,24 +144,31 @@
         align-items: center;
         justify-content: center;
         padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
-        background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e2e8f0 100%);
+        background: var(--bg);
       }
 
       .lock-card {
         width: 100%;
-        max-width: 420px;
-        background: #ffffff;
+        max-width: 430px;
+        background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 24px;
+        border-radius: 26px;
         padding: 24px 20px;
         box-shadow: var(--shadow-md);
+      }
+
+      .lock-top-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
       }
 
       .lock-brand {
         display: flex;
         align-items: center;
         gap: 12px;
-        margin-bottom: 16px;
       }
 
       .lock-brand svg {
@@ -79,11 +178,31 @@
         flex-shrink: 0;
       }
 
+      .lock-kicker {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--accent-text);
+      }
+
+      .lock-title {
+        margin: 2px 0 0;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .lock-desc {
+        margin: 0 0 16px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
       .topbar {
-        background: linear-gradient(135deg, #065f46 0%, #059669 55%, #047857 100%);
+        background: var(--topbar-bg);
         color: #ffffff;
         padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
-        box-shadow: 0 4px 16px rgba(6, 78, 59, 0.18);
+        border-bottom: 1px solid rgba(167, 243, 208, 0.2);
       }
 
       .topbar-inner {
@@ -110,23 +229,21 @@
       }
 
       .brand-kicker {
-        font-size: 11px;
+        font-size: 0.75rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
         color: #a7f3d0;
       }
 
       .brand-title {
         margin: 2px 0 0;
-        font-size: 19px;
+        font-size: 1.1875rem;
         font-weight: 800;
         letter-spacing: -0.02em;
       }
 
       .brand-sub {
         margin: 2px 0 0;
-        font-size: 12.5px;
+        font-size: 0.8125rem;
         color: #d1fae5;
       }
 
@@ -141,25 +258,32 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 7px 12px;
+        min-height: 44px;
+        padding: 8px 13px;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        font-size: 12px;
-        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        font-size: 0.8125rem;
+        font-weight: 700;
         color: #ffffff;
       }
 
-      .btn-logout {
-        border: 1px solid rgba(255, 255, 255, 0.3);
+      .btn-logout,
+      .btn-topbar-pill {
+        min-height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
         background: rgba(255, 255, 255, 0.16);
         color: #ffffff;
         border-radius: 999px;
-        padding: 7px 12px;
-        font-size: 12px;
+        padding: 8px 14px;
+        font-size: 0.8125rem;
         font-weight: 700;
-        cursor: pointer;
         font-family: inherit;
+      }
+
+      .btn-logout:hover,
+      .btn-topbar-pill:hover {
+        background: rgba(255, 255, 255, 0.24);
       }
 
       .container {
@@ -190,7 +314,7 @@
       .card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 18px;
+        border-radius: 22px;
         padding: 18px;
         box-shadow: var(--shadow-sm);
       }
@@ -210,21 +334,21 @@
 
       .card-title {
         margin: 0;
-        font-size: 16px;
+        font-size: 1.0625rem;
         font-weight: 800;
         letter-spacing: -0.01em;
       }
 
       .card-desc {
         margin: 3px 0 0;
-        font-size: 13px;
+        font-size: 0.875rem;
         color: var(--text-muted);
       }
 
       .quick-paste-box {
         background: var(--emerald-soft);
-        border: 1px dashed #34d399;
-        border-radius: 14px;
+        border: 1px dashed var(--accent-text);
+        border-radius: 16px;
         padding: 13px;
         margin-bottom: 16px;
       }
@@ -239,23 +363,29 @@
       }
 
       .quick-paste-title {
-        font-size: 13px;
+        font-size: 0.875rem;
         font-weight: 700;
-        color: var(--emerald-dark);
+        color: var(--accent-text);
+      }
+
+      .quick-paste-actions {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
       }
 
       label.field-label {
         display: block;
-        font-size: 12.5px;
+        font-size: 0.8125rem;
         font-weight: 700;
-        color: #334155;
+        color: var(--text);
         margin-bottom: 6px;
       }
 
       .hint {
-        font-size: 12px;
+        font-size: 0.8125rem;
         color: var(--text-muted);
-        margin-top: 5px;
+        margin-top: 6px;
       }
 
       input[type='text'],
@@ -265,21 +395,19 @@
       input[type='search'],
       textarea {
         width: 100%;
-        border: 1.5px solid var(--border-strong);
-        border-radius: 12px;
-        padding: 10px 13px;
+        border: 1.5px solid var(--input-border);
+        border-radius: 14px;
+        padding: 11px 13px;
         font-size: 16px;
         font-family: inherit;
         color: var(--text);
-        background: #ffffff;
+        background: var(--input-bg);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
 
       input:focus,
       textarea:focus {
-        outline: none;
-        border-color: var(--emerald);
-        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+        border-color: var(--accent-text);
       }
 
       textarea {
@@ -321,15 +449,15 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        font-size: 11.5px;
+        font-size: 0.75rem;
         font-weight: 700;
-        padding: 3px 9px;
+        padding: 4px 10px;
         border-radius: 999px;
       }
 
       .badge-valid {
         background: var(--emerald-soft);
-        color: var(--emerald-dark);
+        color: var(--accent-text);
         border: 1px solid var(--emerald-border);
       }
 
@@ -346,8 +474,8 @@
       }
 
       .badge-neutral {
-        background: #f1f5f9;
-        color: #475569;
+        background: var(--surface-soft);
+        color: var(--text-muted);
         border: 1px solid var(--border);
       }
 
@@ -379,21 +507,20 @@
         text-align: left;
         background: var(--surface-soft);
         border: 2px solid var(--border);
-        border-radius: 14px;
+        border-radius: 16px;
         padding: 13px 14px;
-        cursor: pointer;
-        transition: all 0.15s ease;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
         font-family: inherit;
+        color: var(--text);
       }
 
       .plan-card.active {
         background: var(--emerald-soft);
-        border-color: var(--emerald);
-        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+        border-color: var(--accent-text);
       }
 
       .plan-name {
-        font-size: 14px;
+        font-size: 0.9375rem;
         font-weight: 800;
         color: var(--text);
         display: flex;
@@ -404,21 +531,22 @@
 
       .plan-price {
         margin-top: 3px;
-        font-size: 13px;
+        font-size: 0.875rem;
         font-weight: 700;
-        color: var(--emerald-dark);
+        color: var(--accent-text);
+        font-variant-numeric: tabular-nums;
       }
 
       .plan-note {
         margin-top: 3px;
-        font-size: 12px;
+        font-size: 0.8125rem;
         color: var(--text-muted);
       }
 
       .duration-panel {
         background: var(--surface-soft);
         border: 1px solid var(--border);
-        border-radius: 14px;
+        border-radius: 16px;
         padding: 13px;
         margin-bottom: 14px;
       }
@@ -431,20 +559,20 @@
       }
 
       .chip {
+        min-height: 44px;
         border: 1px solid var(--border-strong);
-        background: #ffffff;
-        color: #334155;
-        font-size: 12px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.8125rem;
         font-weight: 700;
-        padding: 7px 12px;
+        padding: 8px 14px;
         border-radius: 999px;
-        cursor: pointer;
         font-family: inherit;
       }
 
       .chip.active {
-        background: var(--emerald);
-        border-color: var(--emerald);
+        background: var(--emerald-dark);
+        border-color: var(--emerald-dark);
         color: #ffffff;
       }
 
@@ -453,14 +581,13 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        border: none;
-        border-radius: 12px;
+        border: 1px solid transparent;
+        border-radius: 999px;
         padding: 11px 16px;
         min-height: 46px;
-        font-size: 14px;
-        font-weight: 700;
+        font-size: 0.9375rem;
+        font-weight: 800;
         font-family: inherit;
-        cursor: pointer;
         text-decoration: none;
         transition: transform 0.08s ease, background-color 0.15s ease;
       }
@@ -471,41 +598,59 @@
 
       .btn-primary {
         width: 100%;
-        background: var(--emerald);
-        color: #ffffff;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
         min-height: 50px;
-        font-size: 15px;
-        box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+        font-size: 0.9375rem;
+      }
+
+      .btn-primary:hover {
+        background: var(--cta-mint-hover);
       }
 
       .btn-wa {
-        background: #16a34a;
-        color: #ffffff;
+        background: var(--wa-bg);
+        color: var(--wa-ink);
+      }
+
+      .btn-wa:hover {
+        background: var(--wa-hover);
       }
 
       .btn-secondary {
-        background: #f1f5f9;
-        color: #1e293b;
-        border: 1px solid var(--border-strong);
+        background: var(--surface-soft);
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-tint);
       }
 
       .btn-danger-soft {
-        background: #fef2f2;
-        color: #b91c1c;
-        border: 1px solid #fecaca;
+        background: var(--red-soft);
+        color: var(--red-text);
+        border-color: var(--red-border);
       }
 
       .btn-sm {
-        padding: 7px 11px;
-        min-height: 38px;
-        font-size: 12px;
-        border-radius: 9px;
+        padding: 8px 13px;
+        min-height: 44px;
+        font-size: 0.8125rem;
+        border-radius: 999px;
+      }
+
+      .btn-inline-paste {
+        width: auto;
+        min-height: 44px;
+        padding: 8px 14px;
+        font-size: 0.8125rem;
       }
 
       .code-showcase {
-        background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+        background: #064e3b;
         color: #ffffff;
-        border-radius: 16px;
+        border-radius: 18px;
         padding: 16px;
         margin-bottom: 14px;
       }
@@ -515,18 +660,51 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        font-size: 12px;
+        font-size: 0.8125rem;
         color: #a7f3d0;
         margin-bottom: 8px;
         flex-wrap: wrap;
       }
 
       .code-value {
-        font-size: 22px;
+        font-size: 1.375rem;
         font-weight: 800;
         letter-spacing: 0.04em;
         word-break: break-all;
         margin: 4px 0 10px;
+        color: #ffffff;
+      }
+
+      .code-link-preview {
+        font-size: 0.78125rem;
+        color: #d1fae5;
+        word-break: break-all;
+        margin-bottom: 12px;
+      }
+
+      .code-hint {
+        color: #d1fae5;
+        margin-top: 10px;
+        font-size: 0.8125rem;
+      }
+
+      .code-showcase .btn-secondary {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.32);
+      }
+
+      .code-showcase .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .code-showcase .btn-wa {
+        background: var(--cta-mint);
+        color: #04241c;
+      }
+
+      .code-showcase .btn-wa:hover {
+        background: var(--cta-mint-hover);
       }
 
       .action-row {
@@ -554,7 +732,7 @@
         }
         .card {
           padding: 15px;
-          border-radius: 16px;
+          border-radius: 18px;
         }
         .action-row {
           flex-direction: column;
@@ -571,7 +749,7 @@
         padding: 24px 16px;
         text-align: center;
         color: var(--text-muted);
-        font-size: 13.5px;
+        font-size: 0.875rem;
       }
 
       .stats-grid {
@@ -584,21 +762,22 @@
       .stat-box {
         background: var(--surface-soft);
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 10px 12px;
       }
 
       .stat-label {
-        font-size: 11.5px;
+        font-size: 0.75rem;
         color: var(--text-muted);
-        font-weight: 600;
+        font-weight: 700;
       }
 
       .stat-val {
-        font-size: 20px;
+        font-size: 1.25rem;
         font-weight: 800;
         color: var(--text);
         margin-top: 2px;
+        font-variant-numeric: tabular-nums;
       }
 
       .history-toolbar {
@@ -625,8 +804,8 @@
 
       .history-item {
         border: 1px solid var(--border);
-        border-radius: 13px;
-        padding: 12px 13px;
+        border-radius: 16px;
+        padding: 13px;
         background: var(--surface-soft);
       }
 
@@ -639,26 +818,26 @@
       }
 
       .history-store {
-        font-size: 14px;
+        font-size: 0.9375rem;
         font-weight: 800;
         color: var(--text);
       }
 
       .history-sub {
-        font-size: 12px;
+        font-size: 0.8125rem;
         color: var(--text-muted);
         margin-top: 2px;
       }
 
       .history-code {
         margin-top: 8px;
-        padding: 7px 10px;
-        background: #ffffff;
+        padding: 8px 11px;
+        background: var(--input-bg);
         border: 1px solid var(--border);
-        border-radius: 9px;
-        font-size: 13px;
+        border-radius: 10px;
+        font-size: 0.875rem;
         font-weight: 700;
-        color: var(--emerald-dark);
+        color: var(--accent-text);
         word-break: break-all;
       }
 
@@ -671,11 +850,11 @@
 
       details.verify-card summary {
         list-style: none;
-        cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 15px;
+        min-height: 44px;
+        font-size: 1rem;
         font-weight: 800;
       }
 
@@ -685,10 +864,10 @@
 
       .verify-result {
         margin-top: 12px;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 12px 14px;
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 0.875rem;
+        font-weight: 700;
       }
 
       .toast {
@@ -696,13 +875,14 @@
         bottom: calc(20px + env(safe-area-inset-bottom));
         left: 50%;
         transform: translate(-50%, 16px);
-        background: #0f172a;
-        color: #ffffff;
+        background: var(--toast-bg);
+        color: #f0fdf9;
+        border: 1px solid rgba(167, 243, 208, 0.25);
         padding: 11px 16px;
-        border-radius: 12px;
-        font-size: 13px;
-        font-weight: 600;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+        border-radius: 14px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.2s ease, transform 0.2s ease;
@@ -719,48 +899,59 @@
       .hidden {
         display: none !important;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
     <!-- LOCK GATE: Secret is never stored in repo, entered once by owner in Safari/Chrome -->
     <div id="lockScreen" class="lock-wrap">
       <div class="lock-card">
-        <div class="lock-brand">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
-            <defs>
-              <clipPath id="pd-lock-clip">
-                <rect width="512" height="512" rx="112" />
-              </clipPath>
-              <linearGradient id="pd-lock-bg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#10b981" />
-                <stop offset="55%" stop-color="#059669" />
-                <stop offset="100%" stop-color="#064e3b" />
-              </linearGradient>
-              <linearGradient id="pd-lock-gold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="48%" stop-color="#fbbf24" />
-                <stop offset="100%" stop-color="#d97706" />
-              </linearGradient>
-            </defs>
-            <g clip-path="url(#pd-lock-clip)">
-              <rect width="512" height="512" fill="url(#pd-lock-bg)" />
-              <path
-                d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
-                fill="#ffffff"
-                fill-rule="evenodd"
-              />
-              <circle cx="256" cy="214" r="50" fill="url(#pd-lock-gold)" />
-              <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
-            </g>
-          </svg>
-          <div>
-            <div class="brand-kicker" style="color: #059669">Panel Khusus Owner</div>
-            <h1 style="margin: 2px 0 0; font-size: 19px; font-weight: 800">Admin Pundia</h1>
+        <div class="lock-top-row">
+          <div class="lock-brand">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+              <defs>
+                <clipPath id="pd-lock-clip">
+                  <rect width="512" height="512" rx="112" />
+                </clipPath>
+                <linearGradient id="pd-lock-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="55%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#064e3b" />
+                </linearGradient>
+                <linearGradient id="pd-lock-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="48%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#pd-lock-clip)">
+                <rect width="512" height="512" fill="url(#pd-lock-bg)" />
+                <path
+                  d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+                  fill="#ffffff"
+                  fill-rule="evenodd"
+                />
+                <circle cx="256" cy="214" r="50" fill="url(#pd-lock-gold)" />
+                <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+              </g>
+            </svg>
+            <div>
+              <div class="lock-kicker">Panel Khusus Owner</div>
+              <h1 class="lock-title">Admin Pundia</h1>
+            </div>
           </div>
+          <button type="button" id="btnThemeToggleLock" class="btn btn-secondary btn-sm" aria-label="Ganti tema Terang atau Gelap">
+            Gelap
+          </button>
         </div>
 
-        <p style="margin: 0 0 14px; font-size: 13.5px; color: #475569; line-height: 1.55">
-          Masukkan <strong>Kunci Rahasia Pembuat Lisensi</strong> 1 kali saja. Kunci hanya disimpan di browser HP/iPhone kamu sendiri dan <strong>tidak pernah tersimpan di GitHub</strong>.
+        <p class="lock-desc">
+          Masukkan <strong>Kunci Rahasia Pembuat Lisensi</strong> 1 kali saja. Kunci hanya disimpan di browser perangkat kamu sendiri dan <strong>tidak pernah tersimpan di GitHub</strong>.
         </p>
 
         <form id="unlockForm" novalidate>
@@ -827,7 +1018,8 @@
             </div>
           </div>
           <div class="topbar-actions">
-            <span class="lock-badge">Kunci Tersimpan di HP Ini</span>
+            <span class="lock-badge">Kunci Tersimpan Lokal</span>
+            <button type="button" id="btnThemeToggle" class="btn-topbar-pill" aria-label="Ganti tema Terang atau Gelap">Gelap</button>
             <button type="button" id="btnClearSecret" class="btn-logout">Hapus Kunci</button>
           </div>
         </div>
@@ -848,8 +1040,8 @@
               <div class="quick-paste-box">
                 <div class="quick-paste-head">
                   <span class="quick-paste-title">Tempel Pesan Order WA Pembeli (Isi Otomatis)</span>
-                  <div style="display: flex; gap: 6px; shrink: 0">
-                    <button type="button" id="btnPasteOrder" class="btn btn-primary btn-sm" style="width: auto; padding: 6px 12px; font-size: 12px; box-shadow: none">Tempel</button>
+                  <div class="quick-paste-actions">
+                    <button type="button" id="btnPasteOrder" class="btn btn-primary btn-inline-paste">Tempel</button>
                     <button type="button" id="btnParseOrder" class="btn btn-secondary btn-sm">Deteksi Ulang</button>
                   </div>
                 </div>
@@ -994,8 +1186,7 @@
                   <div id="resultCodeValue" class="code-value mono"></div>
                   <div
                     id="resultActivationLink"
-                    class="mono"
-                    style="font-size: 11.5px; color: #d1fae5; word-break: break-all; margin-bottom: 12px"
+                    class="mono code-link-preview"
                   ></div>
                   <div class="action-row">
                     <button type="button" id="btnCopyCode" class="btn btn-secondary">Salin Kode</button>
@@ -1004,8 +1195,8 @@
                       Kirim via WhatsApp
                     </a>
                   </div>
-                  <div id="waDirectHint" class="hint" style="color: #d1fae5; margin-top: 8px">
-                    Tip: Isi No. WA Pembeli di atas agar tombol hijau langsung membuka ruang chat pembeli.
+                  <div id="waDirectHint" class="hint code-hint">
+                    Tip: Isi No. WA Pembeli di atas agar tombol langsung membuka ruang chat pembeli.
                   </div>
                 </div>
 
@@ -1399,7 +1590,7 @@
           activationLink,
           '',
           `Atau masukkan kode manual: *${entry.code}*`,
-          '(Di aplikasi: *Pengaturan -> Upgrade / Aktivasi* -> tempel kode -> *Aktifkan*)',
+          '(Di aplikasi: ketuk ikon toko kiri atas *Profil & Akun* -> *Kelola Pro / Upgrade* -> tempel kode -> *Aktifkan*)',
         ].join('\n');
       }
 
@@ -1562,12 +1753,12 @@
 
         if (updatedFields.length > 0) {
           el.parseFeedback.textContent = `Terdeteksi otomatis: ${updatedFields.join(' • ')}`;
-          el.parseFeedback.style.color = '#065f46';
+          el.parseFeedback.style.color = 'var(--accent-text)';
           return true;
         }
         if (!fromDeviceInput) {
           el.parseFeedback.textContent = 'Belum menemukan pola ID Perangkat (PD-XXXX-XXXX) atau No. WA pada teks yang ditempel.';
-          el.parseFeedback.style.color = '#92400e';
+          el.parseFeedback.style.color = 'var(--warn-text)';
         }
         return false;
       }
@@ -1942,16 +2133,16 @@
         if (res.valid) {
           el.verifyResult.className = 'verify-result badge-valid';
           if (res.plan === 'lifetime') {
-            el.verifyResult.textContent = `VALID — Paket Pro Seumur Hidup untuk ID ${deviceId}.`;
+            el.verifyResult.textContent = `VALID: Paket Pro Seumur Hidup untuk ID ${deviceId}.`;
           } else if (res.daysToAdd) {
-            el.verifyResult.textContent = `VALID — Kode Tambah +${res.daysToAdd} Hari Pro Bulanan untuk ID ${deviceId}.`;
+            el.verifyResult.textContent = `VALID: Kode Tambah +${res.daysToAdd} Hari Pro Bulanan untuk ID ${deviceId}.`;
           } else {
             const tag = res.normalizedCode.split('-')[1];
-            el.verifyResult.textContent = `VALID — Paket Pro Bulanan untuk ID ${deviceId}, aktif s/d ${formatIndoDateFromYyyymmdd(tag)}.`;
+            el.verifyResult.textContent = `VALID: Paket Pro Bulanan untuk ID ${deviceId}, aktif s/d ${formatIndoDateFromYyyymmdd(tag)}.`;
           }
         } else {
           el.verifyResult.className = 'verify-result badge-error';
-          el.verifyResult.textContent = `TIDAK VALID — ${res.error}`;
+          el.verifyResult.textContent = `TIDAK VALID: ${res.error}`;
         }
       });
 
@@ -2047,6 +2238,40 @@
         } finally {
           el.importJsonFile.value = '';
         }
+      });
+
+      // Theme switcher
+      const btnThemeToggle = document.getElementById('btnThemeToggle');
+      const btnThemeToggleLock = document.getElementById('btnThemeToggleLock');
+      const adminThemeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyAdminTheme(theme, persist) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (adminThemeMeta) {
+          adminThemeMeta.setAttribute('content', isDark ? '#081210' : '#F3F6F5');
+        }
+        [btnThemeToggle, btnThemeToggleLock].forEach((btn) => {
+          if (!btn) return;
+          btn.textContent = isDark ? 'Terang' : 'Gelap';
+          btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        });
+        if (persist) {
+          try {
+            localStorage.setItem('pundia-web-theme', isDark ? 'dark' : 'light');
+          } catch {
+            // ignore storage failures
+          }
+        }
+      }
+
+      applyAdminTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+      [btnThemeToggle, btnThemeToggleLock].forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          applyAdminTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
       });
 
       // Initialize

@@ -1,47 +1,120 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#059669" />
-    <title>Pundia — Aplikasi Kas, Stok &amp; Tempo Usaha UMKM</title>
+    <meta name="theme-color" content="#F3F6F5" />
+    <title>Pundia | Aplikasi Kas, Stok &amp; Tempo Usaha UMKM</title>
     <meta
       name="description"
-      content="Pundia adalah aplikasi Android pembukuan UMKM offline-first untuk mencatat kas Tunai, Bank &amp; E-Wallet, stok barang, cicilan DP/Tempo, laba bersih, serta cadangan Google Drive pribadi."
+      content="Pundia adalah aplikasi pembukuan UMKM offline-first untuk mencatat kas Tunai, Bank &amp; E-Wallet, stok barang, DP/Tempo, PundiAssist suara &amp; cepat, serta cadangan Google Drive pribadi."
     />
     <link rel="canonical" href="https://pundia.my.id/" />
-    <meta property="og:title" content="Pundia — Aplikasi Kas, Stok &amp; Tempo Usaha UMKM" />
+    <meta property="og:title" content="Pundia | Aplikasi Kas, Stok &amp; Tempo Usaha UMKM" />
     <meta
       property="og:description"
-      content="Catat kas multi-kantong, stok barang, DP/Tempo, dan laporan laba-rugi langsung di HP tanpa perlu internet. Gratis Trial Pro 7 hari."
+      content="Catat kas multi-kantong, stok barang, DP/Tempo, dan laba bersih tanpa perlu internet. Dilengkapi PundiAssist suara dan cadangan Google Drive pribadi."
     />
     <meta property="og:url" content="https://pundia.my.id/" />
     <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%23064e3b'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='50%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='512' height='512' fill='url(%23g)'/%3E%3Cpath d='M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z' fill='%23fff' fill-rule='evenodd'/%3E%3Ccircle cx='256' cy='214' r='50' fill='url(%23k)'/%3E%3Cpolygon points='256,182 286,214 256,246 226,214' fill='%23064e3b'/%3E%3C/g%3E%3C/svg%3E"
     />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('pundia-web-theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {
+          theme = 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#081210' : '#F3F6F5');
+        }
+      })();
+    </script>
     <style>
-      :root {
-        --bg: #f8fafc;
+      :root,
+      [data-theme='light'] {
+        --bg: #f3f6f5;
         --surface: #ffffff;
-        --surface-soft: #f1f5f9;
-        --text: #0f172a;
-        --text-muted: #475569;
-        --border: #e2e8f0;
-        --emerald: #059669;
-        --emerald-dark: #047857;
-        --emerald-deep: #064e3b;
-        --emerald-soft: #ecfdf5;
-        --amber-soft: #fffbeb;
-        --amber-border: #fcd34d;
-        --amber-text: #92400e;
-        --radius: 22px;
-        --shadow: 0 18px 42px -14px rgba(6, 78, 59, 0.14);
+        --surface-recessed: #e6f0ec;
+        --surface-tint: #e6f4ef;
+        --border: rgba(7, 34, 27, 0.1);
+        --border-strong: rgba(7, 34, 27, 0.2);
+        --input-border: #6b837b;
+        --text: #07221b;
+        --text-muted: #435a53;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #5adba7;
+        --cta-mint-ink: #052e24;
+        --accent-solid: #064e3b;
+        --accent-solid-hover: #053e2f;
+        --accent-solid-ink: #ffffff;
+        --accent-text: #065f46;
+        --focus-ring: #065f46;
+        --warn-bg: #fffbeb;
+        --warn-border: #f59e0b;
+        --warn-text: #92400e;
+        --danger-bg: #fef2f2;
+        --danger-border: #fca5a5;
+        --danger-text: #b91c1c;
+        --dock-bg: rgba(255, 255, 255, 0.9);
+        --shadow-card: 0 2px 10px -2px rgba(7, 34, 27, 0.06), 0 1px 2px rgba(7, 34, 27, 0.04);
+        --shadow-phone: 0 22px 46px -14px rgba(6, 78, 59, 0.2);
+        --shadow-dock: 0 12px 28px -8px rgba(7, 34, 27, 0.16);
+        color-scheme: light;
       }
 
-      * {
+      [data-theme='dark'] {
+        --bg: #081210;
+        --surface: #101d1a;
+        --surface-recessed: #182924;
+        --surface-tint: #132a23;
+        --border: rgba(240, 253, 249, 0.11);
+        --border-strong: rgba(240, 253, 249, 0.22);
+        --input-border: #5d7b72;
+        --text: #f0fdf9;
+        --text-muted: #b6ccc4;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #86efca;
+        --cta-mint-ink: #04241c;
+        --accent-solid: #065f46;
+        --accent-solid-hover: #047857;
+        --accent-solid-ink: #ffffff;
+        --accent-text: #6ee7b7;
+        --focus-ring: #6ee7b7;
+        --warn-bg: #451a03;
+        --warn-border: #b45309;
+        --warn-text: #fde68a;
+        --danger-bg: #450a0a;
+        --danger-border: #b91c1c;
+        --danger-text: #fca5a5;
+        --dock-bg: rgba(16, 29, 26, 0.92);
+        --shadow-card: 0 2px 10px -2px rgba(0, 0, 0, 0.34);
+        --shadow-phone: 0 24px 52px -14px rgba(0, 0, 0, 0.65);
+        --shadow-dock: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -51,11 +124,12 @@
 
       body {
         margin: 0;
-        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
 
       img,
@@ -63,25 +137,68 @@
         display: block;
       }
 
+      [hidden] {
+        display: none !important;
+      }
+
       a {
         color: inherit;
       }
 
-      .container {
-        width: 100%;
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 20px;
+      a[href],
+      button:not(:disabled),
+      summary,
+      label[for],
+      [role='button'],
+      [role='tab'] {
+        cursor: pointer;
       }
 
-      /* Sticky Navigation */
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 12px;
+        top: -64px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+        font-weight: 800;
+        font-size: 0.9375rem;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        top: 12px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      /* Sticky solid header (no multi-layer blur) */
       .topbar {
         position: sticky;
         top: 0;
-        z-index: 40;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        z-index: 50;
+        background: var(--surface);
         border-bottom: 1px solid var(--border);
       }
 
@@ -89,7 +206,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
         min-height: 68px;
       }
 
@@ -99,18 +216,19 @@
         gap: 11px;
         text-decoration: none;
         flex-shrink: 0;
+        min-height: 44px;
       }
 
       .brand-logo {
         width: 40px;
         height: 40px;
         border-radius: 12px;
-        box-shadow: 0 8px 18px rgba(5, 150, 105, 0.24);
+        flex-shrink: 0;
       }
 
       .brand-text strong {
         display: block;
-        font-size: 18px;
+        font-size: 1.125rem;
         font-weight: 800;
         letter-spacing: -0.02em;
         line-height: 1.1;
@@ -118,27 +236,35 @@
 
       .brand-text span {
         display: block;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--emerald);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent-text);
       }
 
-      .nav-links {
+      .nav-desktop {
         display: none;
         align-items: center;
-        gap: 22px;
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--text-muted);
+        gap: 20px;
       }
 
-      .nav-links a {
+      .nav-desktop a {
         text-decoration: none;
-        padding: 6px 2px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        padding: 8px 4px;
+        transition: color 0.15s ease;
       }
 
-      .nav-links a:hover {
-        color: var(--emerald);
+      .nav-desktop a:hover {
+        color: var(--accent-text);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
       }
 
       .btn {
@@ -148,99 +274,190 @@
         gap: 8px;
         min-height: 48px;
         padding: 12px 20px;
-        border-radius: 15px;
-        font-size: 14.5px;
-        font-weight: 800;
-        text-decoration: none;
+        border-radius: 999px;
         border: 1px solid transparent;
-        cursor: pointer;
-        transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        font-weight: 800;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: background-color 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
       }
 
       .btn:active {
-        transform: scale(0.985);
+        transform: scale(0.99);
+      }
+
+      .btn-mint {
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+      }
+
+      .btn-mint:hover {
+        background: var(--cta-mint-hover);
+      }
+
+      .btn-recessed {
+        background: var(--surface-recessed);
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .btn-recessed:hover {
+        background: var(--surface-tint);
+      }
+
+      .btn-solid {
+        background: var(--accent-solid);
+        color: var(--accent-solid-ink);
+      }
+
+      .btn-solid:hover {
+        background: var(--accent-solid-hover);
       }
 
       .btn-sm {
         min-height: 44px;
-        padding: 10px 16px;
-        font-size: 13.5px;
-        border-radius: 13px;
+        padding: 9px 15px;
+        font-size: 0.875rem;
       }
 
-      .btn-primary {
-        background: var(--emerald);
-        color: #ffffff;
-        box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.45);
-      }
-
-      .btn-primary:hover {
-        background: var(--emerald-dark);
-      }
-
-      .btn-secondary {
-        background: var(--surface);
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
         color: var(--text);
-        border-color: var(--border);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 700;
       }
 
-      .btn-secondary:hover {
-        border-color: var(--emerald);
-        color: var(--emerald);
+      .theme-toggle:hover {
+        background: var(--surface-tint);
       }
 
-      /* Hero Section */
+      .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      [data-theme='light'] #themeIconSun,
+      [data-theme='dark'] #themeIconMoon {
+        display: none !important;
+      }
+
+      .theme-toggle-text {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+      }
+
+      .desktop-wa-btn {
+        display: none;
+      }
+
+      .mobile-nav-drawer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 14px 18px 20px;
+      }
+
+      .mobile-nav-drawer[hidden] {
+        display: none;
+      }
+
+      .mobile-nav-list {
+        display: grid;
+        gap: 6px;
+        margin: 0 0 14px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .mobile-nav-list a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9375rem;
+        color: var(--text);
+        background: var(--surface-recessed);
+      }
+
+      .mobile-nav-list a:hover {
+        background: var(--surface-tint);
+      }
+
+      /* Hero section */
       .hero {
-        background: radial-gradient(circle at top right, #d1fae5 0%, #ecfdf5 35%, #f8fafc 75%);
-        padding: 36px 0 54px;
-        border-bottom: 1px solid var(--border);
+        padding: 32px 0 44px;
       }
 
       .hero-grid {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 36px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
         align-items: center;
       }
 
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        background: #ffffff;
-        border: 1px solid #a7f3d0;
-        color: var(--emerald-deep);
-        font-size: 13px;
-        font-weight: 800;
+      .hero-copy {
+        min-width: 0;
       }
 
-      .badge-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--emerald);
+      .hero-kicker {
+        margin: 0 0 10px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--accent-text);
       }
 
       h1 {
-        margin: 16px 0 14px;
-        font-size: clamp(28px, 4.5vw, 42px);
-        line-height: 1.18;
+        margin: 0 0 14px;
+        font-size: clamp(1.85rem, 4.1vw, 2.85rem);
         font-weight: 800;
+        line-height: 1.14;
         letter-spacing: -0.03em;
       }
 
       .hero-desc {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.7;
+        margin: 0 0 12px;
+        font-size: clamp(1rem, 1.4vw, 1.09375rem);
         color: var(--text-muted);
-        max-width: 560px;
+        max-width: 56ch;
+      }
+
+      .hero-os-note {
+        margin: 0 0 22px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text);
       }
 
       .hero-actions {
-        margin-top: 24px;
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
@@ -250,242 +467,788 @@
         flex: 1 1 210px;
       }
 
-      .trust-list {
-        margin-top: 20px;
+      .cta-helper {
+        margin: 10px 0 18px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .hero-facts {
         display: flex;
         flex-wrap: wrap;
         gap: 10px 18px;
-        font-size: 13.5px;
-        font-weight: 700;
-        color: #334155;
-      }
-
-      .trust-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .check-icon {
-        color: var(--emerald);
-        font-weight: 900;
-      }
-
-      /* Phone App Preview Mockup */
-      .phone-frame {
-        max-width: 360px;
-        width: 100%;
-        margin: 0 auto;
-        background: #0f172a;
-        border-radius: 34px;
-        padding: 12px;
-        box-shadow: 0 28px 60px -16px rgba(6, 78, 59, 0.32);
-      }
-
-      .phone-screen {
-        background: #f1f5f9;
-        border-radius: 24px;
-        padding: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.875rem;
+        font-weight: 600;
         color: var(--text);
       }
 
-      .mock-header {
+      .hero-facts li {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .check-svg {
+        width: 18px;
+        height: 18px;
+        color: var(--accent-text);
+        flex-shrink: 0;
+      }
+
+      /* Interactive Phone Frame (Pundia 3.0) */
+      .phone-column {
+        min-width: 0;
+      }
+
+      .phone-caption {
+        margin: 0 0 10px;
+        text-align: center;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .phone-shell {
+        position: relative;
+        width: 100%;
+        max-width: 372px;
+        margin: 0 auto;
+        border-radius: 34px;
+        padding: 11px;
+        background: #062b22;
+        box-shadow: var(--shadow-phone);
+      }
+
+      .phone-screen {
+        position: relative;
+        height: 556px;
+        border-radius: 25px;
+        background: var(--bg);
+        color: var(--text);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border);
+      }
+
+      .app-topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 12px;
-      }
-
-      .mock-store {
-        font-size: 15px;
-        font-weight: 800;
-      }
-
-      .mock-sub {
-        font-size: 12px;
-        font-weight: 800;
-        color: var(--emerald);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-
-      .mock-pill {
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: #ffffff;
-        border: 1px solid var(--border);
-        font-size: 12px;
-        font-weight: 700;
-        color: #334155;
-      }
-
-      .mock-hero-card {
-        border-radius: 20px;
-        background: linear-gradient(135deg, #059669 0%, #047857 55%, #0f172a 100%);
-        color: #ffffff;
-        padding: 16px;
-        margin-bottom: 12px;
-      }
-
-      .mock-hero-label {
-        font-size: 12px;
-        color: #d1fae5;
-        font-weight: 600;
-      }
-
-      .mock-hero-amount {
-        font-size: 24px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        margin: 4px 0 12px;
-      }
-
-      .mock-hero-split {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
         gap: 10px;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        font-size: 12px;
+        padding: 14px 14px 10px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
       }
 
-      .mock-hero-split strong {
+      .store-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .store-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: var(--accent-solid);
+        color: var(--accent-solid-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8125rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .store-meta {
+        min-width: 0;
+      }
+
+      .store-meta strong {
         display: block;
-        font-size: 13.5px;
-        margin-top: 2px;
+        font-size: 0.875rem;
+        font-weight: 800;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
-      .mock-wallets {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+      .store-meta span {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .app-header-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: var(--surface-tint);
+        color: var(--accent-text);
+        flex-shrink: 0;
+      }
+
+      .phone-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 14px 86px;
+      }
+
+      .phone-panel[hidden] {
+        display: none;
+      }
+
+      .wise-balance-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 14px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .wise-balance-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: 8px;
+      }
+
+      .wise-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .privacy-toggle-btn {
+        min-height: 34px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .wise-amount {
+        margin: 6px 0 12px;
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+
+      .quick-pills {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .quick-pill {
+        border-radius: 999px;
+        padding: 8px 6px;
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .quick-pill-mint {
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+      }
+
+      .quick-pill-soft {
+        background: var(--surface-recessed);
+        color: var(--text);
+      }
+
+      .wallet-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .wallet-chip {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 9px 8px;
+      }
+
+      .wallet-chip span {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--accent-text);
+      }
+
+      .wallet-chip strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.8125rem;
+        font-weight: 800;
+      }
+
+      .radar-mini {
+        margin-top: 10px;
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        border-radius: 14px;
+        padding: 9px 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--warn-text);
+      }
+
+      .mini-ledger-title {
+        margin: 12px 0 6px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--text-muted);
+      }
+
+      .mini-row {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .mini-row + .mini-row {
+        margin-top: 7px;
+      }
+
+      .mini-row strong {
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .mini-row span {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .val-plus {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: var(--accent-text);
+        white-space: nowrap;
+      }
+
+      .val-minus {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: var(--danger-text);
+        white-space: nowrap;
+      }
+
+      .segment-pill-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        background: var(--surface-recessed);
+        padding: 4px;
+        border-radius: 999px;
         margin-bottom: 10px;
       }
 
-      .mock-wallet {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 10px 8px;
-      }
-
-      .mock-wallet-tag {
-        font-size: 12px;
-        font-weight: 800;
-        color: var(--emerald);
-      }
-
-      .mock-wallet-val {
-        font-size: 13px;
-        font-weight: 800;
-        margin-top: 2px;
-      }
-
-      .mock-alert {
-        background: #fffbeb;
-        border: 1px solid #fde68a;
-        border-radius: 14px;
-        padding: 10px 12px;
-        font-size: 12.5px;
+      .segment-pill-bar span {
+        text-align: center;
+        font-size: 0.75rem;
         font-weight: 700;
-        color: #92400e;
+        padding: 6px 4px;
+        border-radius: 999px;
+        color: var(--text-muted);
+      }
+
+      .segment-pill-bar span.is-active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-card);
+      }
+
+      .stock-badge-ok,
+      .stock-badge-low {
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .stock-badge-ok {
+        background: var(--surface-tint);
+        color: var(--accent-text);
+      }
+
+      .stock-badge-low {
+        background: var(--warn-bg);
+        color: var(--warn-text);
+        border: 1px solid var(--warn-border);
+      }
+
+      .profit-hero {
+        background: var(--accent-solid);
+        color: var(--accent-solid-ink);
+        border-radius: 18px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+
+      .profit-hero span {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #d1fae5;
+      }
+
+      .profit-hero strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 1.45rem;
+        font-weight: 800;
+      }
+
+      /* Floating Wise Dock (Sole glassmorphism accent per R-10) */
+      .phone-dock-wrap {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 15;
+      }
+
+      .phone-pill-dock {
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+        padding: 5px;
+        border-radius: 999px;
+        background: var(--dock-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-dock);
+      }
+
+      .dock-tab {
+        min-height: 44px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 2px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .dock-tab[aria-selected='true'] {
+        background: var(--accent-solid);
+        color: var(--accent-solid-ink);
+      }
+
+      .pundiassist-fab {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        border: 2px solid var(--surface);
+        border-radius: 999px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-dock);
+        transition: transform 0.12s ease, background-color 0.15s ease;
+      }
+
+      .pundiassist-fab:hover {
+        background: var(--cta-mint-hover);
+      }
+
+      .pundiassist-fab:active {
+        transform: scale(0.95);
+      }
+
+      .pundiassist-fab svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Interactive PundiAssist Bottom Sheet inside Phone */
+      .phone-sheet-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: rgba(4, 36, 28, 0.56);
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .phone-sheet-backdrop[hidden] {
+        display: none;
+      }
+
+      .phone-sheet {
+        width: 100%;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-radius: 22px 22px 0 0;
+        padding: 12px 14px 16px;
+        max-height: 86%;
+        overflow-y: auto;
+      }
+
+      .sheet-handle {
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        margin: 0 auto 10px;
+      }
+
+      .sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .sheet-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .sheet-brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .sheet-brand-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .sheet-brand strong {
+        display: block;
+        font-size: 0.9375rem;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .sheet-brand span {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .sheet-close-btn {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .sample-label {
+        margin: 0 0 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .voice-chip-stack {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .voice-sample-btn {
+        width: 100%;
+        min-height: 44px;
+        text-align: left;
+        padding: 8px 11px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 700;
+      }
+
+      .voice-sample-btn[aria-pressed='true'] {
+        border-color: var(--accent-text);
+        background: var(--surface-tint);
+      }
+
+      .parsed-card {
+        background: var(--surface-tint);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        padding: 10px 11px;
+      }
+
+      .parsed-card-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+        margin-bottom: 4px;
       }
 
-      /* Section Boilerplate */
-      section.section {
-        padding: 56px 0;
+      .parsed-tag {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--accent-text);
       }
 
-      section.section-alt {
-        background: #ffffff;
+      .parsed-amount {
+        font-size: 0.9375rem;
+        font-weight: 800;
+      }
+
+      .parsed-desc {
+        margin: 0 0 9px;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .parsed-save-btn {
+        width: 100%;
+        min-height: 44px;
+        border-radius: 999px;
+        border: none;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 800;
+      }
+
+      .parsed-save-feedback {
+        margin: 6px 0 0;
+        min-height: 18px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-text);
+      }
+
+      /* Section Rhythms */
+      .section {
+        padding: 44px 0;
+      }
+
+      .section-spacious {
+        padding: 58px 0;
+      }
+
+      .section-surface {
+        background: var(--surface);
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
       }
 
-      .section-head {
-        text-align: center;
-        max-width: 680px;
-        margin: 0 auto 34px;
-      }
-
       .section-kicker {
-        font-size: 12.5px;
+        margin: 0 0 8px;
+        font-size: 0.8125rem;
         font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--emerald);
+        color: var(--accent-text);
       }
 
-      .section-head h2 {
-        margin: 8px 0 10px;
-        font-size: clamp(23px, 3.5vw, 31px);
+      h2 {
+        margin: 0 0 12px;
+        font-size: clamp(1.45rem, 2.8vw, 2.05rem);
         font-weight: 800;
+        line-height: 1.22;
         letter-spacing: -0.02em;
-        line-height: 1.25;
       }
 
-      .section-head p {
+      .section-lead {
         margin: 0;
-        font-size: 15px;
+        font-size: 1rem;
         color: var(--text-muted);
+        max-width: 60ch;
       }
 
-      /* Grids */
-      .grid-4 {
+      /* Spotlight PundiAssist Band */
+      .spotlight-card {
+        background: var(--accent-solid);
+        color: #ffffff;
+        border-radius: 26px;
+        padding: 26px 22px;
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+      }
+
+      .spotlight-kicker {
+        margin: 0 0 8px;
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: #a7f3d0;
+      }
+
+      .spotlight-card h2 {
+        color: #ffffff;
+      }
+
+      .spotlight-card p {
+        color: #d1fae5;
+        margin: 0 0 16px;
+      }
+
+      .spotlight-mark-wrap {
+        display: flex;
+        align-items: center;
         gap: 14px;
       }
 
-      .grid-3 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 22px;
-        box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.12);
-      }
-
-      .card h3 {
-        margin: 12px 0 8px;
-        font-size: 17px;
-        font-weight: 800;
-        letter-spacing: -0.01em;
-      }
-
-      .card p {
-        margin: 0;
-        font-size: 14px;
-        color: var(--text-muted);
-        line-height: 1.65;
-      }
-
-      .icon-box {
-        width: 44px;
-        height: 44px;
-        border-radius: 13px;
-        background: var(--emerald-soft);
-        color: var(--emerald-dark);
+      .spotlight-badge {
+        width: 60px;
+        height: 60px;
+        border-radius: 20px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .spotlight-badge svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .spotlight-modes {
+        display: grid;
+        gap: 12px;
+      }
+
+      .mode-row {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(167, 243, 208, 0.25);
+        border-radius: 18px;
+        padding: 15px 16px;
+      }
+
+      .mode-row strong {
+        display: block;
+        font-size: 1rem;
         font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 4px;
+      }
+
+      .mode-row span {
+        display: block;
+        font-size: 0.9375rem;
+        color: #d1fae5;
+      }
+
+      /* Asymmetric Sticky Feature Section */
+      .feature-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .feature-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .feature-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .feature-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--surface-tint);
+        color: var(--accent-text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .feature-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .feature-item h3 {
+        margin: 0 0 4px;
+        font-size: 1.03125rem;
+        font-weight: 800;
+      }
+
+      .feature-item p {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      /* Business Presets & Cross-OS Strip */
+      .preset-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
       }
 
       .preset-card {
@@ -497,135 +1260,204 @@
 
       .preset-card strong {
         display: block;
-        font-size: 15.5px;
-        font-weight: 800;
         margin-bottom: 6px;
+        font-size: 1rem;
+        font-weight: 800;
       }
 
       .preset-card span {
         display: block;
-        font-size: 13.5px;
+        font-size: 0.9375rem;
         color: var(--text-muted);
-        line-height: 1.55;
       }
 
-      /* Steps */
-      .step-num {
-        display: inline-flex;
+      .os-strip {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .os-item {
+        background: var(--surface-recessed);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
         align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 999px;
-        background: var(--emerald);
-        color: #ffffff;
-        font-size: 15px;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .os-item strong {
+        font-size: 0.9375rem;
         font-weight: 800;
       }
 
-      /* Pricing */
-      .pricing-card {
+      .os-status {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .os-status-live {
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+      }
+
+      .os-status-next {
         background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        color: var(--accent-text);
+        border: 1px solid var(--border-strong);
+      }
+
+      /* Horizontal Editorial Numbered Steps */
+      .steps-row {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
       }
 
-      .pricing-card.featured {
-        border: 2px solid var(--emerald);
-        background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 36%);
-        box-shadow: var(--shadow);
-        position: relative;
+      .step-col {
+        border-top: 2px solid var(--accent-text);
+        padding-top: 14px;
       }
 
-      .pill-best {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: #f59e0b;
-        color: #ffffff;
-        font-size: 12px;
+      .step-code {
+        font-size: 0.875rem;
         font-weight: 800;
-        text-transform: uppercase;
-        margin-bottom: 10px;
+        color: var(--accent-text);
+        margin-bottom: 6px;
       }
 
-      .price-title {
-        font-size: 17px;
+      .step-col h3 {
+        margin: 0 0 6px;
+        font-size: 1.0625rem;
         font-weight: 800;
       }
 
-      .price-amount {
-        margin: 8px 0 4px;
-        font-size: 30px;
-        font-weight: 800;
-        color: var(--emerald-deep);
-        letter-spacing: -0.02em;
-      }
-
-      .price-period {
-        font-size: 13.5px;
-        font-weight: 600;
+      .step-col p {
+        margin: 0;
+        font-size: 0.9375rem;
         color: var(--text-muted);
       }
 
-      .price-list {
-        margin: 14px 0 0;
-        padding: 0;
-        list-style: none;
-        font-size: 14px;
-        color: #334155;
+      /* Pricing (Trial Banner + 2 Paid Plans) */
+      .trial-banner {
+        margin-top: 24px;
+        background: var(--surface-tint);
+        border: 1px solid var(--border-strong);
+        border-radius: 22px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
       }
 
-      .price-list li {
+      .trial-banner h3 {
+        margin: 0 0 4px;
+        font-size: 1.125rem;
+        font-weight: 800;
+      }
+
+      .trial-banner p {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      .paid-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .plan-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 22px;
         display: flex;
-        align-items: flex-start;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: var(--shadow-card);
+      }
+
+      .plan-card-featured {
+        border: 2px solid var(--accent-text);
+      }
+
+      .plan-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .plan-title {
+        font-size: 1.0625rem;
+        font-weight: 800;
+      }
+
+      .plan-badge {
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+      }
+
+      .plan-price {
+        margin: 8px 0 2px;
+        font-size: 1.85rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .plan-period {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+
+      .plan-list {
+        margin: 0 0 18px;
+        padding: 0;
+        list-style: none;
+        display: grid;
         gap: 8px;
       }
 
-      .price-list li + li {
-        margin-top: 8px;
+      .plan-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.9375rem;
       }
 
-      .pricing-note {
-        margin-top: 22px;
-        padding: 16px 18px;
+      .guarantee-box {
+        margin-top: 14px;
         border-radius: 18px;
-        background: var(--amber-soft);
-        border: 1px solid var(--amber-border);
-        color: var(--amber-text);
-        font-size: 14px;
-        line-height: 1.6;
-        text-align: center;
+        padding: 16px 18px;
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        font-size: 0.9375rem;
       }
 
-      /* Privacy Highlight Box */
-      .privacy-box {
-        background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 65%);
-        border: 1px solid #a7f3d0;
-        border-radius: 26px;
-        padding: 28px 24px;
+      /* Privacy Band */
+      .privacy-grid {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 22px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
         align-items: center;
-      }
-
-      .privacy-box h2 {
-        margin: 6px 0 10px;
-        font-size: 24px;
-        line-height: 1.25;
-      }
-
-      .privacy-box p {
-        margin: 0 0 12px;
-        font-size: 14.5px;
-        color: #334155;
-        line-height: 1.68;
       }
 
       .privacy-points {
@@ -634,171 +1466,219 @@
         list-style: none;
         display: grid;
         gap: 10px;
-        font-size: 14px;
-        color: #1e293b;
       }
 
       .privacy-points li {
-        background: #ffffff;
-        border: 1px solid #d1fae5;
-        border-radius: 14px;
-        padding: 12px 14px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 0.9375rem;
+      }
+
+      .privacy-points code {
+        font-weight: 700;
+        color: var(--accent-text);
       }
 
       /* FAQ */
       .faq-list {
-        max-width: 780px;
-        margin: 0 auto;
+        margin-top: 22px;
         display: grid;
-        gap: 12px;
+        gap: 10px;
+        max-width: 820px;
       }
 
-      details.faq-item {
+      .faq-item {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 18px;
-        padding: 16px 18px;
+        padding: 0 18px;
       }
 
-      details.faq-item summary {
+      .faq-item summary {
         list-style: none;
-        cursor: pointer;
-        font-size: 15px;
-        font-weight: 800;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        min-height: 52px;
+        padding: 14px 0;
+        font-size: 1rem;
+        font-weight: 700;
       }
 
-      details.faq-item summary::-webkit-details-marker {
+      .faq-item summary::-webkit-details-marker {
         display: none;
       }
 
-      details.faq-item summary::after {
+      .faq-item summary::after {
         content: '+';
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--emerald);
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--accent-text);
         flex-shrink: 0;
       }
 
-      details.faq-item[open] summary::after {
-        content: '−';
+      .faq-item[open] summary::after {
+        content: '-';
       }
 
-      details.faq-item p {
-        margin: 10px 0 0;
-        font-size: 14px;
+      .faq-item p {
+        margin: 0 0 16px;
+        font-size: 0.9375rem;
         color: var(--text-muted);
-        line-height: 1.65;
       }
 
       /* Footer */
       .site-footer {
-        background: #0f172a;
-        color: #cbd5e1;
-        padding: 36px 0;
-        font-size: 13.5px;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
       }
 
-      .footer-grid {
+      .footer-top {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 16px;
         justify-content: space-between;
-      }
-
-      .footer-brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .footer-brand strong {
-        display: block;
-        color: #ffffff;
-        font-size: 16px;
       }
 
       .footer-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 14px 22px;
-        align-items: center;
+        gap: 10px 18px;
       }
 
       .footer-links a {
-        color: #6ee7b7;
-        font-weight: 700;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text-muted);
         text-decoration: none;
       }
 
       .footer-links a:hover {
+        color: var(--accent-text);
         text-decoration: underline;
       }
 
-      .footer-copy {
-        margin-top: 22px;
-        padding-top: 18px;
-        border-top: 1px solid rgba(148, 163, 184, 0.2);
-        font-size: 13px;
-        color: #94a3b8;
+      .footer-bottom {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px 18px;
         justify-content: space-between;
+        font-size: 0.875rem;
+        color: var(--text-muted);
       }
 
-      @media (min-width: 720px) {
-        .nav-links {
+      /* Intermediate tablet breakpoint */
+      @media (min-width: 640px) {
+        .theme-toggle-text {
+          display: inline;
+        }
+
+        .preset-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .feature-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .paid-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .os-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* Desktop breakpoint */
+      @media (min-width: 900px) {
+        .nav-desktop {
           display: flex;
         }
 
+        .mobile-menu-btn,
+        .mobile-nav-drawer {
+          display: none !important;
+        }
+
+        .desktop-wa-btn {
+          display: inline-flex;
+        }
+
         .hero {
-          padding: 54px 0 68px;
+          padding: 46px 0 60px;
         }
 
         .hero-grid {
-          grid-template-columns: 1.15fr 0.85fr;
-          gap: 44px;
+          grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+          gap: 42px;
         }
 
         .hero-actions .btn {
           flex: 0 0 auto;
         }
 
-        .grid-4 {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .grid-3 {
-          grid-template-columns: repeat(3, 1fr);
-        }
-
-        .grid-2 {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .privacy-box {
-          grid-template-columns: 1.1fr 0.9fr;
+        .spotlight-card {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
           padding: 34px;
         }
 
-        .footer-grid {
+        .feature-split {
+          grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.45fr);
+          gap: 34px;
+        }
+
+        .feature-sticky {
+          position: sticky;
+          top: 92px;
+        }
+
+        .preset-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .steps-row {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .privacy-grid {
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+          gap: 36px;
+        }
+
+        .footer-top {
           flex-direction: row;
           align-items: center;
         }
       }
 
-      @media (min-width: 980px) {
-        .grid-4 {
-          grid-template-columns: repeat(4, 1fr);
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
         }
       }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#konten-utama">Loncat ke konten utama</a>
+
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="#atas">
@@ -835,388 +1715,889 @@
           </span>
         </a>
 
-        <nav class="nav-links" aria-label="Menu utama">
+        <nav class="nav-desktop" aria-label="Menu utama">
+          <a href="#pundiassist">PundiAssist</a>
           <a href="#fitur">Fitur</a>
           <a href="#harga">Harga</a>
-          <a href="#privasi">Privasi Data</a>
+          <a href="#privasi">Privasi</a>
           <a href="#faq">Tanya Jawab</a>
           <a href="./privasi.html">Kebijakan Privasi</a>
         </nav>
 
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Ganti tema tampilan Terang atau Gelap"
+            aria-pressed="false"
+          >
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span id="themeToggleLabel" class="theme-toggle-text">Gelap</span>
+          </button>
+
+          <a
+            class="btn btn-solid btn-sm desktop-wa-btn"
+            href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20tanya%20tentang%20aplikasi%20Pundia."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat Admin WA
+          </a>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileNav" class="mobile-nav-drawer" hidden>
+        <ul class="mobile-nav-list">
+          <li><a href="#pundiassist">PundiAssist (Suara &amp; Cepat)</a></li>
+          <li><a href="#fitur">Fitur Utama Pundia</a></li>
+          <li><a href="#harga">Paket Harga</a></li>
+          <li><a href="#privasi">Privasi Data</a></li>
+          <li><a href="#faq">Tanya Jawab</a></li>
+          <li><a href="./privasi.html">Kebijakan Privasi Lengkap</a></li>
+        </ul>
         <a
-          class="btn btn-primary btn-sm"
-          href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20tanya%20atau%20pesan%20aplikasi%20Pundia%20untuk%20usaha%20saya."
+          class="btn btn-mint"
+          style="width: 100%"
+          href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20coba%20dan%20tanya%20tentang%20aplikasi%20Pundia."
           target="_blank"
           rel="noopener noreferrer"
         >
-          Hubungi Admin
+          Hubungi Admin via WhatsApp
         </a>
       </div>
     </header>
 
-    <main id="atas">
-      <!-- Hero -->
-      <section class="hero">
+    <main id="konten-utama">
+      <section class="hero" id="atas">
         <div class="container hero-grid">
-          <div>
-            <div class="badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              <span>Aplikasi Pembukuan UMKM Android • Tersimpan Aman di HP</span>
-            </div>
-            <h1>Pundia — Catat Kas, Stok &amp; Tempo Usaha Jadi Rapi Sekali Lihat</h1>
+          <div class="hero-copy">
+            <p class="hero-kicker">Pembukuan UMKM Modern • Tersimpan Aman di Perangkat</p>
+            <h1>Catat Kas, Stok &amp; Tempo Usaha Jadi Rapi Sekali Lihat</h1>
             <p class="hero-desc">
-              Pantau uang <strong>TUNAI</strong>, <strong>BANK</strong>, dan <strong>E-WALLET</strong>, kelola stok barang, tagih cicilan DP/Tempo, pisahkan Uang Pribadi, dan lihat laba bersih usaha — tetap jalan lancar meski tanpa internet, lengkap dengan cadangan aman ke Google Drive pribadi.
+              Pantau uang <strong>TUNAI</strong>, <strong>BANK</strong>, dan <strong>E-WALLET</strong>, kelola stok barang, tagih cicilan DP/Tempo, catat cepat dengan suara lewat <strong>PundiAssist</strong>, serta pisahkan Uang Pribadi agar laba bersih usaha tetap jujur.
             </p>
+            <p class="hero-os-note">
+              Fokus rilis awal tersedia untuk perangkat Android sekarang, dan arsitekturnya terus disiapkan untuk ekspansi ke iOS serta Windows.
+            </p>
+
             <div class="hero-actions">
               <a
-                class="btn btn-primary"
-                href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20coba%20dan%20tanya%20tentang%20aplikasi%20Pundia."
+                class="btn btn-mint"
+                data-apk-cta
+                href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20mau%20minta%20link%20unduh%20APK%20Pundia%20untuk%20coba%20Gratis%207%20Hari."
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pesan / Tanya via WhatsApp
+                Unduh APK (Gratis 7 Hari)
               </a>
-              <a class="btn btn-secondary" href="#harga">Lihat Paket Harga</a>
+              <a
+                class="btn btn-recessed"
+                href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20tanya%20tentang%20aplikasi%20Pundia."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tanya Admin via WA
+              </a>
             </div>
-            <div class="trust-list">
-              <span class="trust-item"><span class="check-icon">&#10003;</span> Gratis Trial Pro 7 Hari</span>
-              <span class="trust-item"><span class="check-icon">&#10003;</span> Mode Teks Besar Nyaman di Mata</span>
-              <span class="trust-item"><span class="check-icon">&#10003;</span> Tanpa Biaya Server Bulanan Wajib</span>
-            </div>
+            <p class="cta-helper" id="apkHelperNote">
+              Link unduh APK langsung saat ini diarahkan melalui WhatsApp Admin (0877-2575-7116) sambil dibantu panduan pasang pertama kali.
+            </p>
+
+            <ul class="hero-facts">
+              <li>
+                <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Gratis Trial Pro 7 Hari</span>
+              </li>
+              <li>
+                <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Jalan Lancar Tanpa Internet</span>
+              </li>
+              <li>
+                <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Mode Teks Besar Nyaman di Mata</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="phone-frame" aria-hidden="true">
-            <div class="phone-screen">
-              <div class="mock-header">
-                <div>
-                  <div class="mock-sub">Pundia</div>
-                  <div class="mock-store">Toko Berkah Jaya</div>
-                </div>
-                <span class="mock-pill">Panduan</span>
-              </div>
-
-              <div class="mock-hero-card">
-                <div class="mock-hero-label">Total Saldo Usaha Saat Ini</div>
-                <div class="mock-hero-amount">Rp 18.450.000</div>
-                <div class="mock-hero-split">
-                  <div>
-                    <span>Masuk Bulan Ini</span>
-                    <strong>Rp 24,8 Jt</strong>
+          <!-- Interactive Hero Phone Preview -->
+          <div class="phone-column">
+            <p class="phone-caption">Pratinjau Interaktif Pundia 3.0 (Data Contoh): coba klik tab bawah atau tombol PundiAssist</p>
+            <div class="phone-shell">
+              <div class="phone-screen" role="region" aria-label="Simulasi tampilan aplikasi Pundia 3.0">
+                <div class="app-topbar">
+                  <div class="store-pill">
+                    <span class="store-avatar" aria-hidden="true">TB</span>
+                    <span class="store-meta">
+                      <strong>Toko Berkah Jaya</strong>
+                      <span>Profil &amp; Akun</span>
+                    </span>
                   </div>
-                  <div>
-                    <span>Keluar Bulan Ini</span>
-                    <strong>Rp 11,2 Jt</strong>
+                  <span class="app-header-badge">Radar &bull; Tutup Toko</span>
+                </div>
+
+                <div class="phone-body">
+                  <!-- Panel 1: Beranda -->
+                  <div id="phonePanelBeranda" class="phone-panel" role="tabpanel" aria-labelledby="tabPhoneBeranda">
+                    <div class="wise-balance-card">
+                      <div class="wise-balance-top">
+                        <span class="wise-label">Total Saldo Kas Usaha</span>
+                        <button
+                          type="button"
+                          id="phoneBalanceToggle"
+                          class="privacy-toggle-btn"
+                          aria-pressed="false"
+                        >
+                          Sembunyikan
+                        </button>
+                      </div>
+                      <div id="phoneBalanceValue" class="wise-amount tnum">Rp 18.450.000</div>
+                      <div class="quick-pills" aria-hidden="true">
+                        <span class="quick-pill quick-pill-mint">+ Jual</span>
+                        <span class="quick-pill quick-pill-soft">Kulakan</span>
+                        <span class="quick-pill quick-pill-soft">Biaya</span>
+                      </div>
+                    </div>
+
+                    <div class="wallet-row">
+                      <div class="wallet-chip">
+                        <span>TUNAI</span>
+                        <strong class="tnum" data-balance-mask="Rp •••">Rp 3,2 Jt</strong>
+                      </div>
+                      <div class="wallet-chip">
+                        <span>BANK</span>
+                        <strong class="tnum" data-balance-mask="Rp •••">Rp 12,5 Jt</strong>
+                      </div>
+                      <div class="wallet-chip">
+                        <span>E-WALLET</span>
+                        <strong class="tnum" data-balance-mask="Rp •••">Rp 2,75 Jt</strong>
+                      </div>
+                    </div>
+
+                    <div class="radar-mini">
+                      <span>2 DP/Tempo jatuh tempo</span>
+                      <span>1 stok menipis</span>
+                    </div>
+
+                    <div class="mini-ledger-title">Aktivitas Terbaru</div>
+                    <div id="phoneRecentList">
+                      <div class="mini-row">
+                        <div>
+                          <strong>Penjualan Reseller (Bu Sari)</strong>
+                          <span>Bank &bull; Hari ini</span>
+                        </div>
+                        <span class="val-plus tnum">+Rp 850.000</span>
+                      </div>
+                      <div class="mini-row">
+                        <div>
+                          <strong>Kulakan Air Mineral</strong>
+                          <span>Tunai &bull; Hari ini</span>
+                        </div>
+                        <span class="val-minus tnum">-Rp 420.000</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 2: Riwayat -->
+                  <div id="phonePanelRiwayat" class="phone-panel" role="tabpanel" aria-labelledby="tabPhoneRiwayat" hidden>
+                    <div class="segment-pill-bar" aria-hidden="true">
+                      <span class="is-active">Riwayat</span>
+                      <span>DP / Tempo</span>
+                      <span>Kontak</span>
+                    </div>
+                    <div class="mini-ledger-title">Hari Ini</div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Cicilan Piutang Toko Maju</strong>
+                        <span>Bank &bull; Sisa tempo Rp 450rb</span>
+                      </div>
+                      <span class="val-plus tnum">+Rp 600.000</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Jual Eceran Minyak Goreng</strong>
+                        <span>E-Wallet &bull; Lunas</span>
+                      </div>
+                      <span class="val-plus tnum">+Rp 195.000</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Bayar Listrik Ruko</strong>
+                        <span>Bank &bull; Biaya Operasional</span>
+                      </div>
+                      <span class="val-minus tnum">-Rp 250.000</span>
+                    </div>
+                  </div>
+
+                  <!-- Panel 3: Stok -->
+                  <div id="phonePanelStok" class="phone-panel" role="tabpanel" aria-labelledby="tabPhoneStok" hidden>
+                    <div class="wise-balance-card" style="margin-bottom: 10px">
+                      <div class="wise-label">Ringkasan Katalog Contoh</div>
+                      <div class="wise-amount tnum" style="margin-bottom: 4px">42 Produk Aktif</div>
+                      <div class="wise-label tnum">Nilai stok modal: Rp 14.600.000</div>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Air Mineral 600ml (Dus)</strong>
+                        <span class="tnum">Ecer Rp 34.000 &bull; Reseller Rp 30.000</span>
+                      </div>
+                      <span class="stock-badge-ok tnum">24 dus</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Kopi Sachet Karton</strong>
+                        <span class="tnum">Ecer Rp 95.000 &bull; Cek Stok</span>
+                      </div>
+                      <span class="stock-badge-low tnum">3 box</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Minyak Goreng 1 Liter</strong>
+                        <span class="tnum">Ecer Rp 18.500 &bull; Reseller Rp 17.200</span>
+                      </div>
+                      <span class="stock-badge-ok tnum">18 btl</span>
+                    </div>
+                  </div>
+
+                  <!-- Panel 4: Laporan -->
+                  <div id="phonePanelLaporan" class="phone-panel" role="tabpanel" aria-labelledby="tabPhoneLaporan" hidden>
+                    <div class="profit-hero">
+                      <span>Laba Bersih Bulan Ini (Contoh)</span>
+                      <strong class="tnum">Rp 6.420.000</strong>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Total Uang Masuk</strong>
+                        <span>Penjualan &amp; Pelunasan Piutang</span>
+                      </div>
+                      <span class="val-plus tnum">Rp 24,8 Jt</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Modal &amp; Biaya Usaha</strong>
+                        <span>Tidak tercampur Uang Pribadi</span>
+                      </div>
+                      <span class="val-minus tnum">Rp 18,38 Jt</span>
+                    </div>
+                    <div class="mini-row">
+                      <div>
+                        <strong>Ambil Uang Pribadi (Prive)</strong>
+                        <span>Tercatat terpisah dari biaya toko</span>
+                      </div>
+                      <span class="tnum" style="font-weight: 800">Rp 1,5 Jt</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="mock-wallets">
-                <div class="mock-wallet">
-                  <div class="mock-wallet-tag">TUNAI</div>
-                  <div class="mock-wallet-val">Rp 3,2 Jt</div>
-                </div>
-                <div class="mock-wallet">
-                  <div class="mock-wallet-tag">BANK</div>
-                  <div class="mock-wallet-val">Rp 12,5 Jt</div>
-                </div>
-                <div class="mock-wallet">
-                  <div class="mock-wallet-tag">E-WALLET</div>
-                  <div class="mock-wallet-val">Rp 2,75 Jt</div>
-                </div>
-              </div>
+                <!-- Floating Capsule Pill + Mint PundiAssist Button -->
+                <div class="phone-dock-wrap">
+                  <div class="phone-pill-dock" role="tablist" aria-label="Simulasi tab bawah Pundia">
+                    <button
+                      type="button"
+                      id="tabPhoneBeranda"
+                      class="dock-tab"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="phonePanelBeranda"
+                      data-phone-tab="Beranda"
+                    >
+                      Beranda
+                    </button>
+                    <button
+                      type="button"
+                      id="tabPhoneRiwayat"
+                      class="dock-tab"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="phonePanelRiwayat"
+                      data-phone-tab="Riwayat"
+                    >
+                      Riwayat
+                    </button>
+                    <button
+                      type="button"
+                      id="tabPhoneStok"
+                      class="dock-tab"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="phonePanelStok"
+                      data-phone-tab="Stok"
+                    >
+                      Stok
+                    </button>
+                    <button
+                      type="button"
+                      id="tabPhoneLaporan"
+                      class="dock-tab"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="phonePanelLaporan"
+                      data-phone-tab="Laporan"
+                    >
+                      Laporan
+                    </button>
+                  </div>
 
-              <div class="mock-alert">
-                <span>2 Transaksi DP / Tempo Aktif</span>
-                <span>Laba +6,4 Jt</span>
+                  <button
+                    type="button"
+                    id="phonePundiAssistBtn"
+                    class="pundiassist-fab"
+                    aria-expanded="false"
+                    aria-controls="phoneAssistSheet"
+                    aria-label="Buka pratinjau PundiAssist"
+                    title="Coba PundiAssist"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M 6 6.5 A 3.5 3.5 0 0 1 13 6.5 V 10.5 A 3.5 3.5 0 0 1 6 10.5 Z M 9.5 6.35 L 11.15 8.5 L 9.5 10.65 L 7.85 8.5 Z"
+                      />
+                      <path
+                        d="M 4 10.75 A 5.5 5.5 0 0 0 15 10.75 M 9.5 16.25 V 19.75 M 6.5 19.75 H 12.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M 18.25 3.25 V 8.25 M 15.75 5.75 H 20.75"
+                        stroke="currentColor"
+                        stroke-width="2.25"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Interactive PundiAssist Bottom Sheet inside Phone -->
+                <div
+                  id="phoneAssistSheet"
+                  class="phone-sheet-backdrop"
+                  role="dialog"
+                  aria-label="Pratinjau PundiAssist"
+                  hidden
+                >
+                  <div class="phone-sheet">
+                    <div class="sheet-handle" aria-hidden="true"></div>
+                    <div class="sheet-head">
+                      <div class="sheet-brand">
+                        <span class="sheet-brand-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                              fill="currentColor"
+                              fill-rule="evenodd"
+                              clip-rule="evenodd"
+                              d="M 6 6.5 A 3.5 3.5 0 0 1 13 6.5 V 10.5 A 3.5 3.5 0 0 1 6 10.5 Z M 9.5 6.35 L 11.15 8.5 L 9.5 10.65 L 7.85 8.5 Z"
+                            />
+                            <path
+                              d="M 4 10.75 A 5.5 5.5 0 0 0 15 10.75 M 9.5 16.25 V 19.75 M 6.5 19.75 H 12.5"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M 18.25 3.25 V 8.25 M 15.75 5.75 H 20.75"
+                              stroke="currentColor"
+                              stroke-width="2.25"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                        </span>
+                        <div>
+                          <strong>PundiAssist</strong>
+                          <span>Catat, cari, atau bicara langsung</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        id="phoneAssistClose"
+                        class="sheet-close-btn"
+                        aria-label="Tutup pratinjau PundiAssist"
+                      >
+                        &times;
+                      </button>
+                    </div>
+
+                    <p class="sample-label">Pilih contoh ucapan atau ketikan cepat:</p>
+                    <div class="voice-chip-stack">
+                      <button
+                        type="button"
+                        class="voice-sample-btn"
+                        data-voice-sample="jual"
+                        aria-pressed="true"
+                      >
+                        "Jual 3 dus air mineral 90rb tunai"
+                      </button>
+                      <button
+                        type="button"
+                        class="voice-sample-btn"
+                        data-voice-sample="biaya"
+                        aria-pressed="false"
+                      >
+                        "Bayar listrik toko 250rb dari bank"
+                      </button>
+                    </div>
+
+                    <div class="parsed-card" id="phoneAssistPreview">
+                      <div class="parsed-card-head">
+                        <span class="parsed-tag" id="parsedTag">Penjualan &bull; Kantong TUNAI</span>
+                        <span class="parsed-amount tnum" id="parsedAmount">+Rp 90.000</span>
+                      </div>
+                      <p class="parsed-desc" id="parsedDesc">
+                        3 dus Air Mineral otomatis mengurangi stok katalog dan menambah kas Tunai.
+                      </p>
+                      <button type="button" id="phoneAssistSaveBtn" class="parsed-save-btn">
+                        Simpan ke Contoh Beranda
+                      </button>
+                      <p id="phoneAssistFeedback" class="parsed-save-feedback" role="status" aria-live="polite"></p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Business Types -->
-      <section class="section section-alt">
+      <!-- Flagship Spotlight: PundiAssist -->
+      <section class="section" id="pundiassist">
         <div class="container">
-          <div class="section-head">
-            <div class="section-kicker">Cocok Untuk Berbagai Usaha</div>
-            <h2>Otomatis Menyesuaikan Kebutuhan Dagang Kamu</h2>
-            <p>
-              Pilih jenis usaha di awal, dan Pundia langsung menyiapkan kategori biaya serta tombol jualan yang relevan — bisa diubah kapan saja.
+          <div class="spotlight-card">
+            <div>
+              <p class="spotlight-kicker">Fitur Andalan Pundia 3.0</p>
+              <div class="spotlight-mark-wrap" style="margin-bottom: 14px">
+                <span class="spotlight-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M 6 6.5 A 3.5 3.5 0 0 1 13 6.5 V 10.5 A 3.5 3.5 0 0 1 6 10.5 Z M 9.5 6.35 L 11.15 8.5 L 9.5 10.65 L 7.85 8.5 Z"
+                    />
+                    <path
+                      d="M 4 10.75 A 5.5 5.5 0 0 0 15 10.75 M 9.5 16.25 V 19.75 M 6.5 19.75 H 12.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M 18.25 3.25 V 8.25 M 15.75 5.75 H 20.75"
+                      stroke="currentColor"
+                      stroke-width="2.25"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <h2 style="margin: 0">Kenalkan PundiAssist, Asisten Pencatat Berikon Mikrofon Berlian</h2>
+              </div>
+              <p>
+                Saat toko sedang ramai, kamu tidak perlu bingung mencari menu transaksi. Satu tombol bulat Mint di kanan bawah siap dipakai dengan dua cara sesuai situasimu.
+              </p>
+            </div>
+
+            <div class="spotlight-modes">
+              <div class="mode-row">
+                <strong>1. Ketuk Sekali: Catat, Cari &amp; Tanya Cepat</strong>
+                <span>
+                  Langsung cari nama pelanggan atau produk, tanya "piutang belum lunas", atau ketik 1 kalimat transaksi tanpa bolak-balik halaman.
+                </span>
+              </div>
+              <div class="mode-row">
+                <strong>2. Tekan &amp; Tahan: Bicara Seperti Voice Note WhatsApp</strong>
+                <span>
+                  Bicara santai sambil merapikan barang, geser kiri untuk batal atau geser atas untuk kunci rekaman, lalu tinjau hasilnya dan simpan dengan 1 ketukan.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features (Asymmetric Split) -->
+      <section class="section section-surface" id="fitur">
+        <div class="container feature-split">
+          <div class="feature-sticky">
+            <p class="section-kicker">Fitur Utama Pundia</p>
+            <h2>Bahasa Dagang Sehari-Hari, Bebas Istilah Akuntansi Rumit</h2>
+            <p class="section-lead">
+              Seluruh menu dirancang agar pemilik usaha usia 30 hingga 55+ tahun langsung paham sejak lima menit pertama, tidak takut salah pencet, dan nyaman dibaca di layar terang maupun gelap.
             </p>
           </div>
-          <div class="grid-4">
+
+          <div class="feature-list">
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="5" rx="3" />
+                  <path d="M2 10h20" />
+                </svg>
+              </div>
+              <div>
+                <h3>Multi-Kantong &amp; Ambil Uang Pribadi</h3>
+                <p>
+                  Pisahkan kas <strong>TUNAI</strong>, <strong>BANK</strong>, dan <strong>E-WALLET</strong> termasuk bayar campur (split). Catat <strong>Ambil Uang Pribadi</strong> (Prive) terpisah agar Laba Bersih toko tetap jujur.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 12l4-4" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              </div>
+              <div>
+                <h3>6 Radar Bisnis &amp; Rekap Tutup Toko</h3>
+                <p>
+                  Deteksi otomatis piutang jatuh tempo, stok menipis, hingga catatan harian tutup toko dengan opsi salin ringkasan kas saja tanpa membocorkan harga modal.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                  <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+                </svg>
+              </div>
+              <div>
+                <h3>Stok Otomatis &amp; Cek Stok</h3>
+                <p>
+                  Stok langsung bertambah saat kulakan dan berkurang saat penjualan. Mendukung harga ecer, harga reseller, Produk Tambahan, dan fitur <strong>Sesuaikan Stok</strong>.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                  <path d="M8 7h8M8 11h8M8 15h5" />
+                </svg>
+              </div>
+              <div>
+                <h3>DP/Tempo &amp; Nota WhatsApp Aman</h3>
+                <p>
+                  Atur info toko lewat menu <strong>Profil &amp; Akun</strong>, catat cicilan bertahap, lalu kirim nota atau pengingat WA yang tidak pernah menampilkan harga modal (HPP) maupun ongkir toko.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </div>
+              <div>
+                <h3>Pengingat Lokal &amp; Mode Teks Besar</h3>
+                <p>
+                  Pengingat jatuh tempo dan rekap harian tanpa menampilkan nominal uang di layar kunci, navigasi geser jari yang ringan, dan huruf besar yang ramah mata.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Cadangan Google Drive &amp; Jaring Pengaman</h3>
+                <p>
+                  Data tersimpan aman di perangkat tanpa internet setiap hari, plus opsi cadangan ke folder pribadi Google Drive (<code>drive.appdata</code>), arsip pengaman sebelum pulihkan data, dan kunci PIN.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business Types + Cross-OS Status -->
+      <section class="section">
+        <div class="container">
+          <p class="section-kicker">Menyesuaikan Jenis Usahamu</p>
+          <h2>Siap Dipakai Berbagai Bidang Usaha &amp; Terus Berkembang</h2>
+          <p class="section-lead">
+            Pilih jenis usaha saat pertama membuka Pundia, maka kategori biaya dan tombol transaksi langsung tertata rapi sesuai kebutuhanmu.
+          </p>
+
+          <div class="preset-grid">
             <div class="preset-card">
               <strong>Distributor &amp; Grosir</strong>
-              <span>Ada harga ecer vs reseller/grosir, ongkos kirim, produk tambahan, dan tagihan DP/Tempo pelanggan.</span>
+              <span>Atur harga ecer vs reseller, ongkos kirim, produk tambahan, serta cicilan DP/Tempo pelanggan besar.</span>
             </div>
             <div class="preset-card">
               <strong>Toko Eceran / Retail</strong>
-              <span>Catat jualan harian cepat, pantau stok menipis, kulakan supplier, dan total uang di laci vs rekening.</span>
+              <span>Catat jualan harian cepat, pantau stok menipis, kulakan supplier, dan pisahkan uang laci vs rekening.</span>
             </div>
             <div class="preset-card">
               <strong>Kuliner &amp; F&amp;B</strong>
-              <span>Mendukung Produk Tambahan (topping/paket), biaya belanja harian, dan pemisahan uang dapur vs pribadi.</span>
+              <span>Mendukung Produk Tambahan seperti topping atau paket menu, belanja bahan harian, dan kas dapur terpisah.</span>
             </div>
             <div class="preset-card">
               <strong>Usaha Jasa &amp; Bengkel</strong>
-              <span>Catat jasa servis + suku cadang, terima DP pekerjaan, dan pantau piutang pelanggan yang belum lunas.</span>
+              <span>Catat ongkos jasa dan suku cadang, terima DP pekerjaan, dan pantau tagihan pelanggan yang belum lunas.</span>
+            </div>
+          </div>
+
+          <div class="os-strip" aria-label="Status ketersediaan perangkat Pundia">
+            <div class="os-item">
+              <div>
+                <strong>Perangkat Android</strong>
+                <div style="font-size: 0.875rem; color: var(--text-muted)">APK siap pakai offline penuh dan cadangan Google Drive pribadi.</div>
+              </div>
+              <span class="os-status os-status-live">Tersedia Sekarang</span>
+            </div>
+            <div class="os-item">
+              <div>
+                <strong>iPhone (iOS) &amp; Desktop Windows</strong>
+                <div style="font-size: 0.875rem; color: var(--text-muted)">Arsitektur aplikasi dan kontrol sudah disiapkan untuk ekspansi lintas perangkat.</div>
+              </div>
+              <span class="os-status os-status-next">Dalam Rencana Ekspansi</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Core Features -->
-      <section class="section" id="fitur">
+      <!-- 3-Step Onboarding Strip -->
+      <section class="section section-surface">
         <div class="container">
-          <div class="section-head">
-            <div class="section-kicker">Fitur Utama Pundia</div>
-            <h2>Dibuat Khusus Agar Pemilik Usaha Tidak Bingung &amp; Tidak Takut Salah Pencet</h2>
-            <p>
-              Bahasa dagang sehari-hari, tanpa istilah akuntansi yang bikin pusing. Semua terasa jelas sejak menit pertama.
-            </p>
-          </div>
+          <p class="section-kicker">Mulai Dalam 3 Menit</p>
+          <h2>Alur Pakai Sehari-Hari yang Ringan</h2>
 
-          <div class="grid-3">
-            <article class="card">
-              <div class="icon-box" aria-hidden="true">&#128179;</div>
-              <h3>Multi-Kantong Saldo</h3>
-              <p>
-                Pisahkan uang di <strong>TUNAI</strong>, <strong>BANK</strong>, dan <strong>E-WALLET</strong> secara real-time. Mendukung bayar campur (split) dalam satu nota dan pindah saldo antarkantong.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="icon-box" aria-hidden="true">&#128230;</div>
-              <h3>Stok Otomatis &amp; Cek Stok</h3>
-              <p>
-                Saat catat penjualan atau kulakan, stok barang langsung bertambah atau berkurang otomatis. Ada fitur <strong>Sesuaikan Stok</strong> dan pengingat stok menipis.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="icon-box" aria-hidden="true">&#129534;</div>
-              <h3>DP/Tempo &amp; Nota WhatsApp</h3>
-              <p>
-                Pantau piutang pembeli &amp; utang kulakan yang belum lunas, catat cicilan bertahap, lalu kirim nota/pengingat WA yang bersih tanpa menampilkan harga modal (HPP).
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="icon-box" aria-hidden="true">&#128200;</div>
-              <h3>Laba Bersih &amp; Uang Pribadi</h3>
-              <p>
-                Bedakan pengeluaran usaha dengan <strong>Ambil Uang Pribadi</strong> (Prive) supaya laporan Laba Bersih toko tetap jujur dan tidak tercampur keperluan rumah tangga.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="icon-box" aria-hidden="true">&#9729;</div>
-              <h3>Cadangan Google Drive Pribadi</h3>
-              <p>
-                Tersimpan aman di HP tanpa internet setiap hari, plus opsi hubungkan akun Google untuk simpan cadangan otomatis ke folder pribadi Google Drive milikmu saat ganti HP.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="icon-box" aria-hidden="true">&#128274;</div>
-              <h3>Nyaman di Mata &amp; Kunci PIN</h3>
-              <p>
-                Tersedia <strong>Mode Teks Besar</strong>, sembunyikan saldo saat buka aplikasi, kunci PIN 4 digit / sidik jari, dan jaring pengaman sebelum memulihkan data lama.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- How it works -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-head">
-            <div class="section-kicker">Mulai Dalam 3 Menit</div>
-            <h2>Langkah Awal Pakai Pundia di HP Android</h2>
-            <p>Cukup ikuti tiga langkah ringan ini untuk langsung merasakan pencatatan kas usaha yang rapi.</p>
-          </div>
-          <div class="grid-3">
-            <div class="card">
-              <span class="step-num">1</span>
+          <div class="steps-row">
+            <div class="step-col">
+              <div class="step-code">01</div>
               <h3>Pasang &amp; Coba Gratis 7 Hari</h3>
               <p>
-                Buka aplikasi Pundia, isi nama toko dan saldo awal (boleh dilewati), atau langsung <strong>Pulihkan dari Google Drive</strong> jika sudah pernah memakai di HP lama.
+                Isi nama toko dan saldo awal seperlunya (boleh dilewati), atau langsung <strong>Pulihkan dari Google Drive</strong> jika sudah pernah memakai di perangkat lama.
               </p>
             </div>
-            <div class="card">
-              <span class="step-num">2</span>
-              <h3>Catat Lewat Tombol "+ Catat"</h3>
+            <div class="step-col">
+              <div class="step-code">02</div>
+              <h3>Catat Lewat PundiAssist atau 4 Tab Geser</h3>
               <p>
-                Satu tombol di tengah bawah untuk mencatat penjualan, kulakan barang, biaya operasional, ambil uang pribadi, atau pindah saldo antar kantong.
+                Gunakan tombol bulat Mint <strong>PundiAssist</strong> untuk ketik cepat atau rekam suara, maupun buka form 2 langkah yang rapi untuk jualan, kulakan, biaya, dan pindah saldo.
               </p>
             </div>
-            <div class="card">
-              <span class="step-num">3</span>
-              <h3>Pantau Laporan &amp; Cadangkan</h3>
+            <div class="step-col">
+              <div class="step-code">03</div>
+              <h3>Pantau Radar, Laporan &amp; Cadangkan</h3>
               <p>
-                Cek untung rugi bulanan kapan saja, unduh File Excel untuk pembukuan tambahan, dan aktifkan cadangan Google Drive agar data selalu aman.
+                Cek laba bersih bulanan dan 6 Radar Bisnis setiap tutup toko, unduh File Excel bila perlu, dan aktifkan cadangan Google Drive agar data selalu terjaga.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Pricing -->
-      <section class="section" id="harga">
+      <!-- Honest Pricing Section -->
+      <section class="section section-spacious" id="harga">
         <div class="container">
-          <div class="section-head">
-            <div class="section-kicker">Harga Jujur &amp; Terjangkau</div>
-            <h2>Mulai Gratis Dulu, Lanjut Pro Sesuai Kebutuhan</h2>
-            <p>
-              Coba dulu semua fitur Pro gratis selama 7 hari tanpa kartu kredit. Setelah cocok, baru pilih paket bulanan fleksibel atau sekali bayar selamanya.
-            </p>
+          <p class="section-kicker">Harga Jujur &amp; Terjangkau</p>
+          <h2>Coba Gratis 7 Hari Dulu, Lanjut Pro Sesuai Kebutuhan</h2>
+          <p class="section-lead">
+            Tidak ada biaya langganan server yang mencekik dan tidak ada paksaan daftar kartu kredit. Tes dulu semua fitur di perangkatmu selama 7 hari penuh.
+          </p>
+
+          <div class="trial-banner">
+            <div>
+              <h3>Trial Pro Gratis 7 Hari (Rp 0)</h3>
+              <p>
+                Seluruh fitur terbuka sejak hari pertama: PundiAssist suara &amp; cepat, multi-kantong, DP/Tempo, cadangan Google Drive, serta unduh File Excel.
+              </p>
+            </div>
+            <a
+              class="btn btn-mint"
+              data-apk-cta
+              href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20mau%20minta%20link%20unduh%20APK%20Pundia%20untuk%20coba%20Gratis%207%20Hari."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Unduh APK (Gratis 7 Hari)
+            </a>
           </div>
 
-          <div class="grid-3">
-            <div class="pricing-card">
+          <div class="paid-grid">
+            <article class="plan-card">
               <div>
-                <div class="price-title">Trial Pro Gratis</div>
-                <div class="price-amount">Rp 0</div>
-                <div class="price-period">7 hari akses penuh tanpa syarat</div>
-                <ul class="price-list">
-                  <li><span class="check-icon">&#10003;</span> Semua fitur kas, stok, &amp; DP/Tempo terbuka</li>
-                  <li><span class="check-icon">&#10003;</span> Tes cadangan Google Drive &amp; File Excel</li>
-                  <li><span class="check-icon">&#10003;</span> Tanpa iklan dan tanpa paksaan daftar akun</li>
+                <div class="plan-top">
+                  <span class="plan-title">Pro Bulanan</span>
+                </div>
+                <div class="plan-price tnum">Rp 29.000</div>
+                <div class="plan-period">/ bulan (perpanjangan akumulatif, sisa hari tidak hangus)</div>
+                <ul class="plan-list">
+                  <li>
+                    <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Seluruh fitur PundiAssist, kas, stok, &amp; DP/Tempo tanpa batas</span>
+                  </li>
+                  <li>
+                    <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Perpanjang kapan saja dengan tambahan hari utuh</span>
+                  </li>
+                  <li>
+                    <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Cadangan otomatis harian ke Google Drive pribadi</span>
+                  </li>
                 </ul>
               </div>
               <a
-                class="btn btn-secondary"
-                href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20mau%20minta%20link%20unduh%20APK%20Pundia%20untuk%20coba%20Trial%207%20hari."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Tanya Cara Pasang
-              </a>
-            </div>
-
-            <div class="pricing-card">
-              <div>
-                <div class="price-title">Pro Bulanan</div>
-                <div class="price-amount">Rp 29.000</div>
-                <div class="price-period">/ bulan (perpanjangan akumulatif)</div>
-                <ul class="price-list">
-                  <li><span class="check-icon">&#10003;</span> Semua fitur pencatatan &amp; laporan tanpa batas</li>
-                  <li><span class="check-icon">&#10003;</span> Perpanjang kapan saja: sisa hari tidak hangus</li>
-                  <li><span class="check-icon">&#10003;</span> Cadangan otomatis harian Google Drive</li>
-                </ul>
-              </div>
-              <a
-                class="btn btn-primary"
+                class="btn btn-recessed"
                 href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20mengaktifkan%20paket%20Pro%20Bulanan%20(Rp%2029.000)."
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pesan Pro Bulanan
+                Pesan Pro Bulanan via WA
               </a>
-            </div>
+            </article>
 
-            <div class="pricing-card featured">
+            <article class="plan-card plan-card-featured">
               <div>
-                <span class="pill-best">Paling Hemat</span>
-                <div class="price-title">Pro Seumur Hidup</div>
-                <div class="price-amount">Rp 249.000</div>
-                <div class="price-period">sekali bayar • bebas iuran bulanan</div>
-                <ul class="price-list">
-                  <li><span class="check-icon">&#10003;</span> Bayar 1 kali untuk pemakaian selamanya di perangkat</li>
-                  <li><span class="check-icon">&#10003;</span> Seluruh fitur kas, stok, DP/Tempo &amp; laporan</li>
-                  <li><span class="check-icon">&#10003;</span> Cadangan otomatis Google Drive &amp; ekspor Excel</li>
+                <div class="plan-top">
+                  <span class="plan-title">Pro Seumur Hidup</span>
+                  <span class="plan-badge">Paling Hemat</span>
+                </div>
+                <div class="plan-price tnum">Rp 249.000</div>
+                <div class="plan-period">sekali bayar untuk pemakaian jangka panjang tanpa iuran bulanan</div>
+                <ul class="plan-list">
+                  <li>
+                    <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Bayar sekali saja untuk pemakaian selamanya di perangkat</span>
+                  </li>
+                  <li>
+                    <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Semua fitur PundiAssist, Radar Bisnis, &amp; laporan laba-rugi</span>
+                  </li>
+                  <li>
+                    <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Cadangan otomatis Google Drive &amp; unduh File Excel</span>
+                  </li>
                 </ul>
               </div>
               <a
-                class="btn btn-primary"
+                class="btn btn-mint"
                 href="https://wa.me/6287725757116?text=Halo%20Admin%20Pundia%2C%20saya%20ingin%20mengaktifkan%20paket%20Pro%20Seumur%20Hidup%20(Rp%20249.000)."
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pesan Seumur Hidup
+                Pesan Seumur Hidup via WA
               </a>
-            </div>
+            </article>
           </div>
 
-          <div class="pricing-note">
-            <strong>Jaminan Data Tetap Aman:</strong> Walaupun masa Trial 7 hari atau paket Bulanan berakhir, catatan usahamu <strong>tidak pernah dihapus</strong>. Aplikasi masuk ke Mode Baca Saja, dan fitur <strong>Pulihkan Data / Unduh Excel</strong> tetap selalu terbuka agar datamu tidak pernah terkunci.
-          </div>
-        </div>
-      </section>
-
-      <!-- Privacy & Security -->
-      <section class="section section-alt" id="privasi">
-        <div class="container">
-          <div class="privacy-box">
-            <div>
-              <div class="section-kicker">Privasi &amp; Keamanan Data</div>
-              <h2>Data Pembukuan Milikmu Sepenuhnya, Bukan di Server Orang Lain</h2>
-              <p>
-                Seluruh catatan transaksi, nama pelanggan, stok barang, dan harga modal di aplikasi <strong>Pundia</strong> tersimpan langsung di memori HP kamu sendiri. Pengembang Pundia tidak memiliki akses untuk melihat atau membaca isi pembukuan usahamu.
-              </p>
-              <p>
-                Jika kamu mengaktifkan fitur cadangan awan dengan Login Google, Pundia hanya meminta izin folder khusus aplikasi yang tersembunyi (<code>drive.appdata</code>) sehingga file foto maupun dokumen Drive pribadimu tetap aman dan tidak pernah tersentuh.
-              </p>
-              <a class="btn btn-primary" href="./privasi.html">Baca Kebijakan Privasi Lengkap</a>
-            </div>
-
-            <ul class="privacy-points">
-              <li>
-                <strong>1. Simpan Lokal di HP:</strong> Berjalan lancar tanpa kuota internet, tetap aman di laci kasir.
-              </li>
-              <li>
-                <strong>2. Google Drive Khusus Pundia:</strong> Login opsional hanya untuk menyimpan &amp; memulihkan file cadangan Pundia milikmu sendiri.
-              </li>
-              <li>
-                <strong>3. Privasi Nota Pelanggan:</strong> Pesan nota WhatsApp tidak pernah membocorkan harga modal (HPP) maupun ongkir yang ditanggung toko.
-              </li>
-            </ul>
+          <div class="guarantee-box">
+            <strong>Jaminan Data Tetap Aman:</strong> Bila masa Trial 7 hari atau paket Bulanan berakhir, catatan usahamu <strong>tidak pernah dihapus</strong>. Aplikasi masuk ke Mode Baca Saja, dan fitur <strong>Simpan Cadangan / Pulihkan Data / Unduh File Excel</strong> tetap selalu terbuka.
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
+      <!-- Privacy & Google Drive Section (OAuth Branding Compliant) -->
+      <section class="section section-surface" id="privasi">
+        <div class="container privacy-grid">
+          <div>
+            <p class="section-kicker">Privasi &amp; Keamanan Data</p>
+            <h2>Data Pembukuan Milikmu Sepenuhnya, Bukan di Server Orang Lain</h2>
+            <p class="section-lead" style="margin-bottom: 14px">
+              Seluruh catatan transaksi, nama pelanggan, stok barang, logo toko, dan harga modal di aplikasi <strong>Pundia</strong> tersimpan langsung di penyimpanan perangkat kamu sendiri. Pengembang Pundia tidak memiliki akses untuk membaca atau mengintip isi pembukuan usahamu.
+            </p>
+            <p class="section-lead" style="margin-bottom: 20px">
+              Saat mengaktifkan cadangan awan dengan Login Google, Pundia hanya meminta izin folder khusus aplikasi yang tersembunyi (<code>drive.appdata</code>) agar foto dan dokumen Google Drive pribadimu tetap tidak pernah tersentuh.
+            </p>
+            <a class="btn btn-solid" href="./privasi.html">Baca Kebijakan Privasi Lengkap</a>
+          </div>
+
+          <ul class="privacy-points">
+            <li>
+              <strong>1. Tersimpan Lokal di Perangkat:</strong> Lancar dipakai setiap hari tanpa kuota internet dan aman di meja kasir.
+            </li>
+            <li>
+              <strong>2. Ruang Khusus <code>drive.appdata</code>:</strong> Login Google opsional hanya untuk menyimpan dan memulihkan file cadangan Pundia milikmu.
+            </li>
+            <li>
+              <strong>3. Nota Pembeli Tanpa HPP:</strong> Pesan nota WhatsApp otomatis menyembunyikan harga modal dan ongkir yang ditanggung toko.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
       <section class="section" id="faq">
         <div class="container">
-          <div class="section-head">
-            <div class="section-kicker">Pertanyaan Yang Sering Ditanyakan</div>
-            <h2>Hal-Hal Penting Sebelum Mulai Pakai Pundia</h2>
-          </div>
+          <p class="section-kicker">Tanya Jawab</p>
+          <h2>Hal-Hal Penting Sebelum Mulai Pakai Pundia</h2>
 
           <div class="faq-list">
             <details class="faq-item">
               <summary>Apakah aplikasi ini perlu internet terus-menerus?</summary>
               <p>
-                Tidak. Pundia bekerja penuh tanpa internet langsung di HP Android kamu. Internet hanya dibutuhkan kalau kamu ingin mengirim nota ke WhatsApp atau memakai fitur cadangan ke Google Drive.
+                Tidak. Pundia bekerja penuh tanpa internet langsung di perangkat kamu. Internet hanya dibutuhkan kalau kamu ingin mengirim nota ke WhatsApp atau memakai fitur cadangan ke Google Drive.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>Bagaimana jika suatu hari saya ganti HP atau HP rusak?</summary>
+              <summary>Bagaimana cara kerja tombol PundiAssist dan catatan suara?</summary>
               <p>
-                Hubungkan akun Google kamu di Pengaturan untuk mencadangkan otomatis ke Google Drive pribadi, atau tekan <strong>Simpan Cadangan</strong> secara rutin. Saat ganti HP, cukup pilih <strong>Pulihkan dari Google Drive</strong> atau pilih file cadanganmu di layar awal — seluruh barang, saldo, dan riwayat langsung kembali.
+                Ketuk 1 kali tombol bulat Mint berikon Mikrofon Berlian di kanan bawah untuk membuka panel cari, tanya cepat, atau ketik 1 kalimat transaksi. Jika sedang sibuk melayani pembeli, tekan dan tahan tombol tersebut lalu ucapkan transaksi seperti mengirim Voice Note WhatsApp.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>Apakah pengembang Pundia bisa mengintip file Google Drive pribadi saya?</summary>
+              <summary>Bagaimana jika suatu hari saya ganti HP atau perangkat rusak?</summary>
               <p>
-                Tidak. Pundia hanya memakai izin paling terbatas di Google Drive (<code>drive.appdata</code>), yaitu 1 ruang khusus tersembunyi milik aplikasi Pundia saja. Pundia tidak bisa melihat foto, dokumen kerja, maupun file lain di Google Drive kamu.
+                Hubungkan akun Google kamu di Pengaturan atau Profil &amp; Akun untuk mencadangkan otomatis ke Google Drive pribadi, atau pilih <strong>Simpan Cadangan</strong> secara berkala. Saat pindah perangkat, pilih <strong>Pulihkan dari Google Drive</strong> atau pilih file cadanganmu di layar awal.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>Apakah saat kirim nota WA ke pelanggan, harga modal (HPP) terlihat?</summary>
+              <summary>Apakah pengembang Pundia bisa melihat isi Google Drive pribadi saya?</summary>
               <p>
-                Tidak pernah. Pundia otomatis menyembunyikan harga modal/HPP serta ongkos kirim yang ditanggung toko pada semua nota dan pengingat WhatsApp untuk pelanggan maupun reseller.
+                Tidak. Pundia hanya memakai izin paling terbatas di Google Drive (<code>drive.appdata</code>), yaitu 1 ruang khusus tersembunyi khusus milik aplikasi Pundia saja. Foto maupun file pribadi lain di Google Drive kamu tidak pernah bisa diakses.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>Bagaimana cara mengaktifkan Pundia Pro setelah transfer?</summary>
+              <summary>Apakah harga modal (HPP) ikut terlihat saat mengirim nota WA ke pelanggan?</summary>
               <p>
-                Kirim pesanan paket dari dalam aplikasi atau lewat WhatsApp Admin dengan menyertakan ID Perangkat kamu. Admin akan mengirimkan link aktivasi 1-klik — tinggal diketuk dari WhatsApp dan Pundia di HP langsung aktif otomatis.
+                Tidak pernah. Pundia otomatis menyembunyikan harga modal (HPP) dan ongkos kirim yang ditanggung toko pada semua nota dan pengingat WhatsApp untuk pelanggan maupun reseller.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Apakah Pundia sudah tersedia untuk iPhone atau laptop Windows?</summary>
+              <p>
+                Fokus rilis awal saat ini tersedia untuk perangkat Android melalui file APK. Namun seluruh arsitektur data dan tampilan Pundia sudah disiapkan agar ke depan siap berekspansi ke perangkat iOS dan Windows.
               </p>
             </details>
           </div>
@@ -1226,8 +2607,8 @@
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
+        <div class="footer-top">
+          <a class="brand" href="#atas">
             <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
               <defs>
                 <clipPath id="pd-ft-clip">
@@ -1255,11 +2636,11 @@
                 <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
               </g>
             </svg>
-            <div>
+            <span class="brand-text">
               <strong>Pundia</strong>
-              <span>Aplikasi Kas, Stok &amp; Tempo Usaha UMKM</span>
-            </div>
-          </div>
+              <span>Aplikasi Kas, Stok &amp; Tempo UMKM</span>
+            </span>
+          </a>
 
           <div class="footer-links">
             <a href="./aktifkan.html">Halaman Aktivasi Pro</a>
@@ -1269,11 +2650,307 @@
           </div>
         </div>
 
-        <div class="footer-copy">
+        <div class="footer-bottom">
           <span>&copy; 2026 Pundia &bull; pundia.my.id</span>
-          <span>Tersimpan Aman di HP (Tanpa Internet) &bull; Cadangan Google Drive Pribadi</span>
+          <span>Tersimpan Aman di Perangkat (Tanpa Internet) &bull; Cadangan Google Drive Pribadi</span>
         </div>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        // Tempel link unduh langsung Pundia.apk (misal dari GitHub Releases) di bawah ini bila sudah tersedia.
+        // Bila dibiarkan kosong (''), tombol Unduh APK otomatis mengarah ke WhatsApp Admin agar bebas error 404.
+        var DIRECT_APK_DOWNLOAD_URL = '';
+
+        // 1. Setup direct APK link when configured
+        var apkButtons = Array.prototype.slice.call(document.querySelectorAll('[data-apk-cta]'));
+        var apkHelperNote = document.getElementById('apkHelperNote');
+        if (DIRECT_APK_DOWNLOAD_URL && DIRECT_APK_DOWNLOAD_URL.trim()) {
+          var directUrl = DIRECT_APK_DOWNLOAD_URL.trim();
+          apkButtons.forEach(function (btn) {
+            btn.setAttribute('href', directUrl);
+            btn.setAttribute('download', 'Pundia.apk');
+            btn.removeAttribute('target');
+            btn.removeAttribute('rel');
+          });
+          if (apkHelperNote) {
+            apkHelperNote.textContent = 'File Pundia.apk siap diunduh langsung untuk perangkat Android (Gratis Trial Pro 7 Hari).';
+          }
+        }
+
+        // 2. Theme toggle with persisted override and system fallback
+        var themeToggleBtn = document.getElementById('themeToggle');
+        var themeIconSun = document.getElementById('themeIconSun');
+        var themeIconMoon = document.getElementById('themeIconMoon');
+        var themeToggleLabel = document.getElementById('themeToggleLabel');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        function applyTheme(theme, persist) {
+          var isDark = theme === 'dark';
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#081210' : '#F3F6F5');
+          }
+          if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          }
+          if (themeIconSun && themeIconMoon) {
+            if (isDark) {
+              themeIconSun.removeAttribute('hidden');
+              themeIconMoon.setAttribute('hidden', '');
+            } else {
+              themeIconSun.setAttribute('hidden', '');
+              themeIconMoon.removeAttribute('hidden');
+            }
+          }
+          if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? 'Terang' : 'Gelap';
+          }
+          if (persist) {
+            try {
+              localStorage.setItem('pundia-web-theme', isDark ? 'dark' : 'light');
+            } catch (e) {
+              // ignore storage failures
+            }
+          }
+        }
+
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark', true);
+          });
+        }
+
+        if (window.matchMedia) {
+          var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+          var onSystemThemeChange = function (e) {
+            var hasSaved = false;
+            try {
+              var s = localStorage.getItem('pundia-web-theme');
+              hasSaved = s === 'light' || s === 'dark';
+            } catch (err) {
+              hasSaved = false;
+            }
+            if (!hasSaved) {
+              applyTheme(e.matches ? 'dark' : 'light', false);
+            }
+          };
+          if (darkMq.addEventListener) {
+            darkMq.addEventListener('change', onSystemThemeChange);
+          }
+        }
+
+        // 3. Mobile navigation drawer
+        var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        var mobileNav = document.getElementById('mobileNav');
+
+        function setMobileMenu(open) {
+          if (!mobileMenuBtn || !mobileNav) return;
+          mobileNav.hidden = !open;
+          mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          mobileMenuBtn.textContent = open ? 'Tutup' : 'Menu';
+        }
+
+        if (mobileMenuBtn && mobileNav) {
+          mobileMenuBtn.addEventListener('click', function () {
+            setMobileMenu(mobileNav.hidden);
+          });
+          Array.prototype.slice.call(mobileNav.querySelectorAll('a')).forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMobileMenu(false);
+            });
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !mobileNav.hidden) {
+              setMobileMenu(false);
+              mobileMenuBtn.focus();
+            }
+          });
+        }
+
+        // 4. Interactive Hero Phone: 4 Capsule Tabs + Keyboard Navigation
+        var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-phone-tab]'));
+        var tabPanels = {
+          Beranda: document.getElementById('phonePanelBeranda'),
+          Riwayat: document.getElementById('phonePanelRiwayat'),
+          Stok: document.getElementById('phonePanelStok'),
+          Laporan: document.getElementById('phonePanelLaporan'),
+        };
+
+        function activatePhoneTab(tabName) {
+          tabButtons.forEach(function (btn) {
+            var active = btn.getAttribute('data-phone-tab') === tabName;
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          Object.keys(tabPanels).forEach(function (key) {
+            if (tabPanels[key]) {
+              tabPanels[key].hidden = key !== tabName;
+            }
+          });
+        }
+
+        tabButtons.forEach(function (btn, index) {
+          btn.addEventListener('click', function () {
+            activatePhoneTab(btn.getAttribute('data-phone-tab'));
+          });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            e.preventDefault();
+            var nextIdx =
+              e.key === 'ArrowRight'
+                ? (index + 1) % tabButtons.length
+                : (index - 1 + tabButtons.length) % tabButtons.length;
+            tabButtons[nextIdx].focus();
+            activatePhoneTab(tabButtons[nextIdx].getAttribute('data-phone-tab'));
+          });
+        });
+
+        // 5. Interactive Hero Phone: Hide / Show Balance Toggle
+        var balanceBtn = document.getElementById('phoneBalanceToggle');
+        var balanceVal = document.getElementById('phoneBalanceValue');
+        var maskedNodes = Array.prototype.slice.call(document.querySelectorAll('[data-balance-mask]'));
+        var balanceHidden = false;
+
+        maskedNodes.forEach(function (node) {
+          node.setAttribute('data-balance-orig', node.textContent);
+        });
+
+        if (balanceBtn && balanceVal) {
+          balanceBtn.addEventListener('click', function () {
+            balanceHidden = !balanceHidden;
+            balanceBtn.setAttribute('aria-pressed', balanceHidden ? 'true' : 'false');
+            balanceBtn.textContent = balanceHidden ? 'Tampilkan' : 'Sembunyikan';
+            balanceVal.textContent = balanceHidden ? 'Rp •••••••' : 'Rp 18.450.000';
+            maskedNodes.forEach(function (node) {
+              node.textContent = balanceHidden
+                ? node.getAttribute('data-balance-mask')
+                : node.getAttribute('data-balance-orig');
+            });
+          });
+        }
+
+        // 6. Interactive Hero Phone: PundiAssist Dialog + Voice Sample Preview
+        var assistFab = document.getElementById('phonePundiAssistBtn');
+        var assistSheet = document.getElementById('phoneAssistSheet');
+        var assistClose = document.getElementById('phoneAssistClose');
+        var sampleBtns = Array.prototype.slice.call(document.querySelectorAll('[data-voice-sample]'));
+        var parsedTag = document.getElementById('parsedTag');
+        var parsedAmount = document.getElementById('parsedAmount');
+        var parsedDesc = document.getElementById('parsedDesc');
+        var assistSaveBtn = document.getElementById('phoneAssistSaveBtn');
+        var assistFeedback = document.getElementById('phoneAssistFeedback');
+        var recentList = document.getElementById('phoneRecentList');
+
+        var VOICE_SAMPLES = {
+          jual: {
+            tag: 'Penjualan • Kantong TUNAI',
+            amount: '+Rp 90.000',
+            desc: '3 dus Air Mineral otomatis mengurangi stok katalog dan menambah kas Tunai.',
+            title: 'Jual 3 dus Air Mineral (Suara)',
+            meta: 'Tunai • PundiAssist',
+            isIncome: true,
+          },
+          biaya: {
+            tag: 'Biaya Usaha • Kantong BANK',
+            amount: '-Rp 250.000',
+            desc: 'Biaya listrik toko dicatat ke kantong Bank tanpa memotong Uang Pribadi.',
+            title: 'Bayar Listrik Toko (Suara)',
+            meta: 'Bank • PundiAssist',
+            isIncome: false,
+          },
+        };
+        var activeSampleKey = 'jual';
+
+        function setAssistOpen(open) {
+          if (!assistSheet || !assistFab) return;
+          assistSheet.hidden = !open;
+          assistFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open && assistClose) {
+            if (assistFeedback) assistFeedback.textContent = '';
+            assistClose.focus();
+          }
+        }
+
+        function selectVoiceSample(key) {
+          var data = VOICE_SAMPLES[key] || VOICE_SAMPLES.jual;
+          activeSampleKey = key;
+          sampleBtns.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-voice-sample') === key ? 'true' : 'false');
+          });
+          if (parsedTag) parsedTag.textContent = data.tag;
+          if (parsedAmount) parsedAmount.textContent = data.amount;
+          if (parsedDesc) parsedDesc.textContent = data.desc;
+          if (assistFeedback) assistFeedback.textContent = '';
+        }
+
+        if (assistFab && assistSheet) {
+          assistFab.addEventListener('click', function () {
+            setAssistOpen(assistSheet.hidden);
+          });
+        }
+
+        if (assistClose) {
+          assistClose.addEventListener('click', function () {
+            setAssistOpen(false);
+            if (assistFab) assistFab.focus();
+          });
+        }
+
+        if (assistSheet) {
+          assistSheet.addEventListener('click', function (e) {
+            if (e.target === assistSheet) {
+              setAssistOpen(false);
+              if (assistFab) assistFab.focus();
+            }
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !assistSheet.hidden) {
+              setAssistOpen(false);
+              if (assistFab) assistFab.focus();
+            }
+          });
+        }
+
+        sampleBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectVoiceSample(btn.getAttribute('data-voice-sample'));
+          });
+        });
+
+        if (assistSaveBtn) {
+          assistSaveBtn.addEventListener('click', function () {
+            var item = VOICE_SAMPLES[activeSampleKey] || VOICE_SAMPLES.jual;
+            if (recentList) {
+              var existingDemo = recentList.querySelector('[data-demo-inserted="true"]');
+              if (existingDemo) existingDemo.remove();
+              var row = document.createElement('div');
+              row.className = 'mini-row';
+              row.setAttribute('data-demo-inserted', 'true');
+              var left = document.createElement('div');
+              var titleEl = document.createElement('strong');
+              titleEl.textContent = item.title;
+              var metaEl = document.createElement('span');
+              metaEl.textContent = item.meta;
+              left.appendChild(titleEl);
+              left.appendChild(metaEl);
+              var right = document.createElement('span');
+              right.className = (item.isIncome ? 'val-plus' : 'val-minus') + ' tnum';
+              right.textContent = item.amount;
+              row.appendChild(left);
+              row.appendChild(right);
+              recentList.insertBefore(row, recentList.firstChild);
+            }
+            if (assistFeedback) {
+              assistFeedback.textContent = 'Contoh tercatat! Cek daftar Aktivitas Terbaru di Beranda.';
+            }
+            activatePhoneTab('Beranda');
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

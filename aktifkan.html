@@ -1,104 +1,262 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#059669" />
-    <title>Aktifkan Pundia Pro</title>
+    <meta name="theme-color" content="#F3F6F5" />
+    <title>Aktifkan Pundia Pro | pundia.my.id</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%23064e3b'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='50%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='512' height='512' fill='url(%23g)'/%3E%3Cpath d='M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z' fill='%23fff' fill-rule='evenodd'/%3E%3Ccircle cx='256' cy='214' r='50' fill='url(%23k)'/%3E%3Cpolygon points='256,182 286,214 256,246 226,214' fill='%23064e3b'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('pundia-web-theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {
+          theme = 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#081210' : '#F3F6F5');
+        }
+      })();
+    </script>
     <style>
-      * {
+      :root,
+      [data-theme='light'] {
+        --bg: #f3f6f5;
+        --surface: #ffffff;
+        --surface-recessed: #e6f0ec;
+        --surface-tint: #e6f4ef;
+        --border: rgba(7, 34, 27, 0.1);
+        --border-strong: rgba(7, 34, 27, 0.2);
+        --text: #07221b;
+        --text-muted: #435a53;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #5adba7;
+        --cta-mint-ink: #052e24;
+        --accent-text: #065f46;
+        --focus-ring: #065f46;
+        --shadow-card: 0 18px 42px -14px rgba(6, 78, 59, 0.16);
+        color-scheme: light;
+      }
+
+      [data-theme='dark'] {
+        --bg: #081210;
+        --surface: #101d1a;
+        --surface-recessed: #182924;
+        --surface-tint: #132a23;
+        --border: rgba(240, 253, 249, 0.11);
+        --border-strong: rgba(240, 253, 249, 0.22);
+        --text: #f0fdf9;
+        --text-muted: #b6ccc4;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #86efca;
+        --cta-mint-ink: #04241c;
+        --accent-text: #6ee7b7;
+        --focus-ring: #6ee7b7;
+        --shadow-card: 0 22px 48px -14px rgba(0, 0, 0, 0.6);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
       body {
         margin: 0;
         min-height: 100dvh;
-        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-        background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e2e8f0 100%);
-        color: #0f172a;
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+        overflow-x: clip;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      a[href],
+      button:not(:disabled) {
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .topbar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 1rem;
+      }
+
+      .brand-link svg {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 700;
+      }
+
+      .theme-toggle:hover {
+        background: var(--surface-tint);
+      }
+
+      [data-theme='light'] #themeIconSun,
+      [data-theme='dark'] #themeIconMoon {
+        display: none !important;
+      }
+
+      .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .page-main {
+        flex: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 20px;
+        padding: 24px 16px 36px;
       }
 
       .card {
         width: 100%;
-        max-width: 420px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        max-width: 440px;
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 26px;
-        padding: 24px 22px;
-        box-shadow: 0 20px 45px -12px rgba(6, 78, 59, 0.16);
+        padding: 26px 22px;
+        box-shadow: var(--shadow-card);
         text-align: center;
       }
 
       .logo {
-        width: 62px;
-        height: 62px;
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
         border-radius: 18px;
-        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+        display: block;
       }
 
       .kicker {
-        margin-top: 14px;
-        font-size: 12px;
+        margin: 14px 0 0;
+        font-size: 0.8125rem;
         font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: #059669;
+        color: var(--accent-text);
       }
 
       h1 {
         margin: 6px 0 8px;
-        font-size: 22px;
+        font-size: clamp(1.35rem, 4vw, 1.55rem);
         font-weight: 800;
         letter-spacing: -0.02em;
-        color: #0f172a;
       }
 
       .desc {
         margin: 0;
-        font-size: 14px;
+        font-size: 0.9375rem;
         line-height: 1.55;
-        color: #475569;
+        color: var(--text-muted);
       }
 
       .code-box {
         margin: 18px 0 14px;
         padding: 14px;
-        border-radius: 16px;
-        background: #ecfdf5;
-        border: 1.5px dashed #34d399;
+        border-radius: 18px;
+        background: var(--surface-tint);
+        border: 1.5px dashed var(--accent-text);
       }
 
       .code-label {
-        font-size: 12px;
+        font-size: 0.8125rem;
         font-weight: 700;
-        color: #065f46;
+        color: var(--accent-text);
       }
 
       .code-value {
         margin-top: 4px;
-        font-family: Consolas, 'Courier New', monospace;
-        font-size: 19px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 1.15rem;
         font-weight: 800;
-        letter-spacing: 0.04em;
-        color: #064e3b;
+        letter-spacing: 0.03em;
+        color: var(--text);
         word-break: break-all;
       }
 
       .btn {
         width: 100%;
-        border: none;
-        border-radius: 16px;
+        min-height: 48px;
+        border-radius: 999px;
+        border: 1px solid transparent;
         font-family: inherit;
         font-weight: 800;
-        cursor: pointer;
+        font-size: 0.9375rem;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        padding: 12px 18px;
         transition: transform 0.08s ease, background-color 0.15s ease;
       }
 
@@ -106,130 +264,270 @@
         transform: scale(0.99);
       }
 
-      .btn-primary {
-        min-height: 52px;
-        padding: 14px 18px;
-        font-size: 15px;
-        background: #059669;
-        color: #ffffff;
-        box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+      .btn-mint {
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
       }
 
-      .btn-primary:hover {
-        background: #047857;
+      .btn-mint:hover {
+        background: var(--cta-mint-hover);
       }
 
-      .btn-secondary {
-        min-height: 46px;
+      .btn-recessed {
         margin-top: 10px;
-        padding: 12px 16px;
-        font-size: 13.5px;
-        background: #f1f5f9;
-        color: #1e293b;
-        border: 1px solid #cbd5e1;
+        background: var(--surface-recessed);
+        color: var(--text);
+        border-color: var(--border-strong);
       }
 
-      .steps {
-        margin-top: 18px;
-        padding-top: 16px;
-        border-top: 1px solid #e2e8f0;
-        text-align: left;
-        font-size: 12.5px;
-        line-height: 1.6;
-        color: #475569;
-      }
-
-      .steps strong {
-        color: #0f172a;
+      .btn-recessed:hover {
+        background: var(--surface-tint);
       }
 
       .toast {
         margin-top: 10px;
-        font-size: 13px;
+        font-size: 0.875rem;
         font-weight: 700;
-        color: #059669;
-        min-height: 20px;
+        color: var(--accent-text);
+        min-height: 22px;
+      }
+
+      .steps {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        text-align: left;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: var(--text-muted);
+      }
+
+      .steps strong {
+        color: var(--text);
+      }
+
+      .steps ol {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+
+      .steps li + li {
+        margin-top: 5px;
+      }
+
+      .back-row {
+        margin-top: 16px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 10px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--accent-text);
+        text-decoration: none;
+      }
+
+      .text-link:hover {
+        text-decoration: underline;
       }
 
       .hidden {
         display: none;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
-    <main class="card">
-      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
-        <defs>
-          <clipPath id="pd-clip">
-            <rect width="512" height="512" rx="112" />
-          </clipPath>
-          <linearGradient id="pd-bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#10b981" />
-            <stop offset="55%" stop-color="#059669" />
-            <stop offset="100%" stop-color="#064e3b" />
-          </linearGradient>
-          <linearGradient id="pd-gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fef08a" />
-            <stop offset="48%" stop-color="#fbbf24" />
-            <stop offset="100%" stop-color="#d97706" />
-          </linearGradient>
-        </defs>
-        <g clip-path="url(#pd-clip)">
-          <rect width="512" height="512" fill="url(#pd-bg)" />
-          <path
-            d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
-            fill="#ffffff"
-            fill-rule="evenodd"
-          />
-          <circle cx="256" cy="214" r="50" fill="url(#pd-gold)" />
-          <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
-        </g>
-      </svg>
-
-      <div class="kicker">Pundia Pro</div>
-
-      <section id="validView">
-        <h1>Membuka Pundia...</h1>
-        <p class="desc">
-          Ketuk tombol hijau di bawah jika aplikasi Pundia tidak terbuka otomatis dalam 1–2 detik.
-        </p>
-
-        <div class="code-box">
-          <div class="code-label">Kode Aktivasi Pro Kamu</div>
-          <div id="codeText" class="code-value">-</div>
-        </div>
-
-        <a id="openAppBtn" href="#" class="btn btn-primary">
-          Buka Pundia &amp; Aktifkan Pro
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <clipPath id="pd-act-nav-clip">
+                <rect width="512" height="512" rx="112" />
+              </clipPath>
+              <linearGradient id="pd-act-nav-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="55%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+              <linearGradient id="pd-act-nav-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="48%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#pd-act-nav-clip)">
+              <rect width="512" height="512" fill="url(#pd-act-nav-bg)" />
+              <path
+                d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+                fill="#ffffff"
+                fill-rule="evenodd"
+              />
+              <circle cx="256" cy="214" r="50" fill="url(#pd-act-nav-gold)" />
+              <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+            </g>
+          </svg>
+          <span>Pundia</span>
         </a>
 
-        <button id="copyCodeBtn" type="button" class="btn btn-secondary">
-          Salin Kode Aktivasi
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Ganti tema tampilan Terang atau Gelap"
+          aria-pressed="false"
+        >
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="themeToggleLabel">Gelap</span>
         </button>
+      </div>
+    </header>
 
-        <div id="copyFeedback" class="toast" role="status" aria-live="polite"></div>
+    <main class="page-main">
+      <div class="card">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <clipPath id="pd-clip">
+              <rect width="512" height="512" rx="112" />
+            </clipPath>
+            <linearGradient id="pd-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10b981" />
+              <stop offset="55%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+            <linearGradient id="pd-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="48%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#d97706" />
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#pd-clip)">
+            <rect width="512" height="512" fill="url(#pd-bg)" />
+            <path
+              d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+              fill="#ffffff"
+              fill-rule="evenodd"
+            />
+            <circle cx="256" cy="214" r="50" fill="url(#pd-gold)" />
+            <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+          </g>
+        </svg>
 
-        <div class="steps">
-          <strong>Cara manual jika aplikasi belum otomatis aktif:</strong><br />
-          1. Tekan <strong>Salin Kode Aktivasi</strong> di atas<br />
-          2. Buka aplikasi <strong>Pundia</strong> di HP kamu<br />
-          3. Masuk ke <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>, tempel kode, lalu tekan <strong>Aktifkan</strong>
-        </div>
-      </section>
+        <p class="kicker">Aktivasi 1-Klik Pundia Pro</p>
 
-      <section id="invalidView" class="hidden">
-        <h1>Link Aktivasi Belum Lengkap</h1>
-        <p class="desc" style="margin-bottom: 14px">
-          Halaman ini khusus untuk mengaktifkan paket Pro Pundia langsung dari link WhatsApp resmi Admin.
-        </p>
-        <p class="desc">
-          Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDA-30D-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi Pundia lalu masukkan di menu <strong>Pengaturan &rarr; Upgrade / Aktivasi</strong>.
-        </p>
-      </section>
+        <section id="validView">
+          <h1>Membuka Pundia...</h1>
+          <p class="desc">
+            Ketuk tombol utama di bawah jika aplikasi Pundia tidak terbuka otomatis dalam 1 hingga 2 detik.
+          </p>
+
+          <div class="code-box">
+            <div class="code-label">Kode Aktivasi Pro Kamu</div>
+            <div id="codeText" class="code-value">-</div>
+          </div>
+
+          <a id="openAppBtn" href="#" class="btn btn-mint">
+            Buka Pundia &amp; Aktifkan Pro
+          </a>
+
+          <button id="copyCodeBtn" type="button" class="btn btn-recessed">
+            Salin Kode Aktivasi
+          </button>
+
+          <div id="copyFeedback" class="toast" role="status" aria-live="polite"></div>
+
+          <div class="steps">
+            <strong>Cara manual jika aplikasi belum otomatis aktif:</strong>
+            <ol>
+              <li>Tekan <strong>Salin Kode Aktivasi</strong> di atas.</li>
+              <li>Buka aplikasi <strong>Pundia</strong> di perangkat kamu.</li>
+              <li>
+                Ketuk ikon toko di pojok kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro</strong> atau <strong>Upgrade</strong>, tempel kode, lalu tekan <strong>Aktifkan</strong>.
+              </li>
+            </ol>
+          </div>
+
+          <div class="back-row">
+            <a class="text-link" href="./index.html">Kembali ke Beranda Pundia</a>
+          </div>
+        </section>
+
+        <section id="invalidView" class="hidden">
+          <h1>Link Aktivasi Belum Lengkap</h1>
+          <p class="desc" style="margin-bottom: 14px">
+            Halaman ini khusus untuk mengaktifkan paket Pro Pundia langsung dari link WhatsApp resmi Admin.
+          </p>
+          <p class="desc" style="margin-bottom: 18px">
+            Jika kamu sudah menerima kode aktivasi (contoh: <strong>PDA-30D-...</strong> atau <strong>PDL-LIFE-...</strong>), silakan buka aplikasi Pundia, ketuk ikon toko kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro / Upgrade</strong>, lalu tempel kode kamu.
+          </p>
+          <a class="btn btn-mint" href="./index.html">Kembali ke Beranda Pundia</a>
+        </section>
+      </div>
     </main>
 
     <script>
       (function () {
+        // Theme switcher (preserved user preference + system sync)
+        var themeToggleBtn = document.getElementById('themeToggle');
+        var themeIconSun = document.getElementById('themeIconSun');
+        var themeIconMoon = document.getElementById('themeIconMoon');
+        var themeToggleLabel = document.getElementById('themeToggleLabel');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        function applyTheme(theme, persist) {
+          var isDark = theme === 'dark';
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#081210' : '#F3F6F5');
+          }
+          if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          }
+          if (themeIconSun && themeIconMoon) {
+            if (isDark) {
+              themeIconSun.removeAttribute('hidden');
+              themeIconMoon.setAttribute('hidden', '');
+            } else {
+              themeIconSun.setAttribute('hidden', '');
+              themeIconMoon.removeAttribute('hidden');
+            }
+          }
+          if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? 'Terang' : 'Gelap';
+          }
+          if (persist) {
+            try {
+              localStorage.setItem('pundia-web-theme', isDark ? 'dark' : 'light');
+            } catch (e) {
+              // ignore storage failures
+            }
+          }
+        }
+
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark', true);
+          });
+        }
+
+        // Core activation deep-link logic (preserved verbatim)
         function getCodeFromUrl() {
           var search = new URLSearchParams(window.location.search);
           var raw = search.get('code') || search.get('kode') || '';

@@ -1,32 +1,205 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#059669" />
-    <title>Kebijakan Privasi — Pundia</title>
+    <meta name="theme-color" content="#F3F6F5" />
+    <title>Kebijakan Privasi | Pundia</title>
+    <link rel="canonical" href="https://pundia.my.id/privasi.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%23064e3b'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='50%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='512' height='512' fill='url(%23g)'/%3E%3Cpath d='M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z' fill='%23fff' fill-rule='evenodd'/%3E%3Ccircle cx='256' cy='214' r='50' fill='url(%23k)'/%3E%3Cpolygon points='256,182 286,214 256,246 226,214' fill='%23064e3b'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('pundia-web-theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {
+          theme = 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#081210' : '#F3F6F5');
+        }
+      })();
+    </script>
     <style>
-      * {
+      :root,
+      [data-theme='light'] {
+        --bg: #f3f6f5;
+        --surface: #ffffff;
+        --surface-recessed: #e6f0ec;
+        --surface-tint: #e6f4ef;
+        --border: rgba(7, 34, 27, 0.1);
+        --border-strong: rgba(7, 34, 27, 0.2);
+        --text: #07221b;
+        --text-muted: #435a53;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #5adba7;
+        --cta-mint-ink: #052e24;
+        --accent-text: #065f46;
+        --focus-ring: #065f46;
+        --shadow-card: 0 16px 38px -14px rgba(6, 78, 59, 0.14);
+        color-scheme: light;
+      }
+
+      [data-theme='dark'] {
+        --bg: #081210;
+        --surface: #101d1a;
+        --surface-recessed: #182924;
+        --surface-tint: #132a23;
+        --border: rgba(240, 253, 249, 0.11);
+        --border-strong: rgba(240, 253, 249, 0.22);
+        --text: #f0fdf9;
+        --text-muted: #b6ccc4;
+        --cta-mint: #6ee7b7;
+        --cta-mint-hover: #86efca;
+        --cta-mint-ink: #04241c;
+        --accent-text: #6ee7b7;
+        --focus-ring: #6ee7b7;
+        --shadow-card: 0 20px 44px -14px rgba(0, 0, 0, 0.6);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
       body {
         margin: 0;
         min-height: 100dvh;
-        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-        background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 60%, #e2e8f0 100%);
-        color: #0f172a;
-        padding: 24px 16px 40px;
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      a[href],
+      button:not(:disabled) {
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 12px;
+        top: -64px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        top: 12px;
+      }
+
+      .topbar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 1rem;
+      }
+
+      .brand-link svg {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-recessed);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.8125rem;
+        font-weight: 700;
+      }
+
+      .theme-toggle:hover {
+        background: var(--surface-tint);
+      }
+
+      [data-theme='light'] #themeIconSun,
+      [data-theme='dark'] #themeIconMoon {
+        display: none !important;
+      }
+
+      .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .page-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
       }
 
       .card {
-        max-width: 680px;
-        margin: 0 auto;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 26px;
         padding: 28px 24px;
-        box-shadow: 0 18px 40px -12px rgba(6, 78, 59, 0.12);
+        box-shadow: var(--shadow-card);
       }
 
       .brand-row {
@@ -34,48 +207,66 @@
         align-items: center;
         gap: 12px;
         padding-bottom: 16px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border);
       }
 
       .logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 13px;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
         flex-shrink: 0;
       }
 
       .kicker {
-        font-size: 12px;
+        font-size: 0.8125rem;
         font-weight: 800;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #059669;
+        color: var(--accent-text);
       }
 
       h1 {
         margin: 2px 0 0;
-        font-size: 22px;
+        font-size: clamp(1.35rem, 3.5vw, 1.65rem);
         font-weight: 800;
+        line-height: 1.2;
       }
 
       .updated {
-        margin: 12px 0 0;
-        font-size: 13px;
-        color: #64748b;
+        margin: 14px 0 0;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .highlight {
+        margin-top: 16px;
+        padding: 15px 17px;
+        border-radius: 18px;
+        background: var(--surface-tint);
+        border: 1px solid var(--border-strong);
+        font-size: 0.9375rem;
+        color: var(--text);
       }
 
       h2 {
-        margin: 22px 0 8px;
-        font-size: 16px;
+        margin: 24px 0 8px;
+        font-size: 1.0625rem;
         font-weight: 800;
-        color: #064e3b;
+        color: var(--accent-text);
       }
 
       p,
       li {
-        font-size: 14px;
-        line-height: 1.65;
-        color: #334155;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      p strong,
+      li strong {
+        color: var(--text);
+      }
+
+      code {
+        font-weight: 700;
+        color: var(--accent-text);
       }
 
       ul {
@@ -87,21 +278,10 @@
         margin-top: 6px;
       }
 
-      .highlight {
-        margin-top: 16px;
-        padding: 14px 16px;
-        border-radius: 16px;
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        font-size: 13.5px;
-        line-height: 1.6;
-        color: #065f46;
-      }
-
       .actions {
-        margin-top: 26px;
+        margin-top: 28px;
         padding-top: 18px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -113,126 +293,250 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 44px;
-        padding: 10px 18px;
-        border-radius: 14px;
-        background: #059669;
-        color: #ffffff;
+        min-height: 48px;
+        padding: 11px 20px;
+        border-radius: 999px;
+        background: var(--cta-mint);
+        color: var(--cta-mint-ink);
         text-decoration: none;
-        font-weight: 700;
-        font-size: 13.5px;
+        font-weight: 800;
+        font-size: 0.9375rem;
+      }
+
+      a.btn:hover {
+        background: var(--cta-mint-hover);
       }
 
       a.link {
-        color: #059669;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--accent-text);
         font-weight: 700;
         text-decoration: none;
-        font-size: 13.5px;
+        font-size: 0.9375rem;
       }
 
       a.link:hover {
         text-decoration: underline;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
-    <main class="card">
-      <div class="brand-row">
-        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
-          <defs>
-            <clipPath id="pd-priv-clip">
-              <rect width="512" height="512" rx="112" />
-            </clipPath>
-            <linearGradient id="pd-priv-bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#10b981" />
-              <stop offset="55%" stop-color="#059669" />
-              <stop offset="100%" stop-color="#064e3b" />
-            </linearGradient>
-            <linearGradient id="pd-priv-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="48%" stop-color="#fbbf24" />
-              <stop offset="100%" stop-color="#d97706" />
-            </linearGradient>
-          </defs>
-          <g clip-path="url(#pd-priv-clip)">
-            <rect width="512" height="512" fill="url(#pd-priv-bg)" />
-            <path
-              d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
-              fill="#ffffff"
-              fill-rule="evenodd"
-            />
-            <circle cx="256" cy="214" r="50" fill="url(#pd-priv-gold)" />
-            <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
-          </g>
-        </svg>
-        <div>
-          <div class="kicker">Pundia (pundia.my.id)</div>
-          <h1>Kebijakan Privasi</h1>
+    <a class="skip-link" href="#konten-privasi">Loncat ke Kebijakan Privasi</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <clipPath id="pd-priv-nav-clip">
+                <rect width="512" height="512" rx="112" />
+              </clipPath>
+              <linearGradient id="pd-priv-nav-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="55%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+              <linearGradient id="pd-priv-nav-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="48%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#pd-priv-nav-clip)">
+              <rect width="512" height="512" fill="url(#pd-priv-nav-bg)" />
+              <path
+                d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+                fill="#ffffff"
+                fill-rule="evenodd"
+              />
+              <circle cx="256" cy="214" r="50" fill="url(#pd-priv-nav-gold)" />
+              <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+            </g>
+          </svg>
+          <span>Pundia</span>
+        </a>
+
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Ganti tema tampilan Terang atau Gelap"
+          aria-pressed="false"
+        >
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="themeToggleLabel">Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+      <main id="konten-privasi" class="card">
+        <div class="brand-row">
+          <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <clipPath id="pd-priv-clip">
+                <rect width="512" height="512" rx="112" />
+              </clipPath>
+              <linearGradient id="pd-priv-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="55%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+              <linearGradient id="pd-priv-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="48%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#pd-priv-clip)">
+              <rect width="512" height="512" fill="url(#pd-priv-bg)" />
+              <path
+                d="M 144 214 A 112 112 0 1 1 194 307.27 L 194 385 A 25 25 0 0 1 144 385 Z M 256 146 A 68 68 0 1 0 256 282 A 68 68 0 1 0 256 146 Z"
+                fill="#ffffff"
+                fill-rule="evenodd"
+              />
+              <circle cx="256" cy="214" r="50" fill="url(#pd-priv-gold)" />
+              <polygon points="256,182 286,214 256,246 226,214" fill="#064e3b" />
+            </g>
+          </svg>
+          <div>
+            <div class="kicker">Pundia (pundia.my.id)</div>
+            <h1>Kebijakan Privasi</h1>
+          </div>
         </div>
-      </div>
 
-      <p class="updated">Terakhir diperbarui: Desember 2026</p>
+        <p class="updated">Terakhir diperbarui: Desember 2026</p>
 
-      <div class="highlight">
-        <strong>Ringkasannya:</strong> Semua catatan keuangan, stok barang, data pelanggan, dan saldo usaha di aplikasi <strong>Pundia</strong> tersimpan langsung di memori HP kamu sendiri. Pihak pengembang Pundia tidak dapat melihat, membaca, atau menjual data pembukuan usahamu.
-      </div>
+        <div class="highlight">
+          <strong>Ringkasannya:</strong> Semua catatan keuangan, stok barang, data pelanggan, foto logo usaha, dan saldo di aplikasi <strong>Pundia</strong> tersimpan langsung di penyimpanan perangkat kamu sendiri. Pengembang Pundia tidak dapat melihat, membaca, atau menjual data pembukuan usahamu.
+        </div>
 
-      <h2>1. Data yang Tersimpan di Perangkat Kamu</h2>
-      <p>
-        Pundia dirancang berjalan tanpa internet (*offline-first*). Seluruh data usaha berikut hanya tersimpan secara lokal di HP milikmu:
-      </p>
-      <ul>
-        <li>Profil usaha (nama usaha, jenis usaha, dan pengaturan fitur).</li>
-        <li>Catatan transaksi jual/beli, biaya operasional, piutang/utang (DP &amp; Tempo), serta saldo kantong.</li>
-        <li>Daftar produk, harga modal, harga jual, dan riwayat keluar-masuk stok.</li>
-        <li>Kode PIN kunci aplikasi dan jawaban pemulihan (disimpan teracak di perangkatmu, tidak pernah dikirim keluar).</li>
-      </ul>
+        <h2>1. Data yang Tersimpan di Perangkat Kamu</h2>
+        <p>
+          Pundia dirancang bekerja tanpa internet (<em>offline-first</em>). Seluruh data usaha berikut hanya tersimpan secara lokal di perangkat milikmu:
+        </p>
+        <ul>
+          <li>Profil usaha (nama usaha, jenis usaha, foto atau logo toko, catatan nota WhatsApp, dan pengaturan tampilan).</li>
+          <li>Catatan transaksi jual/beli, biaya operasional, piutang/utang (DP &amp; Tempo), rekap tutup toko, serta saldo kantong.</li>
+          <li>Daftar produk, harga modal, harga ecer/reseller, dan riwayat keluar-masuk stok.</li>
+          <li>Kode PIN kunci aplikasi dan jawaban pemulihan (disimpan teracak secara lokal di perangkatmu, tidak pernah dikirim keluar).</li>
+        </ul>
 
-      <h2>2. Cadangan Data &amp; Google Drive (Opsional)</h2>
-      <ul>
-        <li>
-          <strong>Cadangan Manual di HP:</strong> Kamu bisa mengekspor file cadangan usaha atau file Excel kapan saja dan memilih sendiri tempat menyimpannya (memori HP, WhatsApp pribadi, atau penyimpanan lain).
-        </li>
-        <li>
-          <strong>Masuk dengan Google &amp; Google Drive (Bila Diaktifkan):</strong> Jika kamu memilih menyambungkan akun Google untuk cadangan awan (*cloud backup*), Pundia hanya meminta informasi dasar (nama &amp; alamat email) serta izin folder khusus aplikasi Google Drive (<code>drive.appdata</code>). Pundia <strong>tidak</strong> membaca, mengubah, atau mengakses file pribadi, foto, maupun dokumen lain di Google Drive kamu.
-        </li>
-      </ul>
+        <h2>2. Fitur Suara PundiAssist</h2>
+        <p>
+          Saat kamu menekan dan menahan tombol <strong>PundiAssist</strong> untuk mencatat transaksi dengan suara, aplikasi memanfaatkan layanan pengenalan ucapan bawaan sistem perangkat kamu (izin mikrofon hanya aktif ketika kamu merekam). Pengembang Pundia tidak merekam, menyimpan, ataupun mengirim file audio suaramu ke server pengembang; hanya teks transaksi yang kamu setujui yang tersimpan di buku kas perangkatmu.
+        </p>
 
-      <h2>3. Privasi Nota &amp; Berbagi WhatsApp</h2>
-      <p>
-        Saat kamu menekan tombol kirim nota atau pengingat pembayaran ke WhatsApp pelanggan, isi pesan hanya dikirim ke aplikasi WhatsApp di HP-mu atas perintahmu sendiri. Demi menjaga kerahasiaan usahamu, nota untuk pembeli tidak pernah menyertakan harga modal (HPP) maupun ongkos kirim yang ditanggung toko.
-      </p>
+        <h2>3. Cadangan Data &amp; Google Drive (Opsional)</h2>
+        <ul>
+          <li>
+            <strong>Cadangan Manual di Perangkat:</strong> Kamu bisa mengekspor file cadangan Pundia atau mengunduh File Excel kapan saja dan memilih sendiri tempat menyimpannya.
+          </li>
+          <li>
+            <strong>Masuk dengan Google &amp; Google Drive (Bila Diaktifkan):</strong> Jika kamu memilih menyambungkan akun Google untuk cadangan awan, Pundia hanya meminta informasi dasar (nama &amp; alamat email) serta izin folder khusus tersembunyi milik aplikasi di Google Drive (<code>drive.appdata</code>). Pundia <strong>tidak</strong> membaca, mengubah, atau mengakses file pribadi, foto, maupun dokumen lain di Google Drive kamu.
+          </li>
+        </ul>
 
-      <h2>4. Hak Kontrol &amp; Penghapusan Data</h2>
-      <p>
-        Kamu memiliki kendali penuh atas seluruh data pembukuanmu:
-      </p>
-      <ul>
-        <li>Mengubah atau menghapus transaksi kapan saja dari dalam aplikasi.</li>
-        <li>Menghapus seluruh data pembukuan melalui menu <strong>Pengaturan &rarr; Zona Berbahaya &rarr; Reset Semua Data Aplikasi</strong>, atau melalui setelan penyimpanan Android.</li>
-        <li>Memutuskan hubungan akun Google kapan saja jika fitur cadangan Google Drive aktif.</li>
-      </ul>
+        <h2>4. Privasi Nota &amp; Berbagi WhatsApp</h2>
+        <p>
+          Saat kamu menekan tombol kirim nota atau pengingat pembayaran ke WhatsApp pelanggan, isi pesan hanya dikirim ke aplikasi WhatsApp di perangkatmu atas perintahmu sendiri. Nota untuk pembeli tidak pernah menyertakan harga modal (HPP) maupun ongkos kirim yang ditanggung toko.
+        </p>
 
-      <h2>5. Kontak Dukungan Resmi</h2>
-      <p>
-        Jika kamu memiliki pertanyaan mengenai privasi atau penggunaan aplikasi Pundia, silakan hubungi pengembang resmi melalui:
-      </p>
-      <ul>
-        <li>Situs resmi: <a class="link" href="https://pundia.my.id">https://pundia.my.id</a></li>
-        <li>
-          Email dukungan resmi:
-          <a class="link" href="mailto:arifizzulmujahid@gmail.com">arifizzulmujahid@gmail.com</a>
-        </li>
-        <li>
-          WhatsApp Admin Resmi:
-          <a class="link" href="https://wa.me/6287725757116" target="_blank" rel="noopener noreferrer">+62 877-2575-7116</a>
-        </li>
-      </ul>
+        <h2>5. Hak Kontrol &amp; Penghapusan Data</h2>
+        <p>
+          Kamu memiliki kendali penuh atas seluruh data pembukuanmu:
+        </p>
+        <ul>
+          <li>Mengubah atau menghapus transaksi kapan saja dari dalam aplikasi.</li>
+          <li>
+            Menghapus seluruh data pembukuan melalui menu <strong>Pengaturan &rarr; Cadangan File &amp; Reset &rarr; Reset Semua Data Aplikasi</strong>, atau melalui setelan penyimpanan aplikasi di perangkat kamu.
+          </li>
+          <li>Memutuskan hubungan akun Google kapan saja jika fitur cadangan Google Drive aktif.</li>
+        </ul>
 
-      <div class="actions">
-        <a class="btn" href="./index.html">Kembali ke Beranda Pundia</a>
-        <a class="link" href="./aktifkan.html">Halaman Aktivasi Pro &rarr;</a>
-      </div>
-    </main>
+        <h2>6. Kontak Dukungan Resmi</h2>
+        <p>
+          Jika kamu memiliki pertanyaan mengenai privasi atau penggunaan aplikasi Pundia, silakan hubungi pengembang resmi melalui:
+        </p>
+        <ul>
+          <li>Situs resmi: <a class="link" href="https://pundia.my.id">https://pundia.my.id</a></li>
+          <li>
+            Email dukungan resmi:
+            <a class="link" href="mailto:arifizzulmujahid@gmail.com">arifizzulmujahid@gmail.com</a>
+          </li>
+          <li>
+            WhatsApp Admin Resmi:
+            <a class="link" href="https://wa.me/6287725757116" target="_blank" rel="noopener noreferrer">+62 877-2575-7116</a>
+          </li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn" href="./index.html">Kembali ke Beranda Pundia</a>
+          <a class="link" href="./aktifkan.html">Halaman Aktivasi Pro</a>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var themeToggleBtn = document.getElementById('themeToggle');
+        var themeIconSun = document.getElementById('themeIconSun');
+        var themeIconMoon = document.getElementById('themeIconMoon');
+        var themeToggleLabel = document.getElementById('themeToggleLabel');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        function applyTheme(theme, persist) {
+          var isDark = theme === 'dark';
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#081210' : '#F3F6F5');
+          }
+          if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          }
+          if (themeIconSun && themeIconMoon) {
+            if (isDark) {
+              themeIconSun.removeAttribute('hidden');
+              themeIconMoon.setAttribute('hidden', '');
+            } else {
+              themeIconSun.setAttribute('hidden', '');
+              themeIconMoon.removeAttribute('hidden');
+            }
+          }
+          if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? 'Terang' : 'Gelap';
+          }
+          if (persist) {
+            try {
+              localStorage.setItem('pundia-web-theme', isDark ? 'dark' : 'light');
+            } catch (e) {
+              // ignore storage failures
+            }
+          }
+        }
+
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark', true);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
