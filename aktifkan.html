@@ -563,14 +563,14 @@
             </g>
           </svg>
 
-          <p class="kicker">Aktivasi 1-Klik Pundia Pro</p>
+          <p class="kicker">Aktifkan Pundia Pro</p>
         </div>
 
         <div class="card-body">
           <section id="validView">
-            <h1>Membuka Pundia...</h1>
+            <h1>Lagi buka Pundia buat kamu...</h1>
             <p class="desc">
-              Ketuk tombol utama di bawah jika aplikasi Pundia tidak terbuka otomatis dalam 1 hingga 2 detik.
+              Kalau aplikasi Pundia belum otomatis kebuka dalam 2 detik, tinggal ketuk tombol hijau di bawah ini ya.
             </p>
 
             <div class="code-box">
@@ -579,7 +579,7 @@
             </div>
 
             <a id="openAppBtn" href="#" class="btn btn-mint">
-              Buka Pundia &amp; Aktifkan Pro
+              Buka Pundia &amp; Aktifkan Sekarang
             </a>
 
             <button id="copyCodeBtn" type="button" class="btn btn-recessed">
@@ -589,12 +589,12 @@
             <div id="copyFeedback" class="toast" role="status" aria-live="polite"></div>
 
             <div class="steps">
-              <strong>Cara manual jika aplikasi belum otomatis aktif:</strong>
+              <strong>Kalau belum otomatis aktif, pakai cara cepat ini:</strong>
               <ol>
-                <li>Tekan <strong>Salin Kode Aktivasi</strong> di atas.</li>
-                <li>Buka aplikasi <strong>Pundia</strong> di perangkat kamu.</li>
+                <li>Ketuk tombol <strong>Salin Kode Aktivasi</strong> di atas.</li>
+                <li>Buka aplikasi <strong>Pundia</strong> di perangkatmu.</li>
                 <li>
-                  Ketuk ikon toko di pojok kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro</strong> atau <strong>Upgrade</strong>, tempel kode, lalu tekan <strong>Aktifkan</strong>.
+                  Ketuk ikon toko di pojok kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro</strong> atau <strong>Upgrade</strong>, tempel kodenya, lalu tekan <strong>Aktifkan</strong>.
                 </li>
               </ol>
             </div>
@@ -605,12 +605,12 @@
           </section>
 
           <section id="invalidView" class="hidden">
-            <h1>Link Aktivasi Belum Lengkap</h1>
+            <h1>Link aktivasinya belum lengkap</h1>
             <p class="desc">
-              Halaman ini khusus untuk mengaktifkan paket Pro Pundia langsung dari link WhatsApp resmi Admin.
+              Halaman ini dipakai buat ngaktifin Pundia Pro lewat link yang dikirim Admin di WhatsApp.
             </p>
             <p class="desc desc-spaced">
-              Jika kamu sudah menerima kode aktivasi (contoh: <strong class="code-sample">PDA-30D-...</strong> atau <strong class="code-sample">PDL-LIFE-...</strong>), silakan buka aplikasi Pundia, ketuk ikon toko kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro / Upgrade</strong>, lalu tempel kode kamu.
+              Kalau kamu sudah punya kodenya (contoh: <strong class="code-sample">PDA-30D-...</strong> atau <strong class="code-sample">PDL-LIFE-...</strong>), tinggal buka aplikasi Pundia, ketuk ikon toko di kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro / Upgrade</strong>, lalu tempel kodenya di sana.
             </p>
             <a class="btn btn-mint" href="./index.html">Kembali ke Beranda Pundia</a>
           </section>
@@ -723,7 +723,7 @@
         document.getElementById('copyCodeBtn').addEventListener('click', function () {
           var feedback = document.getElementById('copyFeedback');
           var done = function () {
-            feedback.textContent = 'Kode ' + code + ' berhasil disalin!';
+            feedback.textContent = 'Kode ' + code + ' sudah disalin, tinggal tempel di Pundia.';
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(code).then(done).catch(function () {

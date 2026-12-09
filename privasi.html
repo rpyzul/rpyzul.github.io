@@ -103,6 +103,10 @@
         box-sizing: border-box;
       }
 
+      html {
+        overflow-x: clip;
+      }
+
       body {
         margin: 0;
         min-height: 100dvh;
@@ -287,6 +291,10 @@
         color: var(--accent-text);
       }
 
+      .brand-row > div {
+        min-width: 0;
+      }
+
       h1 {
         margin: 0.125rem 0 0;
         font-size: clamp(1.5rem, 3.8vw, 2rem);
@@ -294,6 +302,7 @@
         line-height: 1.15;
         letter-spacing: -0.03em;
         color: var(--text);
+        overflow-wrap: break-word;
       }
 
       .updated {
@@ -382,10 +391,12 @@
         display: inline-flex;
         align-items: center;
         min-height: 2.75rem;
+        max-width: 100%;
         color: var(--accent-text);
         font-weight: 700;
         text-decoration: none;
         font-size: 0.9375rem;
+        overflow-wrap: anywhere;
         word-break: break-word;
       }
 
@@ -528,55 +539,55 @@
         <p class="updated">Terakhir diperbarui: Desember 2026</p>
 
         <div class="highlight">
-          <strong>Ringkasannya:</strong> Semua catatan keuangan, stok barang, data pelanggan, foto logo usaha, dan saldo di aplikasi <strong>Pundia</strong> tersimpan langsung di penyimpanan perangkat kamu sendiri. Pengembang Pundia tidak dapat melihat, membaca, atau menjual data pembukuan usahamu.
+          <strong>Intinya begini:</strong> Semua catatan uang toko, stok barang, daftar pelanggan, foto logo usaha, dan saldo di aplikasi <strong>Pundia</strong> tersimpan langsung di perangkat kamu sendiri. Pengembang Pundia tidak bisa melihat, membuka, atau menjual catatan usahamu.
         </div>
 
         <h2>1. Data yang Tersimpan di Perangkat Kamu</h2>
         <p>
-          Pundia dirancang bekerja tanpa internet (<em>offline-first</em>). Seluruh data usaha berikut hanya tersimpan secara lokal di perangkat milikmu:
+          Pundia jalan tanpa internet. Jadi semua catatan usaha berikut ini cuma disimpan langsung di perangkatmu:
         </p>
         <ul>
-          <li>Profil usaha (nama usaha, jenis usaha, foto atau logo toko, catatan nota WhatsApp, dan pengaturan tampilan).</li>
-          <li>Catatan transaksi jual/beli, biaya operasional, piutang/utang (DP &amp; Tempo), rekap tutup toko, serta saldo kantong.</li>
-          <li>Daftar produk, harga modal, harga ecer/reseller, dan riwayat keluar-masuk stok.</li>
-          <li>Kode PIN kunci aplikasi dan jawaban pemulihan (disimpan teracak secara lokal di perangkatmu, tidak pernah dikirim keluar).</li>
+          <li>Profil usaha (nama toko, jenis usaha, foto atau logo toko, catatan nota WhatsApp, dan pengaturan tampilan).</li>
+          <li>Catatan jual beli, biaya operasional, cicilan/tempo pelanggan dan supplier, rekap tutup toko, serta saldo setiap kantong.</li>
+          <li>Daftar produk, harga modal, harga ecer/reseller, dan riwayat keluar-masuk stok barang.</li>
+          <li>PIN kunci aplikasi dan jawaban pemulihan (tersimpan teracak di perangkatmu saja, tidak pernah dikirim keluar).</li>
         </ul>
 
         <h2>2. Fitur Suara PundiAssist</h2>
         <p>
-          Saat kamu menekan dan menahan tombol <strong>PundiAssist</strong> untuk mencatat transaksi dengan suara, aplikasi memanfaatkan layanan pengenalan ucapan bawaan sistem perangkat kamu (izin mikrofon hanya aktif ketika kamu merekam). Pengembang Pundia tidak merekam, menyimpan, ataupun mengirim file audio suaramu ke server pengembang; hanya teks transaksi yang kamu setujui yang tersimpan di buku kas perangkatmu.
+          Saat kamu tekan dan tahan tombol <strong>PundiAssist</strong> buat mencatat pakai suara, aplikasi memakai pengenalan suara bawaan perangkatmu (mikrofon hanya aktif pas kamu lagi merekam). Pengembang Pundia tidak merekam, menyimpan, atau mengirim rekaman suaramu ke server mana pun. Hanya teks transaksi yang kamu setujui yang masuk ke catatan tokomu.
         </p>
 
-        <h2>3. Cadangan Data &amp; Google Drive (Opsional)</h2>
+        <h2>3. Cadangan Data &amp; Google Drive (Pilihan Kamu Sendiri)</h2>
         <ul>
           <li>
-            <strong>Cadangan Manual di Perangkat:</strong> Kamu bisa mengekspor file cadangan Pundia atau mengunduh File Excel kapan saja dan memilih sendiri tempat menyimpannya.
+            <strong>Simpan Cadangan Manual:</strong> Kamu bisa menyimpan file cadangan Pundia atau mengunduh file Excel kapan saja, lalu menaruh filenya di tempat yang kamu pilih sendiri.
           </li>
           <li>
-            <strong>Masuk dengan Google &amp; Google Drive (Bila Diaktifkan):</strong> Jika kamu memilih menyambungkan akun Google untuk cadangan awan, Pundia hanya meminta informasi dasar (nama &amp; alamat email) serta izin folder khusus tersembunyi milik aplikasi di Google Drive (<code>drive.appdata</code>). Pundia <strong>tidak</strong> membaca, mengubah, atau mengakses file pribadi, foto, maupun dokumen lain di Google Drive kamu.
+            <strong>Sambungkan Google Drive (Kalau Diaktifkan):</strong> Jika kamu memilih menyambungkan akun Google buat cadangan otomatis, Pundia hanya meminta info dasar (nama &amp; email) dan izin ke satu folder khusus tersembunyi milik aplikasi di Google Drive (<code>drive.appdata</code>). Pundia <strong>tidak</strong> membaca, mengubah, atau menyentuh foto, dokumen, maupun file pribadi lain di Google Drive kamu.
           </li>
         </ul>
 
-        <h2>4. Privasi Nota &amp; Berbagi WhatsApp</h2>
+        <h2>4. Privasi Nota &amp; Pesan WhatsApp</h2>
         <p>
-          Saat kamu menekan tombol kirim nota atau pengingat pembayaran ke WhatsApp pelanggan, isi pesan hanya dikirim ke aplikasi WhatsApp di perangkatmu atas perintahmu sendiri. Nota untuk pembeli tidak pernah menyertakan harga modal (HPP) maupun ongkos kirim yang ditanggung toko.
+          Saat kamu ketuk kirim nota atau pengingat tagihan ke WhatsApp pembeli, isi pesan cuma diteruskan ke aplikasi WhatsApp di perangkatmu atas perintahmu sendiri. Nota buat pembeli tidak pernah menampilkan harga modal maupun ongkir yang ditanggung toko.
         </p>
 
-        <h2>5. Hak Kontrol &amp; Penghapusan Data</h2>
+        <h2>5. Kendali Penuh &amp; Cara Hapus Data</h2>
         <p>
-          Kamu memiliki kendali penuh atas seluruh data pembukuanmu:
+          Semua catatan tokomu sepenuhnya berada di tanganmu:
         </p>
         <ul>
-          <li>Mengubah atau menghapus transaksi kapan saja dari dalam aplikasi.</li>
+          <li>Kamu bebas mengubah atau menghapus transaksi kapan saja langsung dari dalam aplikasi.</li>
           <li>
-            Menghapus seluruh data pembukuan melalui menu <strong>Pengaturan &rarr; Cadangan File &amp; Reset &rarr; Reset Semua Data Aplikasi</strong>, atau melalui setelan penyimpanan aplikasi di perangkat kamu.
+            Kalau mau menghapus semua catatan usaha, kamu bisa buka menu <strong>Pengaturan &rarr; Cadangan File &amp; Reset &rarr; Reset Semua Data Aplikasi</strong>, atau bersihkan data aplikasi lewat setelan penyimpanan perangkat.
           </li>
-          <li>Memutuskan hubungan akun Google kapan saja jika fitur cadangan Google Drive aktif.</li>
+          <li>Kamu juga bisa memutuskan sambungan akun Google kapan saja kalau cadangan Google Drive sedang aktif.</li>
         </ul>
 
-        <h2>6. Kontak Dukungan Resmi</h2>
+        <h2>6. Kalau Mau Tanya Soal Privasi</h2>
         <p>
-          Jika kamu memiliki pertanyaan mengenai privasi atau penggunaan aplikasi Pundia, silakan hubungi pengembang resmi melalui:
+          Ada yang masih ingin ditanyakan soal keamanan data atau cara pakai Pundia? Hubungi pengembang resmi di sini:
         </p>
         <ul>
           <li>Situs resmi: <a class="link" href="https://pundia.my.id">https://pundia.my.id</a></li>

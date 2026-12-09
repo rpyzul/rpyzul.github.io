@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#6EE7B7" />
-    <title>Pundia | Aplikasi Kas, Stok &amp; DP/Tempo Usaha UMKM</title>
+    <title>Pundia | Biar Duit Toko Nggak Numpang Lewat Doang</title>
     <meta
       name="description"
-      content="Catat penjualan, stok barang, dan tagihan DP/Tempo langsung dari HP tanpa internet. Cukup ketik atau bicara dengan PundiAssist, plus cadangan Google Drive pribadi."
+      content="Catat jualan, stok barang, cicilan/tempo, dan untung bersih langsung dari HP tanpa internet. Cukup ketik atau ngomong ke PundiAssist, plus cadangan Google Drive pribadi."
     />
     <link rel="canonical" href="https://pundia.my.id/" />
-    <meta property="og:title" content="Pundia | Aplikasi Kas, Stok &amp; DP/Tempo Usaha UMKM" />
+    <meta property="og:title" content="Pundia | Biar Duit Toko Nggak Numpang Lewat Doang" />
     <meta
       property="og:description"
-      content="Uang toko rapi, untung langsung kelihatan. Catat kas Tunai, Bank, E-Wallet, stok, dan DP/Tempo tanpa internet."
+      content="Biar duit toko nggak numpang lewat doang. Catat kas Tunai, Bank, E-Wallet, stok, dan cicilan/tempo tanpa internet."
     />
     <meta property="og:url" content="https://pundia.my.id/" />
     <meta property="og:type" content="website" />
@@ -170,6 +170,7 @@
 
       html {
         scroll-behavior: smooth;
+        overflow-x: clip;
       }
 
       body {
@@ -692,9 +693,10 @@
 
       .wallet-sim-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
+        gap: 0.375rem 0.75rem;
         padding: 0.75rem 0.9375rem;
         border-radius: 0.875rem;
         background: var(--emerald-deep-card);
@@ -716,7 +718,7 @@
 
       .profit-split-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
         gap: 0.625rem;
       }
 
@@ -794,8 +796,9 @@
       }
 
       .sandbox-input {
-        flex: 1 1 13rem;
+        flex: 1 1 min(100%, 13rem);
         min-width: 0;
+        max-width: 100%;
         min-height: 2.875rem;
         padding: 0.625rem 0.875rem;
         border-radius: 0.75rem;
@@ -1036,6 +1039,7 @@
         padding: 1.5rem;
         display: grid;
         gap: 1.25rem;
+        min-width: 0;
       }
 
       .compare-bar {
@@ -1089,6 +1093,7 @@
         border: 1.5px solid var(--border);
         border-radius: 1.125rem;
         padding: 1.25rem;
+        min-width: 0;
         transition: border-color 0.15s ease, background-color 0.15s ease;
       }
 
@@ -1120,8 +1125,9 @@
 
       .ledger-line {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
-        gap: 0.75rem;
+        gap: 0.25rem 0.75rem;
         padding: 0.4375rem 0;
         border-bottom: 1px solid var(--border);
         font-size: 0.9375rem;
@@ -1765,6 +1771,8 @@
         min-height: 2.75rem;
         display: inline-flex;
         align-items: center;
+        max-width: 100%;
+        overflow-wrap: anywhere;
       }
 
       .footer-links a:hover {
@@ -1919,13 +1927,13 @@
               <span class="theme-toggle-label">Gelap</span>
             </button>
             <button type="button" class="btn btn-primary btn-compact js-open-start">
-              Mulai Gratis 7 Hari
+              Coba Gratis 7 Hari
             </button>
           </div>
 
           <div class="header-mobile-actions">
             <button type="button" class="btn btn-primary btn-compact js-open-start">
-              Mulai Gratis
+              Coba Gratis
             </button>
             <button
               id="mobileMenuBtn"
@@ -2011,7 +2019,7 @@
 
       <div class="drawer-sticky-cta">
         <button id="drawerStartBtn" type="button" class="btn btn-mint">
-          Mulai Gratis 7 Hari
+          Coba Gratis Tanpa Risiko
         </button>
       </div>
     </div>
@@ -2021,16 +2029,16 @@
       <section id="atas" class="band-hero">
         <div class="container">
           <div class="hero-header">
-            <h1>Uang toko rapi, untung langsung kelihatan</h1>
+            <h1>Biar duit toko nggak numpang lewat doang.</h1>
             <p class="hero-sub">
-              Catat penjualan, stok barang, dan tagihan DP/Tempo langsung dari HP tanpa internet. Cukup ketik atau bicara dengan PundiAssist.
+              Kadang toko kelihatan ramai, tapi pas sore bingung untungnya lari ke mana. Pakai Pundia, uang laci, rekening, stok, sampai cicilan/tempo langsung rapi dari HP tanpa internet. Mau catat? Tinggal ketik atau ngomong aja.
             </p>
             <div class="hero-cta-wrap">
               <button type="button" class="btn btn-primary hero-cta-btn js-open-start">
-                Mulai Gratis 7 Hari
+                Coba Gratis Tanpa Risiko
               </button>
               <p class="hero-os-caption">
-                Tersedia sekarang untuk Android (APK). Disiapkan bertahap menuju iOS &amp; Windows.
+                Gratis 7 hari tanpa kartu kredit &amp; tanpa potongan otomatis. Siap dipakai di Android sekarang, iPhone &amp; Windows lagi kami siapkan.
               </p>
             </div>
           </div>
@@ -2038,15 +2046,15 @@
           <div class="bento-grid">
             <!-- Left Bento Card: Multi-Kantong & Laba Bersih -->
             <article class="bento-card bento-card-emerald">
-              <span class="status-label status-label-emerald">Simulasi Contoh</span>
-              <h2>Multi-Kantong &amp; Laba Bersih</h2>
+              <span class="status-label status-label-emerald">Contoh Hitungan</span>
+              <h2>Uang Laci &amp; Rekening Nggak Campur Aduk</h2>
               <div class="wallet-sim-list">
                 <div class="wallet-sim-row">
                   <span>TUNAI (Laci Kasir)</span>
                   <strong id="simWalletCash" class="tnum">Rp 1.250.000</strong>
                 </div>
                 <div class="wallet-sim-row">
-                  <span>BANK (Rekening Usaha)</span>
+                  <span>BANK (Rekening Toko)</span>
                   <strong id="simWalletBank" class="tnum">Rp 4.500.000</strong>
                 </div>
                 <div class="wallet-sim-row">
@@ -2056,32 +2064,32 @@
               </div>
               <div class="profit-split-grid">
                 <div class="profit-box">
-                  <span>Laba Bersih Toko</span>
+                  <span>Untung Bersih Toko</span>
                   <strong id="simNetProfit" class="tnum">Rp 320.000</strong>
                 </div>
                 <div class="profit-box">
-                  <span>Uang Pribadi (Prive)</span>
+                  <span>Uang Pribadi Diambil</span>
                   <strong id="simPriveTotal" class="tnum is-prive">Rp 0</strong>
                 </div>
               </div>
               <p class="muted-copy">
-                Ambil Uang Pribadi (Prive) mencatat uang keluar dari laci, tanpa merusak hitungan Laba Bersih Toko.
+                Ambil uang di laci buat belanja rumah? Catat aja di Uang Pribadi. Saldo laci tetap berkurang, tapi hitungan untung tokomu tetap bersih.
               </p>
             </article>
 
             <!-- Center Bento Card: Engine A Live Sandbox -->
             <article class="bento-card bento-card-sandbox" aria-labelledby="engineATitle">
               <div class="sandbox-head">
-                <span class="status-label status-label-sandbox">Simulasi Contoh (Data Latihan)</span>
+                <span class="status-label status-label-sandbox">Coba Sendiri (Data Contoh)</span>
                 <button id="sandboxResetBtn" type="button" class="sandbox-reset-btn">
-                  Reset Contoh
+                  Ulangi Contoh
                 </button>
               </div>
-              <h2 id="engineATitle">Coba Catat Transaksi Langsung</h2>
+              <h2 id="engineATitle">Tes Catat Transaksi di Sini</h2>
 
               <form id="sandboxForm" class="sandbox-form" novalidate>
                 <label class="sandbox-label" for="sandboxInput">
-                  Coba ketik catatan transaksi seperti bicara:
+                  Ketik aja santai seperti kamu lagi ngomong:
                 </label>
                 <div class="sandbox-input-row">
                   <input
@@ -2100,7 +2108,7 @@
                   Jual Tunai
                 </button>
                 <button type="button" class="preset-btn js-sandbox-preset" data-cmd="Jual 3 Beras 5kg ke Bu Sari dp 100rb tempo bank">
-                  DP / Tempo
+                  Cicilan / Tempo
                 </button>
                 <button type="button" class="preset-btn js-sandbox-preset" data-cmd="Bayar listrik toko 150rb pakai bank">
                   Bayar Listrik
@@ -2119,7 +2127,7 @@
                   aria-selected="true"
                   aria-controls="sandboxPanelImpact"
                 >
-                  Dampak ke Kas &amp; Laba
+                  Lihat Efeknya ke Kas
                 </button>
                 <button
                   id="sandboxTabWa"
@@ -2130,7 +2138,7 @@
                   aria-controls="sandboxPanelWa"
                   tabindex="-1"
                 >
-                  Pratinjau Nota WA
+                  Lihat Nota WA
                 </button>
               </div>
 
@@ -2138,17 +2146,17 @@
               <div id="sandboxPanelWa" class="sandbox-output" role="tabpanel" aria-labelledby="sandboxTabWa" aria-live="polite" hidden></div>
 
               <button type="button" class="btn btn-mint js-open-start">
-                Coba di HP Kamu (Gratis 7 Hari)
+                Coba Gratis Tanpa Risiko
               </button>
             </article>
 
             <!-- Right Bento Card: Offline & Google Drive -->
             <article class="bento-card bento-card-amber">
-              <span class="status-label status-label-amber">Tanpa Internet</span>
-              <h2>Jalan Penuh Tanpa Internet &amp; Cadangan Google Drive Pribadi</h2>
+              <span class="status-label status-label-amber">Tanpa Sinyal Tetap Jalan</span>
+              <h2>Internet Mati? Toko Tetap Bisa Jalan</h2>
               <ul class="offline-points">
-                <li>Tersimpan Aman di HP (Tanpa Internet) agar kasir tetap cepat walau sinyal hilang.</li>
-                <li>Opsional simpan cadangan ke folder khusus Google Drive pribadimu (drive.appdata) saat ganti perangkat.</li>
+                <li>Semua catatan disimpan langsung di HP kamu, jadi buka-tutup nota tetap kencang walau sinyal lagi jelek.</li>
+                <li>Kalau mau pindah HP, tinggal cadangkan ke folder khusus di Google Drive pribadimu. Aman, nggak nyampur sama foto atau file lain.</li>
               </ul>
             </article>
           </div>
@@ -2159,16 +2167,16 @@
       <section id="cara-kerja" class="band band-surface">
         <div class="container">
           <div class="section-head">
-            <h2>Tidak ada lagi untung yang cuma perasaan</h2>
+            <h2>Tahu persis untung bersihnya, nggak perlu nebak lagi</h2>
             <p class="section-sub">
-              Pundia memisahkan kas usaha, uang pribadi, dan nota untuk pembeli secara otomatis sejak hari pertama.
+              Begitu kamu catat penjualan, Pundia langsung ngitung modal barang, ongkir toko, sama untung bersihnya buat kamu lihat sendiri. Pembeli cukup dapat nota bersihnya aja.
             </p>
           </div>
 
           <div class="compare-shell">
             <div class="compare-bar">
               <div>
-                <strong>Contoh Transaksi: Jual 2 Beras 5kg ke Bu Rina (Lunas via Bank)</strong>
+                <strong>Contohnya begini: Jual 2 Beras 5kg ke Bu Rina (Lunas via Bank)</strong>
               </div>
               <div class="compare-tablist" role="tablist" aria-label="Pilih sudut pandang catatan">
                 <button
@@ -2179,7 +2187,7 @@
                   aria-selected="true"
                   aria-controls="comparePanelOwner"
                 >
-                  Catatan Pemilik (Di HP Kamu)
+                  Yang Kamu Lihat di HP
                 </button>
                 <button
                   id="compareTabBuyer"
@@ -2197,14 +2205,14 @@
 
             <div class="compare-grid">
               <div id="comparePanelOwner" class="compare-panel is-focused" role="tabpanel" aria-labelledby="compareTabOwner">
-                <h3>Catatan Pemilik (Di HP Kamu)</h3>
+                <h3>Catatan di HP Kamu (Rahasia Toko)</h3>
                 <div class="ledger-lines tnum">
                   <div class="ledger-line">
                     <span>Penjualan 2 Beras 5kg</span>
                     <strong>Rp 144.000</strong>
                   </div>
                   <div class="ledger-line is-secret">
-                    <span>Modal Barang (HPP)</span>
+                    <span>Modal Barang</span>
                     <strong>- Rp 124.000</strong>
                   </div>
                   <div class="ledger-line is-secret">
@@ -2212,17 +2220,17 @@
                     <strong>- Rp 5.000</strong>
                   </div>
                   <div class="ledger-line is-profit">
-                    <span>Laba Bersih Masuk BANK</span>
+                    <span>Untung Bersih Masuk BANK</span>
                     <strong>+ Rp 15.000</strong>
                   </div>
                 </div>
                 <p class="muted-copy">
-                  Pemilik melihat untung bersih nyata setelah dikurangi modal barang dan ongkir toko.
+                  Kamu langsung tahu untung bersih beneran setelah dipotong modal barang dan ongkir toko.
                 </p>
               </div>
 
               <div id="comparePanelBuyer" class="compare-panel is-dimmed" role="tabpanel" aria-labelledby="compareTabBuyer">
-                <h3>Nota WA ke Pembeli (Terkirim ke WA)</h3>
+                <h3>Nota WA yang Dikirim ke Pembeli</h3>
                 <div class="ledger-lines tnum">
                   <div class="ledger-line">
                     <span>Kepada: Bu Rina</span>
@@ -2238,7 +2246,7 @@
                   </div>
                 </div>
                 <p class="sandbox-privacy-note">
-                  Harga modal (HPP) dan ongkir toko otomatis hilang dari nota WhatsApp pembeli.
+                  Tenang, harga modal dan ongkir yang kamu tanggung otomatis hilang dari nota WhatsApp pembeli.
                 </p>
               </div>
             </div>
@@ -2246,22 +2254,22 @@
 
           <div class="proof-strip">
             <article class="proof-item">
-              <h3>Kantong Terpisah (TUNAI / BANK / E-WALLET)</h3>
-              <p>Uang laci kasir, rekening bank, dan QRIS tercatat masing-masing tanpa tercampur dalam satu angka.</p>
+              <h3>Uang Laci, Bank, dan QRIS Punya Kantong Sendiri</h3>
+              <p>Setiap pembayaran masuk langsung ke tempatnya (TUNAI, BANK, atau E-WALLET). Pas tutup toko, tinggal cocokin angkanya.</p>
             </article>
             <article class="proof-item">
-              <h3>Ambil Uang Pribadi Tidak Merusak Laba</h3>
-              <p>Belanja kebutuhan rumah tercatat mengurangi saldo kas, tetapi hitungan untung bersih toko tetap akurat.</p>
+              <h3>Ambil Uang Pribadi Nggak Bikin Laporan Rusak</h3>
+              <p>Mau ambil buat uang jajan anak atau belanja dapur? Saldo kas berkurang sesuai aslinya, tapi catatan untung tokomu tetap akurat.</p>
             </article>
             <article class="proof-item">
-              <h3>Pengingat DP / Tempo Pembeli &amp; Supplier</h3>
-              <p>Cicilan bertahap dan sisa tagihan tercatat rapi lengkap dengan pesan pengingat WhatsApp.</p>
+              <h3>Cicilan &amp; Tempo Nggak Ada yang Kelupaan</h3>
+              <p>Pembeli baru bayar DP atau ambil tempo? Sisa tagihan dan tanggal jatuh temponya tercatat rapi, tinggal klik kalau mau ingatin lewat WhatsApp.</p>
             </article>
           </div>
 
           <div class="band-cta-row">
             <button type="button" class="btn btn-mint js-open-start">
-              Coba Gratis 7 Hari di HP
+              Coba Gratis Tanpa Risiko
             </button>
           </div>
         </div>
@@ -2271,9 +2279,9 @@
       <section id="jenis-usaha" class="band band-card-surface">
         <div class="container">
           <div class="section-head">
-            <h2>Satu aplikasi, cocok dengan cara dagangmu</h2>
+            <h2>Beda dagangan, tetap nyambung dipakai</h2>
             <p class="section-sub">
-              Pilih jenis usahamu untuk melihat fitur, istilah, dan contoh transaksi yang sesuai di toko.
+              Pilih jenis usahamu di bawah ini biar kebayang gimana Pundia bantu kerjaan harian di tokomu.
             </p>
           </div>
 
@@ -2294,21 +2302,21 @@
 
           <div id="bizPanel" class="biz-panel" role="tabpanel" aria-labelledby="bizTab-eceran" aria-live="polite">
             <div>
-              <h3 id="bizPanelTitle">Untuk Toko Eceran &amp; Warung</h3>
+              <h3 id="bizPanelTitle">Buat Toko Eceran &amp; Warung</h3>
               <ul id="bizFeatureList" class="biz-features">
-                <li>Cek Stok barang harian dengan cepat serta Sesuaikan Stok saat selisih hitungan fisik.</li>
-                <li>Catat jual satuan tunai, QRIS, maupun langganan DP / Tempo tetangga.</li>
-                <li>Pisahkan uang laci kasir dari Ambil Uang Pribadi agar stok kulakan aman.</li>
+                <li>Cek stok harian gampang, kalau hitungan di rak beda tinggal rapikan di Sesuaikan Stok.</li>
+                <li>Catat jualan tunai, QRIS, sampai tetangga yang biasa ambil cicilan atau tempo.</li>
+                <li>Pisahin uang laci kasir dari Ambil Uang Pribadi biar uang kulakan nggak kepakai buat belanja rumah.</li>
               </ul>
               <button id="bizCtaBtn" type="button" class="btn btn-primary" data-biz="eceran">
-                Mulai Gratis untuk Toko Eceran
+                Coba Gratis untuk Toko Eceran
               </button>
             </div>
             <div class="biz-case-card">
-              <span class="status-label status-label-sandbox">Contoh Kasus</span>
-              <h3 id="bizCaseTitle">Jual Sembako Campur + DP / Tempo</h3>
+              <span class="status-label status-label-sandbox">Contoh Kejadian di Toko</span>
+              <h3 id="bizCaseTitle">Jual Sembako Campur + Cicilan / Tempo</h3>
               <p id="bizCaseBody" class="muted-copy">
-                Bu Sari belanja 3 Beras 5kg senilai Rp 216.000, bayar DP Rp 100.000 lewat BANK dan sisanya tempo. Saldo BANK langsung bertambah Rp 100.000, stok beras berkurang 3 karung, dan sisa piutang Rp 116.000 siap ditagih lewat WhatsApp.
+                Bu Sari belanja 3 Beras 5kg total Rp 216.000, baru bayar DP Rp 100.000 lewat BANK dan sisanya tempo. Saldo BANK langsung nambah Rp 100.000, stok beras berkurang 3 karung, dan sisa Rp 116.000 siap diingatin lewat WhatsApp.
               </p>
             </div>
           </div>
@@ -2320,9 +2328,9 @@
         <div class="container">
           <div class="assist-grid">
             <div>
-              <h2>Cukup bicara saat tangan sibuk melayani pembeli</h2>
+              <h2>Lagi sibuk layanin pembeli? Tinggal ngomong aja</h2>
               <p class="section-sub">
-                Satu tombol PundiAssist di bagian bawah layar siap membantu saat antrean ramai. Ketuk sekali untuk cari dan tanya cepat, atau tekan dan tahan untuk rekam suara.
+                Di bagian bawah layar ada satu tombol PundiAssist. Ketuk sekali kalau mau cari barang atau tanya stok, atau tekan dan tahan kayak kirim Voice Note WhatsApp biar transaksi langsung kecatat.
               </p>
 
               <div class="assist-tablist" role="tablist" aria-label="Mode PundiAssist">
@@ -2330,11 +2338,11 @@
                   Ketuk 1x: Cari &amp; Tanya Cepat
                 </button>
                 <button id="assistTabHold" class="assist-tab" type="button" role="tab" aria-selected="false" aria-controls="assistStagePanel" data-mode="hold" tabindex="-1">
-                  Tekan &amp; Tahan: Rekam Suara
+                  Tekan &amp; Tahan: Catat Pakai Suara
                 </button>
               </div>
               <p id="assistModeDesc" class="muted-copy">
-                Ketuk tombol Mint sekali untuk mencari stok barang, menanyakan sisa kas, atau mengetik transaksi 1 baris.
+                Ketuk tombol hijau sekali buat cek sisa stok barang, tanya saldo kas, atau ketik transaksi satu baris tanpa buka banyak menu.
               </p>
             </div>
 
@@ -2372,9 +2380,9 @@
                   </svg>
                 </button>
                 <div>
-                  <strong id="assistActionTitle">Mode Ketuk 1x (Siap Dicoba)</strong>
+                  <strong id="assistActionTitle">Mode Ketuk 1x (Coba Klik)</strong>
                   <p id="assistActionHint" class="muted-copy">
-                    Tekan tombol kapsul Mint atau pilih contoh perintah di bawah.
+                    Klik tombol hijau ini atau pilih salah satu contoh kalimat di bawah.
                   </p>
                 </div>
               </div>
@@ -2392,10 +2400,10 @@
               </div>
 
               <div class="assist-preview-card">
-                <span class="status-label status-label-emerald">Simulasi pratinjau</span>
+                <span class="status-label status-label-emerald">Contoh hasil di HP</span>
                 <strong id="assistResultTitle">Sisa Stok Beras 5kg: 18 karung</strong>
                 <p id="assistResultBody" class="muted-copy">
-                  Ketuk 1x langsung menjawab sisa stok dan nilai aset, atau siapkan kartu konfirmasi 1-ketuk simpan tanpa ketik ulang.
+                  Ketuk 1x langsung kasih tahu sisa stok dan harga modalnya, atau langsung nyiapin kartu transaksi yang tinggal sekali ketuk Simpan.
                 </p>
               </div>
             </div>
@@ -2407,9 +2415,9 @@
       <section id="keamanan" class="band band-surface">
         <div class="container">
           <div class="section-head">
-            <h2>Aman di setiap langkah, bahkan tanpa sinyal</h2>
+            <h2>Catatan tokomu dijaga, walau tanpa sinyal</h2>
             <p class="section-sub">
-              Dirancang agar catatan tokomu tetap utuh, terlindungi dari salah pencet, dan tidak bergantung pada server luar.
+              Biar kamu bisa fokus jualan tanpa was-was data hilang, salah pencet, atau diintip orang.
             </p>
           </div>
 
@@ -2421,8 +2429,8 @@
                   <path d="M10 18h4"></path>
                 </svg>
               </div>
-              <h3>Tersimpan 100% di Perangkatmu</h3>
-              <p>Semua transaksi, stok, dan harga modal disimpan langsung di HP sehingga tetap cepat dipakai di toko tanpa kuota internet.</p>
+              <h3>Data Tersimpan di HP Kamu Sendiri</h3>
+              <p>Semua transaksi, stok, dan harga modal tinggal di HP kamu. Jadi tetap kencang dipakai di toko walau kuota habis atau sinyal lagi susah.</p>
             </article>
 
             <article class="pillar-item">
@@ -2432,8 +2440,8 @@
                   <path d="M9.5 12.5l2 2 3.5-4"></path>
                 </svg>
               </div>
-              <h3>Google Drive Khusus drive.appdata</h3>
-              <p>Saat kamu memilih Login Google untuk cadangan awan, Pundia hanya mengakses 1 folder tersembunyi khusus milik aplikasi (drive.appdata) dan tidak pernah menyentuh foto atau dokumen pribadimu.</p>
+              <h3>Cadangan di Folder Khusus Google Drive</h3>
+              <p>Kalau kamu aktifkan cadangan Google Drive, Pundia cuma pakai satu folder khusus miliknya sendiri. Foto keluarga dan dokumen pribadimu di Drive sama sekali nggak tersentuh.</p>
             </article>
 
             <article class="pillar-item">
@@ -2443,8 +2451,8 @@
                   <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                 </svg>
               </div>
-              <h3>Kunci PIN + Arsip Pengaman + Mode Baca Saja</h3>
-              <p>Kunci PIN dan sidik jari melindungi buka aplikasi, Arsip Pengaman menyimpan data lama sebelum pemulihan cadangan, dan data tidak pernah dihapus meski masa Trial atau Pro berakhir.</p>
+              <h3>Kunci PIN, Arsip Pengaman &amp; Data Nggak Disandera</h3>
+              <p>Buka aplikasi bisa dikunci pakai PIN atau sidik jari. Sebelum pulihkan data lama, Pundia simpan arsip pengaman dulu. Kalau masa aktif selesai, catatanmu tetap aman dan bisa dibuka kapan saja.</p>
             </article>
           </div>
         </div>
@@ -2455,15 +2463,15 @@
         <div class="container">
           <div class="manifesto-card">
             <div>
-              <h2 id="manifestoTitle">Data usahamu milikmu, bukan milik kami</h2>
+              <h2 id="manifestoTitle">Catatan tokomu ya milikmu sendiri</h2>
               <p>
-                Seluruh catatan kas, stok, dan daftar pelanggan tetap berada di tanganmu. Kamu bebas Simpan Cadangan, Pulihkan Data, atau Unduh File Excel kapan saja tanpa kunci server.
+                Semua catatan kas, stok barang, dan daftar pelanggan sepenuhnya ada di tanganmu. Kapan pun kamu mau Simpan Cadangan, Pulihkan Data, atau Unduh File Excel, semuanya terbuka bebas.
               </p>
             </div>
 
             <div class="os-strip">
-              <div class="os-pill">Perangkat Android (APK): Tersedia Sekarang</div>
-              <div class="os-pill">iPhone (iOS) &amp; Desktop Windows: Dalam Rencana Ekspansi</div>
+              <div class="os-pill">Android: Sudah Bisa Dipakai Sekarang</div>
+              <div class="os-pill">iPhone &amp; Komputer Windows: Lagi Kami Siapkan</div>
             </div>
 
             <div>
@@ -2477,21 +2485,21 @@
       <section id="harga" class="band band-surface">
         <div class="container">
           <div class="section-head">
-            <h2>Coba 7 hari gratis dulu, baru tentukan</h2>
+            <h2>Coba 7 hari dulu tanpa risiko, cocok baru lanjut</h2>
             <p class="section-sub">
-              Tanpa kartu kredit dan tanpa biaya tersembunyi. Pakai penuh dulu di tokomu selama seminggu penuh.
+              Nggak perlu kartu kredit dan nggak ada potongan otomatis. Pakai semua fiturnya di tokomu dulu selama seminggu, biar kamu sendiri yang ngerasain bedanya.
             </p>
           </div>
 
           <div class="trial-banner">
             <div>
-              <h3>Trial Pro Gratis 7 Hari (Rp 0)</h3>
+              <h3>Gratis 7 Hari Penuh (Rp 0)</h3>
               <p>
-                Seluruh fitur terbuka sejak hari pertama: PundiAssist, Multi-Kantong, DP/Tempo, Cek Stok, Cadangan Google Drive, dan Unduh File Excel.
+                Semua fitur langsung terbuka sejak hari pertama: catat pakai suara PundiAssist, pisah kantong kas, cicilan/tempo, cek stok, cadangan Google Drive, sampai unduh file Excel.
               </p>
             </div>
             <button type="button" class="btn btn-primary js-open-start">
-              Mulai Gratis 7 Hari
+              Coba Gratis Tanpa Risiko
             </button>
           </div>
 
@@ -2505,9 +2513,9 @@
                 <span class="price-period">/ bulan</span>
               </div>
               <ul class="price-list">
-                <li>Bayar per bulan dan bebas berhenti kapan saja.</li>
-                <li>Perpanjangan akumulatif: beli perpanjangan kapan saja menambah hari utuh tanpa menghanguskan sisa hari aktif.</li>
-                <li>Seluruh fitur Pro lengkap termasuk PundiAssist suara dan cadangan Google Drive.</li>
+                <li>Ringan buat mulai, bayar per bulan dan nggak ada potongan otomatis.</li>
+                <li>Mau perpanjang lebih awal? Sisa harimu nggak bakal hangus, langsung ditambah utuh.</li>
+                <li>Semua fitur Pro terbuka penuh, termasuk catat suara PundiAssist dan cadangan Google Drive.</li>
               </ul>
               <a
                 class="btn btn-secondary"
@@ -2515,7 +2523,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pesan Pro Bulanan via WA
+                Pilih Pro Bulanan via WA
               </a>
             </article>
 
@@ -2529,9 +2537,9 @@
                 <span class="price-period">sekali bayar</span>
               </div>
               <ul class="price-list">
-                <li>Bayar sekali untuk pemakaian seterusnya tanpa iuran bulanan.</li>
-                <li>Lebih hemat dari 9 bulan biaya Pro Bulanan.</li>
-                <li>Termasuk seluruh pembaruan fitur pencatatan, laporan, dan alat cadangan data.</li>
+                <li>Bayar sekali di awal, pakai seterusnya tanpa mikir tagihan bulanan lagi.</li>
+                <li>Hitungannya lebih hemat dibanding bayar bulanan selama 9 bulan.</li>
+                <li>Dapat semua pembaruan fitur pencatatan, laporan, dan alat cadangan data.</li>
               </ul>
               <a
                 class="btn btn-mint"
@@ -2539,15 +2547,15 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pesan Seumur Hidup via WA
+                Pilih Seumur Hidup via WA
               </a>
             </article>
           </div>
 
           <div class="safety-box">
-            <h3>Jaminan Data Tetap Aman</h3>
+            <h3>Tenang, catatanmu nggak bakal hilang atau disandera</h3>
             <p>
-              Bila masa Trial 7 hari atau paket Bulanan berakhir, catatan usahamu tidak pernah dihapus atau disandera. Aplikasi masuk ke Mode Baca Saja, dan fitur Simpan Cadangan, Pulihkan Data, serta Unduh File Excel tetap terbuka penuh.
+              Kalau setelah 7 hari atau masa bulanan habis kamu pilih belum mau lanjut, nggak apa-apa. Nggak ada tagihan diam-diam, semua catatan tokomu tetap utuh di HP, tetap bisa kamu buka dan lihat, dan kamu tetap bebas Simpan Cadangan, Pulihkan Data, atau Unduh File Excel kapan aja.
             </p>
           </div>
         </div>
@@ -2557,66 +2565,66 @@
       <section id="unduh" class="band band-warm">
         <div class="container">
           <div class="section-head">
-            <h2>Mulai rapikan kas usahamu hari ini</h2>
+            <h2>Yuk, rapikan uang tokomu mulai hari ini</h2>
             <p class="section-sub">
-              Pasang di HP Android untuk langsung mencoba Trial Pro 7 Hari Rp 0, atau buka lewat WhatsApp Admin.
+              Pasang di perangkat Android, langsung coba gratis 7 hari penuh tanpa risiko. Kalau mau tanya-tanya dulu lewat WhatsApp juga boleh.
             </p>
           </div>
 
           <div class="bridge-card">
             <div>
-              <h3>Pasang Pundia di HP dalam Hitungan Menit</h3>
+              <h3>Pasang di HP nggak sampai 2 menit</h3>
               <p class="section-sub" style="margin-bottom: 1.25rem;">
-                Pilih jenis usahamu, minta link resmi atau unduh langsung APK Pundia, lalu mulai catat transaksi pertama tanpa perlu registrasi akun berbelit.
+                Pilih jenis usahamu, minta link file pasang Android resmi dari Admin, lalu langsung catat transaksi pertama. Nggak perlu bikin akun ribet.
               </p>
               <button type="button" class="btn btn-primary bridge-mobile-cta js-open-start">
-                Mulai Gratis 7 Hari
+                Coba Gratis Tanpa Risiko
               </button>
             </div>
 
             <div id="qrDesktopWrap" class="qr-desktop-wrap">
               <div id="qrCodeContainer" class="qr-box"></div>
               <p id="qrCaption" class="muted-copy">
-                Scan QR lewat kamera HP untuk membuka link APK resmi dari Admin via WhatsApp
+                Scan kode QR pakai kamera HP buat minta link file pasang Android resmi lewat WhatsApp Admin
               </p>
             </div>
           </div>
 
           <div id="faq" class="faq-wrap">
-            <h3>Pertanyaan yang Sering Diajukan</h3>
+            <h3>Yang sering ditanyain pemilik usaha</h3>
             <div class="faq-list">
               <details class="faq-item">
-                <summary>Apakah Pundia bisa dipakai tanpa internet di toko?</summary>
+                <summary>Bisa dipakai di toko walau nggak ada internet?</summary>
                 <p class="faq-answer">
-                  Bisa. Seluruh data kas, stok, piutang DP/Tempo, dan cetak/bagikan nota tetap berjalan 100% di perangkat tanpa kuota internet. Internet hanya dibutuhkan saat kamu ingin mencadangkan ke Google Drive atau mengirim nota lewat WhatsApp.
+                  Bisa banget. Semua catatan kas, stok barang, cicilan/tempo, sampai bikin nota tetap jalan 100% di HP tanpa kuota. Kamu cuma perlu internet pas mau simpan cadangan ke Google Drive atau kirim nota ke WhatsApp pembeli.
                 </p>
               </details>
 
               <details class="faq-item">
-                <summary>Bagaimana cara kerja PundiAssist ketuk dan tahan suara?</summary>
+                <summary>Gimana cara pakai tombol suara PundiAssist?</summary>
                 <p class="faq-answer">
-                  Ketuk tombol kapsul Mint sekali untuk mencari nama barang, cek stok, atau mengetik transaksi singkat. Jika tangan sedang sibuk melayani pembeli, tekan dan tahan tombol seperti merekam Voice Note WhatsApp, ucapkan transaksinya, lalu ketuk Simpan untuk mencatat.
+                  Ketuk tombol hijau di bawah layar sekali kalau mau cari barang, cek stok, atau ketik transaksi singkat. Kalau tangan lagi sibuk melayani pembeli, tekan dan tahan tombolnya kayak kirim Voice Note WhatsApp, ucapkan transaksinya, terus tinggal ketuk Simpan.
                 </p>
               </details>
 
               <details class="faq-item">
-                <summary>Apakah harga modal (HPP) ikut terlihat saat mengirim nota WhatsApp ke pembeli?</summary>
+                <summary>Harga modal ikut kelihatan nggak di nota WhatsApp pembeli?</summary>
                 <p class="faq-answer">
-                  Tidak pernah. Nota WhatsApp dan pengingat tagihan DP/Tempo untuk pembeli maupun reseller hanya menampilkan daftar barang, harga jual, pembayaran, dan sisa tagihan. Harga modal (HPP) dan ongkir yang ditanggung toko hanya muncul di catatan pemilik.
+                  Nggak pernah. Nota WhatsApp dan pengingat tagihan cicilan/tempo untuk pembeli atau reseller cuma nampilin daftar barang, harga jual, jumlah bayar, dan sisa tagihan. Harga modal dan ongkir yang ditanggung toko cuma muncul di catatanmu sendiri.
                 </p>
               </details>
 
               <details class="faq-item">
-                <summary>Bagaimana jika suatu hari saya ganti HP atau perangkat hilang?</summary>
+                <summary>Kalau suatu hari ganti HP atau HP hilang, data toko gimana?</summary>
                 <p class="faq-answer">
-                  Kamu bisa Login Google untuk menyimpan cadangan otomatis ke folder tersembunyi Google Drive pribadi (drive.appdata) atau menggunakan tombol Simpan Cadangan. Saat pindah ke HP baru, cukup masuk lagi atau pilih Pulihkan Data, sementara Arsip Pengaman menjaga data lama sebelum ditimpa.
+                  Biar aman, aktifkan aja cadangan otomatis ke folder khusus di Google Drive pribadimu, atau simpan file cadangan secara rutin. Pas pindah ke HP baru, tinggal login ulang atau pilih Pulihkan Data. Sebelum data lama ditimpa, Pundia juga nyimpan Arsip Pengaman dulu.
                 </p>
               </details>
 
               <details class="faq-item">
-                <summary>Apakah Pundia sudah tersedia untuk iPhone (iOS) atau laptop Windows?</summary>
+                <summary>Bisa dipakai di iPhone atau komputer Windows nggak?</summary>
                 <p class="faq-answer">
-                  Saat ini Pundia tersedia untuk perangkat Android (APK). Arsitektur aplikasi dan halaman web sudah disiapkan untuk ekspansi bertahap menuju iPhone (iOS) dan desktop Windows agar catatan usahamu nantinya mudah diakses lintas perangkat.
+                  Sekarang Pundia sudah siap dipakai di perangkat Android. Untuk iPhone dan komputer Windows lagi kami siapkan supaya nanti catatan tokomu makin gampang dibuka dari perangkat mana aja.
                 </p>
               </details>
             </div>
@@ -2630,8 +2638,8 @@
       <div class="modal-dialog">
         <div class="modal-head">
           <div>
-            <h2 id="startModalTitle">Mulai Gratis 7 Hari di Perangkatmu</h2>
-            <p class="muted-copy">Pilih jenis usahamu supaya Admin mengirim panduan dan link yang pas.</p>
+            <h2 id="startModalTitle">Coba Gratis 7 Hari Tanpa Risiko</h2>
+            <p class="muted-copy">Pilih jenis usahamu dulu biar Admin kirim link pasang dan panduan yang pas.</p>
           </div>
           <button id="modalCloseBtn" class="drawer-close-btn" type="button" aria-label="Tutup jendela">
             &times;
@@ -2646,9 +2654,9 @@
         </div>
 
         <ol id="modalStepsList" class="modal-steps">
-          <li>Minta link unduh APK Pundia resmi lewat WhatsApp Admin.</li>
-          <li>Pasang di HP Android dan langsung aktif Trial Pro 7 Hari Rp 0.</li>
-          <li>Catat transaksi pertama atau pulihkan cadangan dari Google Drive bila pindah HP.</li>
+          <li>Minta link file pasang Android resmi lewat WhatsApp Admin.</li>
+          <li>Pasang di perangkat Android kamu, langsung aktif gratis 7 hari tanpa kartu kredit dan tanpa potongan otomatis.</li>
+          <li>Mulai catat transaksi pertama, atau pulihkan cadangan dari Google Drive kalau pindah HP.</li>
         </ol>
 
         <div style="display: grid; gap: 0.625rem;">
@@ -2659,7 +2667,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Minta Link APK Gratis via WhatsApp
+            Minta Link Pasang Gratis via WA
           </a>
           <a
             id="modalSecondaryLink"
@@ -2710,7 +2718,7 @@
               <span class="brand-name">Pundia</span>
             </a>
             <p class="muted-copy" style="margin-top: 0.5rem;">
-              Aplikasi kas multi-kantong, stok barang, DP/Tempo, dan laba bersih untuk UMKM Indonesia.
+              Teman catat uang toko, stok barang, cicilan/tempo, dan untung bersih buat pedagang Indonesia.
             </p>
           </div>
 
@@ -2724,7 +2732,7 @@
 
         <div class="footer-bottom">
           <span>&copy; 2026 Pundia &bull; pundia.my.id</span>
-          <span>Tersimpan Aman di Perangkat (Tanpa Internet) &bull; Cadangan Google Drive Pribadi</span>
+          <span>Tersimpan Aman di HP (Tanpa Internet) &bull; Cadangan Google Drive Pribadi</span>
         </div>
       </div>
     </footer>
@@ -2740,51 +2748,51 @@
         var BIZ_DATA = {
           eceran: {
             label: 'Toko Eceran',
-            title: 'Untuk Toko Eceran & Warung',
+            title: 'Buat Toko Eceran & Warung',
             features: [
-              'Cek Stok barang harian dengan cepat serta Sesuaikan Stok saat selisih hitungan fisik.',
-              'Catat jual satuan tunai, QRIS, maupun langganan DP / Tempo tetangga.',
-              'Pisahkan uang laci kasir dari Ambil Uang Pribadi agar stok kulakan aman.'
+              'Cek stok harian gampang, kalau hitungan di rak beda tinggal rapikan di Sesuaikan Stok.',
+              'Catat jualan tunai, QRIS, sampai tetangga yang biasa ambil cicilan atau tempo.',
+              'Pisahin uang laci kasir dari Ambil Uang Pribadi biar uang kulakan nggak kepakai buat belanja rumah.'
             ],
-            caseTitle: 'Jual Sembako Campur + DP / Tempo',
+            caseTitle: 'Jual Sembako Campur + Cicilan / Tempo',
             caseBody:
-              'Bu Sari belanja 3 Beras 5kg senilai Rp 216.000, bayar DP Rp 100.000 lewat BANK dan sisanya tempo. Saldo BANK langsung bertambah Rp 100.000, stok beras berkurang 3 karung, dan sisa piutang Rp 116.000 siap ditagih lewat WhatsApp.'
+              'Bu Sari belanja 3 Beras 5kg total Rp 216.000, baru bayar DP Rp 100.000 lewat BANK dan sisanya tempo. Saldo BANK langsung nambah Rp 100.000, stok beras berkurang 3 karung, dan sisa Rp 116.000 siap diingatin lewat WhatsApp.'
           },
           grosir: {
             label: 'Grosir & Distributor',
-            title: 'Untuk Grosir, Agen & Distributor',
+            title: 'Buat Grosir, Agen & Distributor',
             features: [
-              'Atur Harga Ecer vs Reseller agar potongan harga pelanggan tetap konsisten.',
-              'Kelola tagihan DP / Tempo pembeli sekaligus jadwal bayar utang kulakan ke supplier.',
-              'Pantau mutasi masuk ke rekening BANK dan kirim nota WA bersih tanpa bocor harga modal.'
+              'Pisahkan Harga Ecer dan Harga Reseller biar potongan buat langganan selalu rapi.',
+              'Catat tagihan cicilan/tempo pembeli sekaligus jadwal bayar utang kulakan ke supplier.',
+              'Pantau transfer masuk ke rekening BANK dan kirim nota WA bersih tanpa bocor harga modal.'
             ],
-            caseTitle: 'Order Reseller Dus-dusan dengan Tempo',
+            caseTitle: 'Order Reseller Dus-dusan Pakai Tempo',
             caseBody:
-              'Agen memesan 10 dus minyak goreng memakai Harga Reseller, membayar DP lewat transfer BANK, lalu sisa tempo tercatat rapi di daftar piutang dengan pengingat WhatsApp.'
+              'Agen pesan 10 dus minyak goreng pakai Harga Reseller, bayar DP lewat transfer BANK, lalu sisanya otomatis masuk daftar tempo lengkap dengan pengingat WhatsApp.'
           },
           kuliner: {
             label: 'Kuliner & F&B',
-            title: 'Untuk Kedai Kopi, Warung Makan & Kue',
+            title: 'Buat Kedai Kopi, Warung Makan & Kue',
             features: [
-              'Tambahkan Produk Tambahan (topping, kemasan, ekstra lauk) dalam satu nota penjualan.',
-              'Catat pemasukan tunai, QRIS E-WALLET, dan pengeluaran belanja bahan harian dengan cepat.',
-              'Gunakan PundiAssist suara saat tangan sibuk meracik pesanan pembeli.'
+              'Tambah Produk Tambahan (topping, kemasan, ekstra lauk) langsung di satu nota.',
+              'Catat uang masuk tunai, QRIS E-WALLET, sampai belanja bahan harian di pasar tanpa ribet.',
+              'Pakai suara di PundiAssist pas tangan lagi sibuk meracik pesanan pembeli.'
             ],
-            caseTitle: 'Pesanan Minuman + Produk Tambahan saat Jam Ramai',
+            caseTitle: 'Pesanan Minuman + Produk Tambahan pas Jam Ramai',
             caseBody:
-              'Pembeli memesan 5 Kopi Susu dengan Produk Tambahan gula aren via QRIS. Uang langsung tercatat di kantong E-WALLET dan laba bersih langsung terhitung otomatis.'
+              'Pembeli pesan 5 Kopi Susu plus Produk Tambahan gula aren lewat QRIS. Uang langsung tercatat di kantong E-WALLET dan untung bersihnya langsung kehitung otomatis.'
           },
           jasa: {
             label: 'Jasa & Bengkel',
-            title: 'Untuk Usaha Jasa, Servis & Bengkel',
+            title: 'Buat Usaha Jasa, Servis & Bengkel',
             features: [
-              'Gabungkan biaya jasa pengerjaan dengan suku cadang atau Produk Tambahan dalam satu nota.',
-              'Catat DP pengerjaan servis lalu pelunasan saat barang atau kendaraan diambil pelanggan.',
-              'Pisahkan ongkos operasional bengkel dari Ambil Uang Pribadi agar modal usaha tetap terjaga.'
+              'Gabungkan ongkos jasa dengan suku cadang atau Produk Tambahan dalam satu nota rapi.',
+              'Catat DP pengerjaan di awal lalu pelunasan pas barang atau kendaraan diambil pelanggan.',
+              'Pisahkan biaya operasional bengkel dari Ambil Uang Pribadi biar uang modal tetap aman.'
             ],
-            caseTitle: 'Servis + Suku Cadang dengan Sistem DP',
+            caseTitle: 'Servis + Suku Cadang Pakai Sistem DP',
             caseBody:
-              'Pelanggan menitipkan servis dengan DP Rp 100.000 masuk TUNAI, lalu melunasi sisa biaya jasa dan suku cadang saat pengambilan melalui BANK.'
+              'Pelanggan titip servis dengan DP Rp 100.000 masuk TUNAI, lalu melunasi sisa ongkos jasa dan suku cadang saat pengambilan lewat transfer BANK.'
           }
         };
 
@@ -2908,7 +2916,7 @@
           var text =
             'Halo Admin Pundia, saya menjalankan usaha ' +
             bizLabel +
-            ' dan mau minta link unduh APK Pundia untuk coba Gratis 7 Hari.';
+            ' dan mau minta link file pasang Android Pundia buat coba gratis 7 hari.';
           return 'https://wa.me/' + ADMIN_WA_DIGITS + '?text=' + encodeURIComponent(text);
         }
 
@@ -2922,7 +2930,7 @@
 
           var waHref = buildWaApkUrl(selectedModalBiz);
           if (DIRECT_APK_DOWNLOAD_URL) {
-            modalPrimaryLink.textContent = 'Unduh Pundia.apk Sekarang';
+            modalPrimaryLink.textContent = 'Unduh File Pasang Android';
             modalPrimaryLink.setAttribute('href', DIRECT_APK_DOWNLOAD_URL);
             modalPrimaryLink.setAttribute('download', 'Pundia.apk');
             modalPrimaryLink.removeAttribute('target');
@@ -2933,9 +2941,9 @@
             if (modalStepsList) {
               modalStepsList.textContent = '';
               var directSteps = [
-                'Unduh langsung file Pundia.apk ke perangkat Android kamu.',
-                'Buka file APK dan izinkan pemasangan dari sumber terpercaya.',
-                'Langsung aktif Trial Pro 7 Hari Rp 0 tanpa kartu kredit.'
+                'Unduh langsung file pasang Android Pundia ke HP kamu.',
+                'Buka filenya dan izinkan pemasangan di perangkat Android.',
+                'Langsung aktif gratis 7 hari penuh tanpa kartu kredit dan tanpa potongan otomatis.'
               ];
               for (var s = 0; s < directSteps.length; s++) {
                 var li = document.createElement('li');
@@ -2944,7 +2952,7 @@
               }
             }
           } else {
-            modalPrimaryLink.textContent = 'Minta Link APK Gratis via WhatsApp';
+            modalPrimaryLink.textContent = 'Minta Link Pasang Gratis via WA';
             modalPrimaryLink.setAttribute('href', waHref);
             modalPrimaryLink.removeAttribute('download');
             modalPrimaryLink.setAttribute('target', '_blank');
@@ -3223,7 +3231,7 @@
             return {
               ok: true,
               kind: 'prive',
-              badge: 'Uang Pribadi (Prive)',
+              badge: 'Uang Pribadi',
               badgeTone: 'warn',
               title: 'Ambil Uang Pribadi ' + formatRupiah(pAmt),
               walletKey: walletKey,
@@ -3231,12 +3239,12 @@
               profitDelta: 0,
               receivableDelta: 0,
               stockNote: 'Tidak mengubah stok barang toko',
-              summaryNote: 'Saldo ' + wName + ' berkurang ' + formatRupiah(pAmt) + ', tetapi Laba Bersih Toko tetap utuh.',
+              summaryNote: 'Saldo ' + wName + ' berkurang ' + formatRupiah(pAmt) + ', tapi Untung Bersih Toko tetap utuh.',
               waPreview:
-                'Ringkasan Internal Toko (Bukan Nota Pembeli):\n' +
-                'Ambil Uang Pribadi (Prive): ' + formatRupiah(pAmt) + '\n' +
-                'Sumber Kantong: ' + wName + '\n' +
-                'Laba Bersih Toko tidak berubah.'
+                'Catatan Internal Toko (Bukan Nota Pembeli):\n' +
+                'Ambil Uang Pribadi: ' + formatRupiah(pAmt) + '\n' +
+                'Dari Kantong: ' + wName + '\n' +
+                'Untung Bersih Toko tidak berubah.'
             };
           }
 
@@ -3501,9 +3509,9 @@
           metrics.appendChild(createMetricRow('Kantong ' + walletLabel(result.walletKey), deltaPrefix + formatRupiah(result.walletDelta)));
           metrics.appendChild(createMetricRow('Perubahan Stok', result.stockNote));
           if (result.receivableDelta > 0) {
-            metrics.appendChild(createMetricRow('Piutang DP / Tempo Bertambah', '+' + formatRupiah(result.receivableDelta)));
+            metrics.appendChild(createMetricRow('Tagihan Cicilan / Tempo Bertambah', '+' + formatRupiah(result.receivableDelta)));
           }
-          metrics.appendChild(createMetricRow('Laba Bersih Toko Saat Ini', formatRupiah(simState.labaBersih)));
+          metrics.appendChild(createMetricRow('Untung Bersih Toko Saat Ini', formatRupiah(simState.labaBersih)));
           metrics.appendChild(createMetricRow('Total Uang Pribadi Diambil', formatRupiah(simState.prive)));
           sandboxPanelImpact.appendChild(metrics);
 
@@ -3518,7 +3526,7 @@
           waBox.textContent = result.waPreview;
           var privNote = document.createElement('p');
           privNote.className = 'sandbox-privacy-note';
-          privNote.textContent = 'HPP & modal toko otomatis disembunyikan dari pembeli.';
+          privNote.textContent = 'Harga modal dan ongkir toko otomatis disembunyikan dari pembeli.';
           sandboxPanelWa.appendChild(waBox);
           sandboxPanelWa.appendChild(privNote);
         }
@@ -3685,7 +3693,7 @@
           if (bizCaseBody) bizCaseBody.textContent = info.caseBody;
           if (bizCtaBtn) {
             bizCtaBtn.setAttribute('data-biz', bizKey);
-            bizCtaBtn.textContent = 'Mulai Gratis untuk ' + info.label;
+            bizCtaBtn.textContent = 'Coba Gratis untuk ' + info.label;
           }
         }
 
@@ -3732,15 +3740,15 @@
         var ASSIST_SAMPLES = {
           stock: {
             title: 'Sisa Stok Beras 5kg: 18 karung',
-            body: 'Modal per karung Rp 62.000, harga jual Rp 72.000. Siap cek stok fisik atau catat kulakan baru.'
+            body: 'Harga modal Rp 62.000, harga jual Rp 72.000. Langsung kelihatan kalau mau cek stok atau catat kulakan baru.'
           },
           sale: {
-            title: 'Kartu Siap Simpan: Jual 2 Minyak 1L (Rp 38.000)',
-            body: 'Masuk ke kantong TUNAI, stok Minyak 1L berkurang 2 botol. Tinggal 1 ketuk tombol Simpan.'
+            title: 'Siap Simpan: Jual 2 Minyak 1L (Rp 38.000)',
+            body: 'Masuk ke kantong TUNAI, stok Minyak 1L berkurang 2 botol. Tinggal sekali ketuk Simpan.'
           },
           expense: {
-            title: 'Kartu Siap Simpan: Biaya Kemasan Rp 25.000',
-            body: 'Masuk kategori Kemasan dari kantong TUNAI, tercatat rapi di laporan biaya operasional.'
+            title: 'Siap Simpan: Biaya Kemasan Rp 25.000',
+            body: 'Masuk kategori Kemasan dari kantong TUNAI, langsung rapi di catatan pengeluaran toko.'
           }
         };
 
@@ -3753,10 +3761,10 @@
           }
           if (commitPreview && assistResultTitle && assistResultBody) {
             assistResultTitle.textContent = ASSIST_SAMPLES.sale.title;
-            assistResultBody.textContent = 'Rekaman suara selesai diterjemahkan ke kartu konfirmasi 1-ketuk simpan (simulasi pratinjau).';
+            assistResultBody.textContent = 'Suaramu langsung berubah jadi kartu catatan siap simpan, tinggal sekali ketuk (contoh tampilan).';
           }
           if (assistActionTitle) {
-            assistActionTitle.textContent = 'Mode Tekan & Tahan (Voice Note)';
+            assistActionTitle.textContent = 'Mode Tekan & Tahan (Suara)';
           }
         }
 
@@ -3778,16 +3786,16 @@
           }
           if (assistModeDesc) {
             assistModeDesc.textContent = isHold
-              ? 'Tekan dan tahan tombol seperti Voice Note WhatsApp, ucapkan transaksi, lalu lepaskan untuk konfirmasi 1-ketuk simpan.'
-              : 'Ketuk tombol Mint sekali untuk mencari stok barang, menanyakan sisa kas, atau mengetik transaksi 1 baris.';
+              ? 'Tekan dan tahan tombolnya kayak kirim Voice Note WhatsApp, ucapkan transaksi, terus lepaskan buat cek dan langsung Simpan.'
+              : 'Ketuk tombol hijau sekali buat cek sisa stok barang, tanya saldo kas, atau ketik transaksi satu baris tanpa buka banyak menu.';
           }
           if (assistActionTitle && assistActionHint) {
             if (isHold) {
-              assistActionTitle.textContent = 'Mode Tekan & Tahan (Voice Note)';
-              assistActionHint.textContent = 'Tekan & tahan tombol Mint (atau tekan Enter/Space untuk mulai dan berhenti merekam).';
+              assistActionTitle.textContent = 'Mode Tekan & Tahan (Suara)';
+              assistActionHint.textContent = 'Tekan & tahan tombol hijau ini (atau tekan Enter/Space untuk mulai dan berhenti merekam).';
             } else {
-              assistActionTitle.textContent = 'Mode Ketuk 1x (Siap Dicoba)';
-              assistActionHint.textContent = 'Tekan tombol kapsul Mint atau pilih contoh perintah di bawah.';
+              assistActionTitle.textContent = 'Mode Ketuk 1x (Coba Klik)';
+              assistActionHint.textContent = 'Klik tombol hijau ini atau pilih salah satu contoh kalimat di bawah.';
             }
           }
         }
@@ -4240,12 +4248,12 @@
             : 'https://wa.me/' +
               ADMIN_WA_DIGITS +
               '?text=' +
-              encodeURIComponent('Halo Admin Pundia, saya mau minta link APK Pundia (Gratis 7 Hari).');
+              encodeURIComponent('Halo Admin Pundia, saya mau minta link file pasang Android Pundia buat coba gratis 7 hari.');
 
           if (caption) {
             caption.textContent = DIRECT_APK_DOWNLOAD_URL
-              ? 'Scan QR lewat kamera HP untuk langsung mengunduh Pundia.apk'
-              : 'Scan QR lewat kamera HP untuk membuka link APK resmi dari Admin via WhatsApp';
+              ? 'Scan kode QR pakai kamera HP buat langsung mengunduh file pasang Android Pundia'
+              : 'Scan kode QR pakai kamera HP buat minta link file pasang Android resmi lewat WhatsApp Admin';
           }
 
           var qr = buildQrMatrix(targetUrl);
@@ -4257,7 +4265,7 @@
             fallbackLink.setAttribute('href', targetUrl);
             fallbackLink.setAttribute('target', '_blank');
             fallbackLink.setAttribute('rel', 'noopener noreferrer');
-            fallbackLink.textContent = DIRECT_APK_DOWNLOAD_URL ? 'Unduh Pundia.apk' : 'Buka WhatsApp Admin';
+            fallbackLink.textContent = DIRECT_APK_DOWNLOAD_URL ? 'Unduh File Pasang Android' : 'Buka WhatsApp Admin';
             container.appendChild(fallbackLink);
             return;
           }
@@ -4268,7 +4276,7 @@
           var svg = document.createElementNS(svgNS, 'svg');
           svg.setAttribute('viewBox', '0 0 ' + total + ' ' + total);
           svg.setAttribute('role', 'img');
-          svg.setAttribute('aria-label', 'Kode QR untuk membuka halaman unduh APK Pundia');
+          svg.setAttribute('aria-label', 'Kode QR untuk membuka link pasang aplikasi Pundia');
 
           var bg = document.createElementNS(svgNS, 'rect');
           bg.setAttribute('width', String(total));
