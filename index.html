@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#6EE7B7" />
+    <meta name="theme-color" content="#06241C" />
     <title>Pundia | Biar Duit Toko Nggak Numpang Lewat Doang</title>
     <meta
       name="description"
@@ -44,22 +44,30 @@
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) {
-          meta.setAttribute('content', theme === 'dark' ? '#06241C' : '#6EE7B7');
+          meta.setAttribute('content', '#06241C');
         }
       })();
     </script>
     <style>
       :root,
       [data-theme='light'] {
-        --hero-bg: #6ee7b7;
-        --hero-ink: #052e24;
-        --hero-muted: #064e3b;
+        --hero-bg: #06241c;
+        --hero-ink: #f0fdf9;
+        --hero-muted: #c4d9d1;
+        --hero-caption: #b6ccc4;
+        --hero-card-bg: #0c3026;
+        --hero-card-inner: #123c30;
+        --hero-card-border: rgba(110, 231, 183, 0.24);
         --header-scrolled: #ffffff;
         --header-scrolled-border: rgba(7, 34, 27, 0.12);
-        --topbar-ctrl-bg: #e6f4ef;
+        --topbar-hero-ctrl-bg: #0f3329;
+        --topbar-hero-ctrl-bg-hover: #154336;
+        --topbar-hero-ctrl-border: #74958a;
+        --topbar-hero-ctrl-ink: #f0fdf9;
+        --topbar-ctrl-bg: #e6f0ec;
         --topbar-ctrl-bg-hover: #d1fae5;
-        --topbar-ctrl-border: #064e3b;
-        --topbar-ctrl-ink: #052e24;
+        --topbar-ctrl-border: #5d7b72;
+        --topbar-ctrl-ink: #07221b;
 
         --surface: #ffffff;
         --surface-card: #f3f6f5;
@@ -109,9 +117,17 @@
       [data-theme='dark'] {
         --hero-bg: #06241c;
         --hero-ink: #f0fdf9;
-        --hero-muted: #b6ccc4;
+        --hero-muted: #c4d9d1;
+        --hero-caption: #b6ccc4;
+        --hero-card-bg: #0c3026;
+        --hero-card-inner: #123c30;
+        --hero-card-border: rgba(110, 231, 183, 0.24);
         --header-scrolled: #101d1a;
         --header-scrolled-border: rgba(240, 253, 249, 0.12);
+        --topbar-hero-ctrl-bg: #0f3329;
+        --topbar-hero-ctrl-bg-hover: #154336;
+        --topbar-hero-ctrl-border: #74958a;
+        --topbar-hero-ctrl-ink: #f0fdf9;
         --topbar-ctrl-bg: #182924;
         --topbar-ctrl-bg-hover: #213831;
         --topbar-ctrl-border: #74958a;
@@ -170,6 +186,7 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 4.25rem;
         overflow-x: clip;
       }
 
@@ -239,8 +256,10 @@
         z-index: 120;
         padding: 0.75rem 1rem;
         border-radius: 0.75rem;
-        background: var(--cta-primary-bg);
-        color: var(--cta-primary-ink);
+        background: #6ee7b7;
+        color: #04241c;
+        border: 2px solid #065f46;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
         font-weight: 800;
         font-size: 0.9375rem;
         text-decoration: none;
@@ -250,14 +269,19 @@
         top: 0.75rem;
       }
 
+      .skip-link:focus-visible {
+        outline: 3px solid #f0fdf9;
+        outline-offset: 2px;
+      }
+
       .container {
         width: 100%;
-        max-width: 72rem;
+        max-width: 74rem;
         margin: 0 auto;
         padding: 0 1.125rem;
       }
 
-      /* Adaptive header blending with Hero on top, transitioning to solid surface on scroll */
+      /* Adaptive header blends with Deep Emerald Hero on top, then turns solid Light/Dark past Hero */
       .site-header {
         position: sticky;
         top: 0;
@@ -265,22 +289,30 @@
         background: var(--hero-bg);
         color: var(--hero-ink);
         border-bottom: 1px solid transparent;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        --focus-ring: #6ee7b7;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
 
       .site-header.is-scrolled {
         background: var(--header-scrolled);
         color: var(--text);
         border-bottom-color: var(--header-scrolled-border);
+        box-shadow: 0 4px 16px -6px rgba(7, 34, 27, 0.12);
+        --focus-ring: #052e24;
+      }
+
+      [data-theme='dark'] .site-header.is-scrolled {
+        box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.48);
+        --focus-ring: #6ee7b7;
       }
 
       .topbar-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.625rem;
-        min-height: 4.5rem;
-        padding: 0.5rem 0;
+        gap: 0.5rem;
+        min-height: 3.75rem;
+        padding: 0.375rem 0;
         flex-wrap: wrap;
       }
 
@@ -397,6 +429,25 @@
         font-size: 0.875rem;
       }
 
+      .btn-header-cta {
+        background: #6ee7b7;
+        color: #04241c;
+        border-color: transparent;
+      }
+
+      .btn-header-cta:hover {
+        background: #86efca;
+      }
+
+      .site-header.is-scrolled .btn-header-cta {
+        background: var(--cta-primary-bg);
+        color: var(--cta-primary-ink);
+      }
+
+      .site-header.is-scrolled .btn-header-cta:hover {
+        background: var(--cta-primary-hover);
+      }
+
       .topbar-ctrl-btn {
         display: inline-flex;
         align-items: center;
@@ -413,17 +464,21 @@
         font-size: 0.875rem;
         font-weight: 700;
         line-height: 1.2;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       }
 
       .topbar-ctrl-btn:hover {
         background: var(--topbar-ctrl-bg-hover);
       }
 
-      .site-header.is-scrolled .topbar-ctrl-btn {
-        background: var(--surface-recessed);
-        color: var(--text);
-        border-color: var(--input-border);
+      .site-header:not(.is-scrolled) .topbar-ctrl-btn {
+        background: var(--topbar-hero-ctrl-bg);
+        color: var(--topbar-hero-ctrl-ink);
+        border-color: var(--topbar-hero-ctrl-border);
+      }
+
+      .site-header:not(.is-scrolled) .topbar-ctrl-btn:hover {
+        background: var(--topbar-hero-ctrl-bg-hover);
       }
 
       .theme-toggle svg {
@@ -536,33 +591,96 @@
         width: 100%;
       }
 
-      /* Band 1: Full-bleed Hero + 3-card Bento */
+      @media (max-width: 379px) {
+        .container {
+          padding: 0 0.875rem;
+        }
+
+        .brand {
+          gap: 0.4375rem;
+        }
+
+        .brand-logo {
+          width: 2.125rem;
+          height: 2.125rem;
+        }
+
+        .brand-name {
+          font-size: 1.0625rem;
+        }
+
+        .header-mobile-actions {
+          gap: 0.375rem;
+        }
+
+        .header-mobile-actions .btn-compact {
+          padding: 0.5rem 0.6875rem;
+          font-size: 0.8125rem;
+          white-space: nowrap;
+        }
+
+        .header-mobile-actions .topbar-ctrl-btn {
+          padding: 0.5rem 0.6875rem;
+          font-size: 0.8125rem;
+        }
+
+        .phone-wallets-row {
+          gap: 0.25rem;
+        }
+
+        .phone-wallet-mini {
+          padding: 0.375rem 0.3125rem;
+        }
+
+        .phone-wallet-type {
+          font-size: 0.6875rem;
+          white-space: nowrap;
+        }
+
+        .phone-wallet-val {
+          font-size: 0.75rem;
+          white-space: nowrap;
+        }
+      }
+
+      /* Band 1: Full-Viewport Monumental Deep Emerald Hero Showcase */
       .band-hero {
-        background: var(--hero-bg);
+        background:
+          radial-gradient(ellipse 68% 52% at 50% 66%, rgba(16, 185, 129, 0.14) 0%, rgba(6, 36, 28, 0) 70%),
+          var(--hero-bg);
         color: var(--hero-ink);
-        padding: 2rem 0 3.25rem;
+        padding: 1.25rem 0 2.5rem;
+        --focus-ring: #6ee7b7;
+      }
+
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1.375rem;
       }
 
       .hero-header {
-        max-width: 50rem;
-        margin: 0 auto 2.25rem;
+        max-width: 60rem;
+        margin: 0 auto;
         text-align: center;
       }
 
       h1 {
-        margin: 0 0 0.875rem;
-        font-size: clamp(2rem, 4.6vw, 3.35rem);
+        margin: 0 0 0.625rem;
+        font-size: clamp(2rem, 5.4vw, 3rem);
         font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.03em;
+        line-height: 1.08;
+        letter-spacing: -0.032em;
+        text-wrap: balance;
+        color: var(--hero-ink);
       }
 
       .hero-sub {
-        margin: 0 auto 1.5rem;
+        margin: 0 auto 1.125rem;
         max-width: 44rem;
-        font-size: clamp(1rem, 1.4vw, 1.125rem);
+        font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
         font-weight: 500;
-        line-height: 1.55;
+        line-height: 1.5;
         color: var(--hero-muted);
       }
 
@@ -570,27 +688,628 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.5625rem;
       }
 
       .hero-cta-btn {
-        min-height: 3.25rem;
-        padding: 0.875rem 1.875rem;
+        min-height: 3.125rem;
+        padding: 0.8125rem 2rem;
         font-size: 1.0625rem;
+        background: #6ee7b7;
+        color: #04241c;
+        border-color: transparent;
+        box-shadow: 0 10px 28px -10px rgba(110, 231, 183, 0.45);
+      }
+
+      .hero-cta-btn:hover {
+        background: #86efca;
       }
 
       .hero-os-caption {
         margin: 0;
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: var(--hero-muted);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--hero-caption);
       }
 
-      .bento-grid {
+      /* Hero Showcase Stage: Phone Centerpiece + 2 Flanking Spotlight Cards */
+      .hero-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .hero-phone-wrap {
+        order: -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .hero-phone-bezel {
+        width: 100%;
+        max-width: 20rem;
+        padding: 0.5rem;
+        border-radius: 2.125rem;
+        background: linear-gradient(160deg, #17352c 0%, #0b1915 55%, #07120f 100%);
+        border: 1.5px solid rgba(110, 231, 183, 0.34);
+        box-shadow:
+          0 28px 58px -16px rgba(0, 0, 0, 0.62),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+
+      /* Luminous Light-mode Pundia 3.0 screen shines against Deep Emerald stage */
+      .hero-phone-screen {
+        background: #f3f6f5;
+        color: #07221b;
+        border-radius: 1.625rem;
+        padding: 0.5rem 0.75rem 0.625rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .phone-statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #435a53;
+        line-height: 1;
+      }
+
+      .phone-notch {
+        width: 2.75rem;
+        height: 0.25rem;
+        border-radius: 999px;
+        background: #0c1f1a;
+      }
+
+      .phone-app-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .phone-store-id {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+      }
+
+      .phone-avatar {
+        width: 1.875rem;
+        height: 1.875rem;
+        border-radius: 999px;
+        background: #064e3b;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .phone-store-meta {
+        min-width: 0;
+      }
+
+      .phone-store-name {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: #07221b;
+        line-height: 1.15;
+      }
+
+      .phone-store-tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #435a53;
+        line-height: 1.15;
+      }
+
+      .phone-recap-chip {
+        padding: 0.25rem 0.5625rem;
+        border-radius: 999px;
+        background: #e6f4ef;
+        color: #065f46;
+        font-size: 0.75rem;
+        font-weight: 800;
+        line-height: 1.15;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .phone-balance-block {
+        display: grid;
+        gap: 0.25rem;
+      }
+
+      .phone-balance-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #435a53;
+      }
+
+      .phone-kantong-pill {
+        padding: 0.125rem 0.4375rem;
+        border-radius: 999px;
+        background: #e6f0ec;
+        color: #065f46;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .phone-balance-num {
+        font-size: 1.4375rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: #07221b;
+      }
+
+      .phone-pulse-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 0.5rem;
+        padding: 0.3125rem 0.5625rem;
+        border-radius: 0.625rem;
+        background: #e6f0ec;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #435a53;
+      }
+
+      .phone-pulse-strip strong {
+        color: #065f46;
+        font-weight: 800;
+      }
+
+      .phone-actions-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.375rem;
+        padding: 0.125rem 0;
+      }
+
+      .phone-action-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        text-align: center;
+      }
+
+      .phone-action-circle {
+        width: 2.125rem;
+        height: 2.125rem;
+        border-radius: 999px;
+        background: #e6f0ec;
+        color: #065f46;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .phone-action-circle.is-mint {
+        background: #6ee7b7;
+        color: #052e24;
+      }
+
+      .phone-action-circle svg {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      .phone-action-label {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #07221b;
+        line-height: 1.1;
+      }
+
+      .phone-wallets-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.375rem;
+      }
+
+      .phone-wallet-mini {
+        background: #ffffff;
+        border: 1px solid rgba(7, 34, 27, 0.08);
+        border-radius: 0.75rem;
+        padding: 0.4375rem 0.5rem;
+        display: grid;
+        gap: 0.125rem;
+        min-width: 0;
+      }
+
+      .phone-wallet-type {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #435a53;
+        line-height: 1.15;
+      }
+
+      .phone-wallet-val {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: #07221b;
+        line-height: 1.2;
+      }
+
+      .phone-activity-card {
+        background: #ffffff;
+        border: 1px solid rgba(7, 34, 27, 0.08);
+        border-radius: 0.875rem;
+        overflow: hidden;
+      }
+
+      .phone-activity-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.4375rem 0.625rem;
+        border-bottom: 1px solid rgba(7, 34, 27, 0.06);
+      }
+
+      .phone-activity-row:last-child {
+        border-bottom: 0;
+      }
+
+      .phone-activity-left {
+        min-width: 0;
+      }
+
+      .phone-activity-title {
+        display: flex;
+        align-items: center;
+        gap: 0.3125rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #07221b;
+        line-height: 1.2;
+      }
+
+      .phone-dp-tag {
+        padding: 0.0625rem 0.3125rem;
+        border-radius: 0.3125rem;
+        background: #fef3c7;
+        color: #78350f;
+        font-size: 0.75rem;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .phone-activity-sub {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #435a53;
+        line-height: 1.2;
+      }
+
+      .phone-activity-amt {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #065f46;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Floating 4-Tab Pill Capsule + Mint PundiAssist Dock */
+      .phone-dock-row {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding-top: 0.125rem;
+      }
+
+      .phone-nav-capsule {
+        flex: 1;
+        min-width: 0;
+        background: #ffffff;
+        border: 1px solid rgba(7, 34, 27, 0.1);
+        border-radius: 999px;
+        padding: 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem;
+        box-shadow: 0 6px 16px -6px rgba(7, 34, 27, 0.16);
+      }
+
+      .phone-nav-active {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3125rem;
+        padding: 0.375rem 0.625rem;
+        border-radius: 999px;
+        background: #064e3b;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .phone-nav-active svg,
+      .phone-nav-icon svg {
+        width: 0.9375rem;
+        height: 0.9375rem;
+      }
+
+      .phone-nav-icon {
+        position: relative;
+        width: 1.875rem;
+        height: 1.875rem;
+        border-radius: 999px;
+        color: #435a53;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .phone-nav-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-width: 0.9375rem;
+        height: 0.9375rem;
+        padding: 0 0.2rem;
+        border-radius: 999px;
+        background: #f59e0b;
+        color: #451a03;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .phone-assist-orb {
+        width: 2.375rem;
+        height: 2.375rem;
+        border-radius: 999px;
+        background: #6ee7b7;
+        color: #052e24;
+        border: 1px solid rgba(5, 46, 36, 0.14);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px -6px rgba(5, 46, 36, 0.28);
+      }
+
+      .phone-assist-orb svg {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      /* Flanking Hero Spotlight Cards */
+      .stage-card {
+        background: var(--hero-card-bg);
+        border: 1px solid var(--hero-card-border);
+        border-radius: 1.375rem;
+        padding: 1.125rem 1.25rem;
+        display: grid;
+        gap: 0.75rem;
+        align-content: start;
+        min-width: 0;
+        color: var(--hero-ink);
+      }
+
+      .stage-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .stage-icon-orb {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 999px;
+        background: #6ee7b7;
+        color: #052e24;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .stage-icon-orb svg {
+        width: 1.375rem;
+        height: 1.375rem;
+      }
+
+      .stage-icon-shield {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.75rem;
+        background: var(--hero-card-inner);
+        border: 1px solid rgba(110, 231, 183, 0.28);
+        color: #6ee7b7;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .stage-icon-shield svg {
+        width: 1.375rem;
+        height: 1.375rem;
+      }
+
+      .stage-card-title {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        color: #f0fdf9;
+      }
+
+      .stage-card-sub {
+        margin: 0.125rem 0 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #c4dcd4;
+        line-height: 1.3;
+      }
+
+      .stage-voice-bubble {
+        background: #06241c;
+        border: 1px solid rgba(110, 231, 183, 0.14);
+        border-radius: 0.875rem;
+        padding: 0.75rem 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .stage-wave-bars {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.1875rem;
+        flex-shrink: 0;
+      }
+
+      .stage-wave-bars span {
+        width: 0.1875rem;
+        border-radius: 999px;
+        background: #6ee7b7;
+      }
+
+      .stage-voice-quote {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: #f0fdf9;
+        line-height: 1.35;
+      }
+
+      .stage-result-box {
+        background: var(--hero-card-inner);
+        border: 1px solid rgba(110, 231, 183, 0.14);
+        border-radius: 0.875rem;
+        padding: 0.75rem 0.875rem;
+        display: grid;
+        gap: 0.4375rem;
+      }
+
+      .stage-result-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: #6ee7b7;
+      }
+
+      .stage-kv-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: #c7dfd7;
+      }
+
+      .stage-kv-row strong {
+        color: #f0fdf9;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .stage-kv-row strong.is-accent {
+        color: #6ee7b7;
+      }
+
+      .stage-profit-panel {
+        background: #06241c;
+        border: 1px solid rgba(110, 231, 183, 0.14);
+        border-radius: 0.875rem;
+        padding: 0.75rem 0.875rem;
+        display: grid;
+        gap: 0.1875rem;
+      }
+
+      .stage-profit-label {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: #b6ccc4;
+      }
+
+      .stage-profit-value {
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: #6ee7b7;
+      }
+
+      .stage-wa-chip {
+        padding: 0.125rem 0.5rem;
+        border-radius: 0.375rem;
+        background: #06241c;
+        color: #6ee7b7;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .stage-footnote {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: #c4dcd4;
+      }
+
+      .stage-privacy-line {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4375rem;
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #6ee7b7;
+      }
+
+      .stage-privacy-line svg {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+      }
+
+      /* Band 2: Interactive Engine A Sandbox Layout */
+      .sandbox-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
-        align-items: stretch;
+        align-items: start;
+      }
+
+      .sandbox-side-stack {
+        display: grid;
+        gap: 1.25rem;
+        min-width: 0;
       }
 
       .bento-card {
@@ -602,9 +1321,9 @@
         min-width: 0;
       }
 
-      .bento-card h2 {
+      .bento-card h3 {
         margin: 0;
-        font-size: clamp(1.2rem, 1.8vw, 1.375rem);
+        font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
         font-weight: 800;
         line-height: 1.25;
         letter-spacing: -0.02em;
@@ -632,7 +1351,7 @@
       }
 
       [data-theme='dark'] .bento-card-sandbox {
-        background: var(--surface-card);
+        background: var(--surface);
       }
 
       .bento-card-amber {
@@ -645,7 +1364,7 @@
         border: 1px solid rgba(253, 230, 138, 0.22);
       }
 
-      .bento-card-amber h2 {
+      .bento-card-amber h3 {
         color: var(--amber-ink);
       }
 
@@ -1031,7 +1750,7 @@
         color: #b6ccc4;
       }
 
-      /* Band 2: Engine B 2-side comparison + 3 proof cards */
+      /* Band 3: Engine B 2-side comparison + 3 proof cards */
       .compare-shell {
         background: var(--surface-card);
         border: 1px solid var(--border);
@@ -1180,7 +1899,7 @@
         justify-content: center;
       }
 
-      /* Band 3: Engine C 4-business tablist */
+      /* Band 4: Engine C 4-business tablist */
       .biz-tablist {
         display: flex;
         flex-wrap: wrap;
@@ -1253,7 +1972,7 @@
         background: var(--surface);
       }
 
-      /* Band 4: PundiAssist dark emerald spotlight */
+      /* Band 5: PundiAssist dark emerald spotlight */
       .assist-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -1368,7 +2087,7 @@
         gap: 0.5rem;
       }
 
-      /* Band 5: 3 Security pillars */
+      /* Band 6: 3 Security pillars */
       .pillars-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -1408,7 +2127,7 @@
         color: var(--text-muted);
       }
 
-      /* Band 6: 32px Rounded Mint Manifesto Card */
+      /* Band 7: 32px Rounded Mint Manifesto Card */
       .manifesto-card {
         background: var(--manifesto-bg);
         color: var(--manifesto-ink);
@@ -1447,7 +2166,7 @@
         border: 1px solid rgba(110, 231, 183, 0.25);
       }
 
-      /* Band 7: Pricing */
+      /* Band 8: Pricing */
       .trial-banner {
         background: var(--surface-tint);
         border: 1.5px solid var(--accent-text);
@@ -1559,7 +2278,7 @@
         color: var(--text-muted);
       }
 
-      /* Band 8: Bridge + QR + 5 FAQ */
+      /* Band 9: Bridge + QR + 5 FAQ */
       .bridge-card {
         background: var(--surface);
         border: 1px solid var(--border);
@@ -1790,11 +2509,12 @@
       }
 
       @media (min-width: 680px) {
-        .bento-grid {
+        .hero-stage {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: stretch;
         }
 
-        .bento-card-sandbox {
+        .hero-phone-wrap {
           grid-column: 1 / -1;
           order: -1;
         }
@@ -1834,20 +2554,172 @@
           display: none;
         }
 
+        .sandbox-layout {
+          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+        }
+
         .biz-panel,
         .assist-grid {
           grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
         }
       }
 
-      @media (min-width: 1024px) {
-        .bento-grid {
-          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+      @media (min-width: 1080px) {
+        .band-hero {
+          min-height: calc(100svh - 3.75rem);
+          padding: clamp(0.75rem, 1.8vh, 1.75rem) 0 clamp(1rem, 2.2vh, 2rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
         }
 
-        .bento-card-sandbox {
+        h1 {
+          font-size: clamp(2.5rem, min(3.7vw, 5.6vh), 3.45rem);
+        }
+
+        .hero-inner {
+          gap: clamp(0.9375rem, 2vh, 1.75rem);
+        }
+
+        .hero-stage {
+          grid-template-columns: minmax(0, 1fr) minmax(17.75rem, 19.75rem) minmax(0, 1fr);
+          gap: clamp(1rem, 2vw, 1.75rem);
+          align-items: center;
+        }
+
+        .hero-phone-wrap {
           grid-column: auto;
           order: 0;
+        }
+
+        .hero-phone-bezel {
+          max-width: 19.75rem;
+        }
+      }
+
+      /* Keep the full Hero unclipped on 768px and 800px laptop viewports */
+      @media (min-width: 1080px) and (max-height: 820px) {
+        .band-hero {
+          padding: 0.625rem 0 0.875rem;
+        }
+
+        .hero-inner {
+          gap: 0.875rem;
+        }
+
+        h1 {
+          margin-bottom: 0.4375rem;
+          font-size: clamp(2.45rem, min(3.55vw, 5.5vh), 3.1rem);
+        }
+
+        .hero-sub {
+          margin-bottom: 0.8125rem;
+          font-size: 0.9375rem;
+        }
+
+        .hero-cta-btn {
+          min-height: 2.875rem;
+          padding: 0.625rem 1.75rem;
+          font-size: 1rem;
+        }
+
+        .hero-phone-screen {
+          padding: 0.4375rem 0.6875rem 0.5rem;
+          gap: 0.375rem;
+        }
+
+        .phone-balance-num {
+          font-size: 1.3125rem;
+        }
+
+        .phone-action-circle {
+          width: 1.9375rem;
+          height: 1.9375rem;
+        }
+
+        .phone-activity-row {
+          padding: 0.3125rem 0.5625rem;
+        }
+
+        .stage-card {
+          padding: 0.9375rem 1.0625rem;
+          gap: 0.625rem;
+        }
+      }
+
+      /* Fit full phone showcase inside short 1366x640 Chrome laptop windows with bookmarks bar */
+      @media (min-width: 1080px) and (max-height: 690px) {
+        .topbar-inner {
+          min-height: 3.375rem;
+          padding: 0.25rem 0;
+        }
+
+        .band-hero {
+          min-height: calc(100svh - 3.375rem);
+          padding: 0.375rem 0 0.5rem;
+        }
+
+        .hero-inner {
+          gap: 0.5625rem;
+        }
+
+        h1 {
+          margin-bottom: 0.3125rem;
+          font-size: clamp(2.05rem, 5.2vh, 2.5rem);
+        }
+
+        .hero-sub {
+          margin-bottom: 0.5625rem;
+          font-size: 0.875rem;
+          line-height: 1.4;
+        }
+
+        .hero-cta-wrap {
+          gap: 0.375rem;
+        }
+
+        .hero-cta-btn {
+          min-height: 2.75rem;
+          padding: 0.5rem 1.5rem;
+          font-size: 0.9375rem;
+        }
+
+        .hero-phone-bezel {
+          padding: 0.375rem;
+          border-radius: 1.875rem;
+        }
+
+        .hero-phone-screen {
+          padding: 0.375rem 0.625rem 0.4375rem;
+          gap: 0.25rem;
+          border-radius: 1.5rem;
+        }
+
+        .phone-balance-num {
+          font-size: 1.25rem;
+        }
+
+        .phone-action-circle {
+          width: 1.75rem;
+          height: 1.75rem;
+        }
+
+        .phone-wallet-mini {
+          padding: 0.3125rem 0.4375rem;
+        }
+
+        .phone-activity-row {
+          padding: 0.25rem 0.5rem;
+        }
+
+        .phone-assist-orb {
+          width: 2.125rem;
+          height: 2.125rem;
+        }
+
+        .stage-card {
+          padding: 0.75rem 0.9375rem;
+          gap: 0.5rem;
         }
       }
 
@@ -1926,13 +2798,13 @@
               </svg>
               <span class="theme-toggle-label">Gelap</span>
             </button>
-            <button type="button" class="btn btn-primary btn-compact js-open-start">
+            <button type="button" class="btn btn-header-cta btn-compact js-open-start">
               Coba Gratis 7 Hari
             </button>
           </div>
 
           <div class="header-mobile-actions">
-            <button type="button" class="btn btn-primary btn-compact js-open-start">
+            <button type="button" class="btn btn-header-cta btn-compact js-open-start">
               Coba Gratis
             </button>
             <button
@@ -1987,14 +2859,16 @@
       </div>
 
       <div class="mobile-drawer-body">
-        <ul class="drawer-nav-list">
-          <li><a href="#cara-kerja">Cara Kerja</a></li>
-          <li><a href="#jenis-usaha">Jenis Usaha</a></li>
-          <li><a href="#keamanan">Keamanan</a></li>
-          <li><a href="#harga">Harga</a></li>
-          <li><a href="./aktifkan.html">Aktivasi Pro</a></li>
-          <li><a href="./privasi.html">Kebijakan Privasi</a></li>
-        </ul>
+        <nav aria-label="Navigasi seluler">
+          <ul class="drawer-nav-list">
+            <li><a href="#cara-kerja">Cara Kerja</a></li>
+            <li><a href="#jenis-usaha">Jenis Usaha</a></li>
+            <li><a href="#keamanan">Keamanan</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="./aktifkan.html">Aktivasi Pro</a></li>
+            <li><a href="./privasi.html">Kebijakan Privasi</a></li>
+          </ul>
+        </nav>
 
         <div class="drawer-theme-row">
           <span>Tampilan Layar</span>
@@ -2025,59 +2899,325 @@
     </div>
 
     <main id="konten-utama">
-      <!-- Band 1: Hero + 3-card Bento including Engine A -->
+      <!-- Band 1: Full-Viewport Deep Emerald Monumental Hero Showcase -->
       <section id="atas" class="band-hero">
         <div class="container">
-          <div class="hero-header">
-            <h1>Biar duit toko nggak numpang lewat doang.</h1>
-            <p class="hero-sub">
-              Kadang toko kelihatan ramai, tapi pas sore bingung untungnya lari ke mana. Pakai Pundia, uang laci, rekening, stok, sampai cicilan/tempo langsung rapi dari HP tanpa internet. Mau catat? Tinggal ketik atau ngomong aja.
-            </p>
-            <div class="hero-cta-wrap">
-              <button type="button" class="btn btn-primary hero-cta-btn js-open-start">
-                Coba Gratis Tanpa Risiko
-              </button>
-              <p class="hero-os-caption">
-                Gratis 7 hari tanpa kartu kredit &amp; tanpa potongan otomatis. Siap dipakai di Android sekarang, iPhone &amp; Windows lagi kami siapkan.
+          <div class="hero-inner">
+            <div class="hero-header">
+              <h1>Biar duit toko nggak numpang lewat doang.</h1>
+              <p class="hero-sub">
+                Toko ramai, tapi pas sore bingung untungnya lari ke mana? Rapikan uang laci, rekening, stok barang, dan cicilan/tempo dari HP tanpa internet.
               </p>
+              <div class="hero-cta-wrap">
+                <button type="button" class="btn hero-cta-btn js-open-start">
+                  Coba Gratis Tanpa Risiko
+                </button>
+                <p class="hero-os-caption">
+                  Gratis 7 hari tanpa kartu kredit &amp; tanpa potongan otomatis. Android siap dipakai, iPhone &amp; Windows lagi kami siapkan.
+                </p>
+              </div>
+            </div>
+
+            <div class="hero-stage">
+              <!-- Left Flanking Card: PundiAssist Voice Capture -->
+              <article class="stage-card stage-card-left">
+                <div class="stage-card-head">
+                  <div class="stage-icon-orb" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M 6 6.5 A 3.5 3.5 0 0 1 13 6.5 V 10.5 A 3.5 3.5 0 0 1 6 10.5 Z M 9.5 6.35 L 11.15 8.5 L 9.5 10.65 L 7.85 8.5 Z"
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                      ></path>
+                      <path
+                        d="M 4 10.75 A 5.5 5.5 0 0 0 15 10.75 M 9.5 16.25 V 19.75 M 6.5 19.75 H 12.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                      <path
+                        d="M 18.25 3.25 V 8.25 M 15.75 5.75 H 20.75"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="stage-card-title">PundiAssist Suara</h2>
+                    <p class="stage-card-sub">Tekan &amp; tahan kayak Voice Note WA</p>
+                  </div>
+                </div>
+
+                <div class="stage-voice-bubble">
+                  <div class="stage-wave-bars" aria-hidden="true">
+                    <span style="height: 0.5rem;"></span>
+                    <span style="height: 1.0625rem;"></span>
+                    <span style="height: 1.375rem;"></span>
+                    <span style="height: 0.875rem;"></span>
+                    <span style="height: 0.625rem;"></span>
+                  </div>
+                  <p class="stage-voice-quote">&ldquo;Jual 5 Kopi Susu masuk tunai&rdquo;</p>
+                </div>
+
+                <div class="stage-result-box tnum">
+                  <div class="stage-result-head">
+                    <span>Langsung Siap Simpan</span>
+                    <span>Contoh</span>
+                  </div>
+                  <div class="stage-kv-row">
+                    <span>Masuk TUNAI (Laci)</span>
+                    <strong class="is-accent">+Rp 75.000</strong>
+                  </div>
+                  <div class="stage-kv-row">
+                    <span>Stok Kopi Susu</span>
+                    <strong>-5 cup</strong>
+                  </div>
+                </div>
+
+                <p class="stage-footnote">
+                  Tangan lagi sibuk layanin pembeli? Cukup ngomong santai, transaksi langsung masuk rapi tanpa internet.
+                </p>
+              </article>
+
+              <!-- Centerpiece: Static Ultra-Sharp Pundia 3.0 Phone Showcase -->
+              <div class="hero-phone-wrap">
+                <div
+                  class="hero-phone-bezel"
+                  role="img"
+                  aria-label="Pratinjau tampilan Beranda aplikasi Pundia 3.0 yang menampilkan Total Saldo Kas Rp 6.600.000, tombol aksi cepat Jual, Kulakan, Biaya, tiga kantong saldo Tunai, Bank, E-Wallet, daftar aktivitas terbaru, serta navigasi bawah kapsul dan tombol suara PundiAssist"
+                >
+                  <div class="hero-phone-screen" aria-hidden="true">
+                    <div class="phone-statusbar tnum">
+                      <span>09:41</span>
+                      <span class="phone-notch"></span>
+                      <span>Tanpa Sinyal</span>
+                    </div>
+
+                    <div class="phone-app-header">
+                      <div class="phone-store-id">
+                        <span class="phone-avatar">TB</span>
+                        <div class="phone-store-meta">
+                          <div class="phone-store-name">Toko Berkah</div>
+                          <div class="phone-store-tag">Contoh tampilan</div>
+                        </div>
+                      </div>
+                      <span class="phone-recap-chip">Tutup Toko</span>
+                    </div>
+
+                    <div class="phone-balance-block">
+                      <div class="phone-balance-top">
+                        <span>Total Saldo Kas</span>
+                        <span class="phone-kantong-pill">3 Kantong</span>
+                      </div>
+                      <div class="phone-balance-num tnum">Rp 6.600.000</div>
+                      <div class="phone-pulse-strip tnum">
+                        <span>Hari Ini</span>
+                        <span>Omzet 1,45 Jt</span>
+                        <strong>Untung +320 rb</strong>
+                      </div>
+                    </div>
+
+                    <div class="phone-actions-row">
+                      <div class="phone-action-item">
+                        <span class="phone-action-circle is-mint">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <path d="M3 6h18"></path>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                          </svg>
+                        </span>
+                        <span class="phone-action-label">Jual</span>
+                      </div>
+                      <div class="phone-action-item">
+                        <span class="phone-action-circle">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 16h6"></path>
+                            <path d="M19 13v6"></path>
+                            <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path>
+                            <path d="M3.29 7L12 12l8.71-5"></path>
+                            <path d="M12 22V12"></path>
+                          </svg>
+                        </span>
+                        <span class="phone-action-label">Kulakan</span>
+                      </div>
+                      <div class="phone-action-item">
+                        <span class="phone-action-circle">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"></path>
+                            <path d="M8 7h8"></path>
+                            <path d="M8 11h8"></path>
+                            <path d="M8 15h5"></path>
+                          </svg>
+                        </span>
+                        <span class="phone-action-label">Biaya</span>
+                      </div>
+                      <div class="phone-action-item">
+                        <span class="phone-action-circle">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                          </svg>
+                        </span>
+                        <span class="phone-action-label">Lainnya</span>
+                      </div>
+                    </div>
+
+                    <div class="phone-wallets-row tnum">
+                      <div class="phone-wallet-mini">
+                        <span class="phone-wallet-type">TUNAI</span>
+                        <span class="phone-wallet-val">1,25 Jt</span>
+                      </div>
+                      <div class="phone-wallet-mini">
+                        <span class="phone-wallet-type">BANK</span>
+                        <span class="phone-wallet-val">4,50 Jt</span>
+                      </div>
+                      <div class="phone-wallet-mini">
+                        <span class="phone-wallet-type">E-WALLET</span>
+                        <span class="phone-wallet-val">850 rb</span>
+                      </div>
+                    </div>
+
+                    <div class="phone-activity-card tnum">
+                      <div class="phone-activity-row">
+                        <div class="phone-activity-left">
+                          <div class="phone-activity-title">
+                            <span>Jual &middot; Bu Sari</span>
+                            <span class="phone-dp-tag">DP</span>
+                          </div>
+                          <div class="phone-activity-sub">3 Beras 5kg &middot; BANK</div>
+                        </div>
+                        <span class="phone-activity-amt">+Rp 100.000</span>
+                      </div>
+                      <div class="phone-activity-row">
+                        <div class="phone-activity-left">
+                          <div class="phone-activity-title">
+                            <span>Jual &middot; Kopi Susu</span>
+                          </div>
+                          <div class="phone-activity-sub">5 cup &middot; TUNAI</div>
+                        </div>
+                        <span class="phone-activity-amt">+Rp 75.000</span>
+                      </div>
+                    </div>
+
+                    <div class="phone-dock-row">
+                      <div class="phone-nav-capsule">
+                        <span class="phone-nav-active">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                          </svg>
+                          <span>Beranda</span>
+                        </span>
+                        <span class="phone-nav-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"></path>
+                            <path d="M8 8h8"></path>
+                            <path d="M8 12h6"></path>
+                          </svg>
+                          <span class="phone-nav-badge tnum">2</span>
+                        </span>
+                        <span class="phone-nav-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7h18"></path>
+                            <path d="M5 7v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7"></path>
+                            <path d="M9 12h6"></path>
+                            <path d="M4 4h16v3H4z"></path>
+                          </svg>
+                        </span>
+                        <span class="phone-nav-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 20V10"></path>
+                            <path d="M12 20V4"></path>
+                            <path d="M6 20v-6"></path>
+                          </svg>
+                        </span>
+                      </div>
+
+                      <div class="phone-assist-orb">
+                        <svg viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M 6 6.5 A 3.5 3.5 0 0 1 13 6.5 V 10.5 A 3.5 3.5 0 0 1 6 10.5 Z M 9.5 6.35 L 11.15 8.5 L 9.5 10.65 L 7.85 8.5 Z"
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                          ></path>
+                          <path
+                            d="M 4 10.75 A 5.5 5.5 0 0 0 15 10.75 M 9.5 16.25 V 19.75 M 6.5 19.75 H 12.5"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          ></path>
+                          <path
+                            d="M 18.25 3.25 V 8.25 M 15.75 5.75 H 20.75"
+                            stroke="currentColor"
+                            stroke-width="2.1"
+                            stroke-linecap="round"
+                          ></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Flanking Card: Net Profit & Modal-Free WhatsApp Receipt -->
+              <article class="stage-card stage-card-right">
+                <div class="stage-card-head">
+                  <div class="stage-icon-shield" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+                      <path d="M9.5 12.5l2 2 3.5-4"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="stage-card-title">Untung Bersih &amp; Nota WA</h2>
+                    <p class="stage-card-sub">Modal aman, cuma kamu yang tahu</p>
+                  </div>
+                </div>
+
+                <div class="stage-profit-panel tnum">
+                  <span class="stage-profit-label">Untung Bersih Hari Ini (Contoh)</span>
+                  <strong class="stage-profit-value">+Rp 320.000</strong>
+                  <span class="stage-footnote">Uang Pribadi dipisah, laporan tetap bersih</span>
+                </div>
+
+                <div class="stage-result-box tnum">
+                  <div class="stage-result-head">
+                    <span>Nota WA ke Pembeli</span>
+                    <span class="stage-wa-chip">LUNAS</span>
+                  </div>
+                  <div class="stage-kv-row">
+                    <span>2x Beras 5kg (Bu Rina)</span>
+                    <strong>Rp 144.000</strong>
+                  </div>
+                  <p class="stage-privacy-line">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+                    <span>Harga modal &amp; ongkir toko otomatis hilang di nota pembeli</span>
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div class="bento-grid">
-            <!-- Left Bento Card: Multi-Kantong & Laba Bersih -->
-            <article class="bento-card bento-card-emerald">
-              <span class="status-label status-label-emerald">Contoh Hitungan</span>
-              <h2>Uang Laci &amp; Rekening Nggak Campur Aduk</h2>
-              <div class="wallet-sim-list">
-                <div class="wallet-sim-row">
-                  <span>TUNAI (Laci Kasir)</span>
-                  <strong id="simWalletCash" class="tnum">Rp 1.250.000</strong>
-                </div>
-                <div class="wallet-sim-row">
-                  <span>BANK (Rekening Toko)</span>
-                  <strong id="simWalletBank" class="tnum">Rp 4.500.000</strong>
-                </div>
-                <div class="wallet-sim-row">
-                  <span>E-WALLET (QRIS / Dompet)</span>
-                  <strong id="simWalletEwallet" class="tnum">Rp 850.000</strong>
-                </div>
-              </div>
-              <div class="profit-split-grid">
-                <div class="profit-box">
-                  <span>Untung Bersih Toko</span>
-                  <strong id="simNetProfit" class="tnum">Rp 320.000</strong>
-                </div>
-                <div class="profit-box">
-                  <span>Uang Pribadi Diambil</span>
-                  <strong id="simPriveTotal" class="tnum is-prive">Rp 0</strong>
-                </div>
-              </div>
-              <p class="muted-copy">
-                Ambil uang di laci buat belanja rumah? Catat aja di Uang Pribadi. Saldo laci tetap berkurang, tapi hitungan untung tokomu tetap bersih.
-              </p>
-            </article>
+      <!-- Band 2: Interactive Engine A Live Sandbox & Multi-Kantong Ledger -->
+      <section id="coba-catat" class="band band-card-surface">
+        <div class="container">
+          <div class="section-head">
+            <h2>Coba langsung catat transaksi di sini</h2>
+            <p class="section-sub">
+              Ketik santai seperti kamu lagi ngomong di toko, atau pilih contoh di bawah. Lihat langsung efeknya ke uang laci, rekening, untung bersih, dan Nota WA.
+            </p>
+          </div>
 
-            <!-- Center Bento Card: Engine A Live Sandbox -->
+          <div class="sandbox-layout">
+            <!-- Interactive Engine A Sandbox -->
             <article class="bento-card bento-card-sandbox" aria-labelledby="engineATitle">
               <div class="sandbox-head">
                 <span class="status-label status-label-sandbox">Coba Sendiri (Data Contoh)</span>
@@ -2085,7 +3225,7 @@
                   Ulangi Contoh
                 </button>
               </div>
-              <h2 id="engineATitle">Tes Catat Transaksi di Sini</h2>
+              <h3 id="engineATitle">Tes Catat Transaksi di Sini</h3>
 
               <form id="sandboxForm" class="sandbox-form" novalidate>
                 <label class="sandbox-label" for="sandboxInput">
@@ -2150,20 +3290,54 @@
               </button>
             </article>
 
-            <!-- Right Bento Card: Offline & Google Drive -->
-            <article class="bento-card bento-card-amber">
-              <span class="status-label status-label-amber">Tanpa Sinyal Tetap Jalan</span>
-              <h2>Internet Mati? Toko Tetap Bisa Jalan</h2>
-              <ul class="offline-points">
-                <li>Semua catatan disimpan langsung di HP kamu, jadi buka-tutup nota tetap kencang walau sinyal lagi jelek.</li>
-                <li>Kalau mau pindah HP, tinggal cadangkan ke folder khusus di Google Drive pribadimu. Aman, nggak nyampur sama foto atau file lain.</li>
-              </ul>
-            </article>
+            <!-- Live Multi-Kantong Balance & Offline Guarantee -->
+            <div class="sandbox-side-stack">
+              <article class="bento-card bento-card-emerald">
+                <span class="status-label status-label-emerald">Contoh Hitungan Berjalan</span>
+                <h3>Uang Laci &amp; Rekening Nggak Campur Aduk</h3>
+                <div class="wallet-sim-list">
+                  <div class="wallet-sim-row">
+                    <span>TUNAI (Laci Kasir)</span>
+                    <strong id="simWalletCash" class="tnum">Rp 1.250.000</strong>
+                  </div>
+                  <div class="wallet-sim-row">
+                    <span>BANK (Rekening Toko)</span>
+                    <strong id="simWalletBank" class="tnum">Rp 4.500.000</strong>
+                  </div>
+                  <div class="wallet-sim-row">
+                    <span>E-WALLET (QRIS / Dompet)</span>
+                    <strong id="simWalletEwallet" class="tnum">Rp 850.000</strong>
+                  </div>
+                </div>
+                <div class="profit-split-grid">
+                  <div class="profit-box">
+                    <span>Untung Bersih Toko</span>
+                    <strong id="simNetProfit" class="tnum">Rp 320.000</strong>
+                  </div>
+                  <div class="profit-box">
+                    <span>Uang Pribadi Diambil</span>
+                    <strong id="simPriveTotal" class="tnum is-prive">Rp 0</strong>
+                  </div>
+                </div>
+                <p class="muted-copy">
+                  Ambil uang di laci buat belanja rumah? Catat aja di Uang Pribadi. Saldo laci tetap berkurang, tapi hitungan untung tokomu tetap bersih.
+                </p>
+              </article>
+
+              <article class="bento-card bento-card-amber">
+                <span class="status-label status-label-amber">Tanpa Sinyal Tetap Jalan</span>
+                <h3>Internet Mati? Toko Tetap Bisa Jalan</h3>
+                <ul class="offline-points">
+                  <li>Semua catatan disimpan langsung di HP kamu, jadi buka-tutup nota tetap kencang walau sinyal lagi jelek.</li>
+                  <li>Kalau mau pindah HP, tinggal cadangkan ke folder khusus di Google Drive pribadimu. Aman, nggak nyampur sama foto atau file lain.</li>
+                </ul>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Band 2: Transparency & Engine B -->
+      <!-- Band 3: Transparency & Engine B -->
       <section id="cara-kerja" class="band band-surface">
         <div class="container">
           <div class="section-head">
@@ -2275,7 +3449,7 @@
         </div>
       </section>
 
-      <!-- Band 3: Engine C 4 Business Types -->
+      <!-- Band 4: Engine C 4 Business Types -->
       <section id="jenis-usaha" class="band band-card-surface">
         <div class="container">
           <div class="section-head">
@@ -2323,7 +3497,7 @@
         </div>
       </section>
 
-      <!-- Band 4: PundiAssist Spotlight -->
+      <!-- Band 5: PundiAssist Spotlight -->
       <section id="pundiassist" class="band band-emerald">
         <div class="container">
           <div class="assist-grid">
@@ -2411,7 +3585,7 @@
         </div>
       </section>
 
-      <!-- Band 5: Security Pillars -->
+      <!-- Band 6: Security Pillars -->
       <section id="keamanan" class="band band-surface">
         <div class="container">
           <div class="section-head">
@@ -2458,7 +3632,7 @@
         </div>
       </section>
 
-      <!-- Band 6: 32px Rounded Mint Manifesto Card -->
+      <!-- Band 7: 32px Rounded Mint Manifesto Card -->
       <section class="band band-surface" aria-labelledby="manifestoTitle">
         <div class="container">
           <div class="manifesto-card">
@@ -2481,7 +3655,7 @@
         </div>
       </section>
 
-      <!-- Band 7: Pricing -->
+      <!-- Band 8: Pricing -->
       <section id="harga" class="band band-surface">
         <div class="container">
           <div class="section-head">
@@ -2561,7 +3735,7 @@
         </div>
       </section>
 
-      <!-- Band 8: Bridge + Engine E Local QR + 5 FAQ -->
+      <!-- Band 9: Bridge + Engine E Local QR + 5 FAQ -->
       <section id="unduh" class="band band-warm">
         <div class="container">
           <div class="section-head">
@@ -2796,30 +3970,45 @@
           }
         };
 
-        // 1. Adaptive header scroll state
+        // 1. Adaptive header scroll state: stays Deep Emerald over Hero, turns solid Light/Dark past Hero
         var siteHeader = document.getElementById('siteHeader');
+        var heroSection = document.getElementById('atas');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        function syncThemeColorMeta() {
+          if (!themeMeta) return;
+          var scrolled = siteHeader && siteHeader.classList.contains('is-scrolled');
+          if (!scrolled) {
+            themeMeta.setAttribute('content', '#06241C');
+            return;
+          }
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          themeMeta.setAttribute('content', isDark ? '#101D1A' : '#FFFFFF');
+        }
+
         function updateHeaderScroll() {
           if (!siteHeader) return;
-          if (window.scrollY > 24) {
-            siteHeader.classList.add('is-scrolled');
+          var passedHero = false;
+          if (heroSection) {
+            passedHero = heroSection.getBoundingClientRect().bottom <= siteHeader.offsetHeight;
           } else {
-            siteHeader.classList.remove('is-scrolled');
+            passedHero = window.scrollY > 24;
           }
+          siteHeader.classList.toggle('is-scrolled', passedHero);
+          syncThemeColorMeta();
         }
         window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+        window.addEventListener('resize', updateHeaderScroll, { passive: true });
         updateHeaderScroll();
 
         // 2. Theme toggle with [data-theme] rules + setAttribute/removeAttribute('hidden') on SVG
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
         var themeToggleDesktop = document.getElementById('themeToggle');
         var themeToggleMobile = document.getElementById('mobileThemeToggle');
 
         function applyTheme(theme, persist) {
           var isDark = theme === 'dark';
           document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-          if (themeMeta) {
-            themeMeta.setAttribute('content', isDark ? '#06241C' : '#6EE7B7');
-          }
+          syncThemeColorMeta();
           if (persist) {
             try {
               localStorage.setItem('pundia-web-theme', isDark ? 'dark' : 'light');
@@ -2858,16 +4047,35 @@
         if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', handleThemeToggle);
         if (themeToggleMobile) themeToggleMobile.addEventListener('click', handleThemeToggle);
 
-        // 3. Fullscreen Mobile Drawer
+        // 3. Fullscreen Mobile Drawer + Dialog Scroll Lock & Focus Trap Helper
         var mobileMenuBtn = document.getElementById('mobileMenuBtn');
         var mobileNavDrawer = document.getElementById('mobileNavDrawer');
         var drawerCloseBtn = document.getElementById('drawerCloseBtn');
         var drawerStartBtn = document.getElementById('drawerStartBtn');
 
+        function getFocusableIn(container) {
+          if (!container) return [];
+          var nodes = container.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
+          var visible = [];
+          for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if (el.hasAttribute('hidden') || el.offsetParent === null) continue;
+            visible.push(el);
+          }
+          return visible;
+        }
+
+        function syncBodyScrollLock() {
+          var drawerOpen = mobileNavDrawer && !mobileNavDrawer.hasAttribute('hidden');
+          var modalOpen = startModal && !startModal.hasAttribute('hidden');
+          document.body.style.overflow = drawerOpen || modalOpen ? 'hidden' : '';
+        }
+
         function openMobileDrawer() {
           if (!mobileNavDrawer || !mobileMenuBtn) return;
           mobileNavDrawer.removeAttribute('hidden');
           mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          syncBodyScrollLock();
           if (drawerCloseBtn) drawerCloseBtn.focus();
         }
 
@@ -2875,6 +4083,7 @@
           if (!mobileNavDrawer || !mobileMenuBtn) return;
           mobileNavDrawer.setAttribute('hidden', '');
           mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          syncBodyScrollLock();
           if (restoreFocus) {
             mobileMenuBtn.focus();
           }
@@ -2893,7 +4102,7 @@
           });
         }
         if (mobileNavDrawer) {
-          var drawerLinks = mobileNavDrawer.querySelectorAll('.drawer-nav-list a');
+          var drawerLinks = mobileNavDrawer.querySelectorAll('a[href]');
           for (var d = 0; d < drawerLinks.length; d++) {
             drawerLinks[d].addEventListener('click', function () {
               closeMobileDrawer(false);
@@ -2967,12 +4176,14 @@
           modalReturnFocusEl = triggerEl || document.activeElement;
           updateModalContent(bizKey || selectedModalBiz);
           startModal.removeAttribute('hidden');
+          syncBodyScrollLock();
           if (modalCloseBtn) modalCloseBtn.focus();
         }
 
         function closeStartModal() {
           if (!startModal) return;
           startModal.setAttribute('hidden', '');
+          syncBodyScrollLock();
           if (modalReturnFocusEl && typeof modalReturnFocusEl.focus === 'function') {
             modalReturnFocusEl.focus();
           }
@@ -3011,13 +4222,38 @@
         }
 
         document.addEventListener('keydown', function (ev) {
-          if (ev.key !== 'Escape') return;
+          var activeDialog = null;
           if (startModal && !startModal.hasAttribute('hidden')) {
-            closeStartModal();
+            activeDialog = startModal;
+          } else if (mobileNavDrawer && !mobileNavDrawer.hasAttribute('hidden')) {
+            activeDialog = mobileNavDrawer;
+          }
+
+          if (ev.key === 'Escape') {
+            if (activeDialog === startModal) {
+              closeStartModal();
+              return;
+            }
+            if (activeDialog === mobileNavDrawer) {
+              closeMobileDrawer(true);
+            }
             return;
           }
-          if (mobileNavDrawer && !mobileNavDrawer.hasAttribute('hidden')) {
-            closeMobileDrawer(true);
+
+          if (ev.key === 'Tab' && activeDialog) {
+            var focusables = getFocusableIn(activeDialog);
+            if (!focusables.length) return;
+            var firstEl = focusables[0];
+            var lastEl = focusables[focusables.length - 1];
+            if (ev.shiftKey) {
+              if (document.activeElement === firstEl || !activeDialog.contains(document.activeElement)) {
+                ev.preventDefault();
+                lastEl.focus();
+              }
+            } else if (document.activeElement === lastEl || !activeDialog.contains(document.activeElement)) {
+              ev.preventDefault();
+              firstEl.focus();
+            }
           }
         });
 
@@ -3426,7 +4662,7 @@
               profitDelta: -expAmt,
               receivableDelta: 0,
               stockNote: 'Tidak mengubah stok barang toko',
-              summaryNote: 'Keluar dari ' + wName + ' dan mengurangi Laba Bersih Toko sebesar ' + formatRupiah(expAmt) + '.',
+              summaryNote: 'Keluar dari ' + wName + ' dan mengurangi Untung Bersih Toko sebesar ' + formatRupiah(expAmt) + '.',
               waPreview:
                 'Ringkasan Kas Keluar (Internal Toko):\n' +
                 'Keterangan: ' + trimmed + '\n' +
@@ -3475,7 +4711,7 @@
           sandboxPanelWa.textContent = '';
 
           if (!result || !result.ok) {
-            var errTitle = document.createElement('h3');
+            var errTitle = document.createElement('h4');
             errTitle.className = 'sandbox-result-title';
             errTitle.textContent = result ? result.title : 'Siap mencoba simulasi';
             var errText = document.createElement('p');
@@ -3493,7 +4729,7 @@
 
           var head = document.createElement('div');
           head.className = 'sandbox-result-head';
-          var titleEl = document.createElement('h3');
+          var titleEl = document.createElement('h4');
           titleEl.className = 'sandbox-result-title';
           titleEl.textContent = result.title;
           var badgeEl = document.createElement('span');
@@ -3815,6 +5051,7 @@
         });
 
         var holdPointerActive = false;
+        var suppressHoldClickUntil = 0;
         if (assistOrbBtn) {
           assistOrbBtn.addEventListener('pointerdown', function (ev) {
             if (assistMode !== 'hold' || ev.button > 0) return;
@@ -3827,16 +5064,20 @@
             if (assistResultBody) assistResultBody.textContent = 'Lepaskan jari untuk meninjau hasil kartu konfirmasi 1-ketuk simpan.';
           });
 
-          assistOrbBtn.addEventListener('pointerup', function () {
+          window.addEventListener('pointerup', function () {
             if (assistMode === 'hold' && holdPointerActive) {
               holdPointerActive = false;
+              suppressHoldClickUntil = Date.now() + 450;
               stopVoiceRecording(true);
             }
           });
 
-          assistOrbBtn.addEventListener('pointercancel', function () {
-            holdPointerActive = false;
-            stopVoiceRecording(false);
+          window.addEventListener('pointercancel', function () {
+            if (holdPointerActive) {
+              holdPointerActive = false;
+              suppressHoldClickUntil = Date.now() + 450;
+              stopVoiceRecording(false);
+            }
           });
 
           assistOrbBtn.addEventListener('click', function () {
@@ -3845,7 +5086,9 @@
               if (assistResultBody) assistResultBody.textContent = ASSIST_SAMPLES.stock.body;
               return;
             }
-            // Keyboard / single-click toggle fallback in hold mode so non-mouse users never get stuck
+            // Ignore synthetic click emitted immediately after pointerup/touchEnd hold release
+            if (Date.now() < suppressHoldClickUntil) return;
+            // Keyboard Enter/Space toggle fallback in hold mode so non-mouse users never get stuck
             if (!holdPointerActive) {
               if (!isRecordingVoice) {
                 isRecordingVoice = true;
@@ -3853,7 +5096,7 @@
                 assistOrbBtn.setAttribute('aria-pressed', 'true');
                 if (assistActionTitle) assistActionTitle.textContent = 'Sedang Mendengarkan Suara...';
                 if (assistResultTitle) assistResultTitle.textContent = 'Mendengarkan ucapanmu...';
-                if (assistResultBody) assistResultBody.textContent = 'Tekan Enter/Space atau klik sekali lagi untuk selesai merekam.';
+                if (assistResultBody) assistResultBody.textContent = 'Tekan Enter/Space sekali lagi untuk selesai merekam.';
               } else {
                 stopVoiceRecording(true);
               }
