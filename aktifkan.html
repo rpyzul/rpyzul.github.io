@@ -475,7 +475,7 @@
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#konten-utama">Loncat ke halaman aktivasi</a>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
     <header class="topbar">
       <div class="topbar-inner">
@@ -568,18 +568,18 @@
 
         <div class="card-body">
           <section id="validView">
-            <h1>Lagi buka Pundia buat kamu...</h1>
+            <h1>Membuka Pundia...</h1>
             <p class="desc">
-              Kalau aplikasi Pundia belum otomatis kebuka dalam 2 detik, tinggal ketuk tombol hijau di bawah ini ya.
+              Tidak terbuka otomatis dalam 2 detik? Ketuk tombol di bawah.
             </p>
 
             <div class="code-box">
-              <div class="code-label">Kode Aktivasi Pro Kamu</div>
+              <div class="code-label">Kode Aktivasi Pro</div>
               <div id="codeText" class="code-value">-</div>
             </div>
 
             <a id="openAppBtn" href="#" class="btn btn-mint">
-              Buka Pundia &amp; Aktifkan Sekarang
+              Buka Pundia &amp; Aktifkan
             </a>
 
             <button id="copyCodeBtn" type="button" class="btn btn-recessed">
@@ -589,30 +589,28 @@
             <div id="copyFeedback" class="toast" role="status" aria-live="polite"></div>
 
             <div class="steps">
-              <strong>Kalau belum otomatis aktif, pakai cara cepat ini:</strong>
+              <strong>Cara manual:</strong>
               <ol>
-                <li>Ketuk tombol <strong>Salin Kode Aktivasi</strong> di atas.</li>
-                <li>Buka aplikasi <strong>Pundia</strong> di perangkatmu.</li>
-                <li>
-                  Ketuk ikon toko di pojok kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro</strong> atau <strong>Upgrade</strong>, tempel kodenya, lalu tekan <strong>Aktifkan</strong>.
-                </li>
+                <li>Salin kode aktivasi di atas.</li>
+                <li>Buka aplikasi <strong>Pundia</strong>.</li>
+                <li>Masuk ke <strong>Profil &amp; Akun</strong> &rarr; <strong>Kelola Pro / Upgrade</strong>, tempel kode, lalu tekan <strong>Aktifkan</strong>.</li>
               </ol>
             </div>
 
             <div class="back-row">
-              <a class="text-link" href="./index.html">Kembali ke Beranda Pundia</a>
+              <a class="text-link" href="./index.html">Kembali ke Beranda</a>
             </div>
           </section>
 
           <section id="invalidView" class="hidden">
-            <h1>Link aktivasinya belum lengkap</h1>
+            <h1>Link aktivasi belum lengkap</h1>
             <p class="desc">
-              Halaman ini dipakai buat ngaktifin Pundia Pro lewat link yang dikirim Admin di WhatsApp.
+              Gunakan link aktivasi resmi dari WhatsApp Admin.
             </p>
             <p class="desc desc-spaced">
-              Kalau kamu sudah punya kodenya (contoh: <strong class="code-sample">PDA-30D-...</strong> atau <strong class="code-sample">PDL-LIFE-...</strong>), tinggal buka aplikasi Pundia, ketuk ikon toko di kiri atas (<strong>Profil &amp; Akun</strong>), pilih <strong>Kelola Pro / Upgrade</strong>, lalu tempel kodenya di sana.
+              Sudah punya kode (contoh: <strong class="code-sample">PDA-30D-...</strong> atau <strong class="code-sample">PDL-LIFE-...</strong>)? Buka Pundia &rarr; <strong>Profil &amp; Akun</strong> &rarr; <strong>Kelola Pro / Upgrade</strong>, lalu tempel kodenya.
             </p>
-            <a class="btn btn-mint" href="./index.html">Kembali ke Beranda Pundia</a>
+            <a class="btn btn-mint" href="./index.html">Kembali ke Beranda</a>
           </section>
         </div>
       </div>
@@ -723,7 +721,7 @@
         document.getElementById('copyCodeBtn').addEventListener('click', function () {
           var feedback = document.getElementById('copyFeedback');
           var done = function () {
-            feedback.textContent = 'Kode ' + code + ' sudah disalin, tinggal tempel di Pundia.';
+            feedback.textContent = 'Kode ' + code + ' berhasil disalin.';
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(code).then(done).catch(function () {
